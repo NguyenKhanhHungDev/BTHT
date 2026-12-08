@@ -1,0 +1,3586 @@
+// Auto-generated & 100% verified dataset for 250 Windows Server & AD questions
+window.STUDY_TOPICS = [
+  {
+    "id": 1,
+    "short": "Local Users & LSASS",
+    "name": "Tài khoản, Nhóm cục bộ & Xác thực",
+    "range": "1–35",
+    "accent": "terracotta",
+    "summary": "SID = số CCCD không đổi khi đổi tên; SAM ở system32\\config; LSASS băm pass so SAM rồi cấp Access Token; Classic mạng: Current → Guest → Hộp thoại."
+  },
+  {
+    "id": 2,
+    "short": "Local Group Policy",
+    "name": "Chính sách nhóm cục bộ (gpedit.msc)",
+    "range": "36–54",
+    "accent": "amber",
+    "summary": "3 trạng thái (Enabled/Disabled/Not Configured); Computer → Restart, User → Log off/on; gpupdate /force; Thứ tự LSDOU (Lúc Sáng Đi Ô-tô)."
+  },
+  {
+    "id": 3,
+    "short": "Local Security Policy",
+    "name": "Chính sách bảo mật cục bộ (secpol.msc)",
+    "range": "55–83",
+    "accent": "crimson",
+    "summary": "Complexity 3/4 nhóm & không trùng tên >2 ký tự; History 24, Max age 42; Threshold=0 là TẮT khóa ≠ Duration=0 là KHÓA MÃI chờ Admin; Reset ≤ Duration."
+  },
+  {
+    "id": 4,
+    "short": "Shared Folders",
+    "name": "Chia sẻ thư mục & Quyền Share",
+    "range": "84–105",
+    "accent": "emerald",
+    "summary": "Chỉ tác dụng qua Network; chạy trên NTFS/ReFS/FAT32; 3 quyền Read/Change/Full Control; Share ẩn đuôi $; ADMIN$ = %Systemroot%; net share vs net use; ABE."
+  },
+  {
+    "id": 5,
+    "short": "Giao thức SMB",
+    "name": "Giao thức SMB (Server Message Block)",
+    "range": "106–128",
+    "accent": "cobalt",
+    "summary": "TCP 445, QUIC UDP 443, NetBIOS 137-139; Thang Win: Vista 2.0.2 → Win7 2.1 → Win8 3.0 → Win8.1 3.0.2 → Win10 3.1.1; TREE_CONNECT check Share, CREATE check NTFS."
+  },
+  {
+    "id": 6,
+    "short": "NTFS Permissions",
+    "name": "Phân quyền hệ thống tệp NTFS",
+    "range": "129–155",
+    "accent": "indigo",
+    "summary": "Chỉ có trên NTFS (tab Security); DACL cấp/chặn, SACL audit; Allow cộng dồn, Deny thắng tuyệt đối; Duy nhất Move CÙNG ổ giữ nguyên explicit, còn lại kế thừa đích."
+  },
+  {
+    "id": 7,
+    "short": "FSRM & Disk Quota",
+    "name": "Hạn ngạch & Lưu trữ (FSRM / Disk Quota)",
+    "range": "156–177",
+    "accent": "teal",
+    "summary": "Disk Quota: toàn Volume theo Ownership, chỉ Event Log. FSRM: mức Thư mục, Hard/Soft Quota, Active/Passive File Screening, 4 hành động (Email/Event/Script/Report)."
+  },
+  {
+    "id": 8,
+    "short": "Active Directory & FSMO",
+    "name": "Tổng quan AD, Domain, DC & 5 FSMO",
+    "range": "178–203",
+    "accent": "plum",
+    "summary": "DC bắt buộc DNS; dcpromo; Join domain trỏ DNS về DC, 1 user join tối đa 10 máy; 5 FSMO = 2 Forest (Schema, Domain Naming) + 3 Domain (RID, PDC, Infrastructure)."
+  },
+  {
+    "id": 9,
+    "short": "ADUC, OU & RSAT",
+    "name": "Quản trị đối tượng AD, Profile & RSAT",
+    "range": "204–230",
+    "accent": "ochre",
+    "summary": "Xóa OU nhớ bật Advanced Features → tab Object tắt Protect; Home Folder (%username%, homeDirectory) & Roaming Profile (profilePath); Delegate Control; RSAT."
+  },
+  {
+    "id": 10,
+    "short": "Domain GPO & GPMC",
+    "name": "Chính sách nhóm trên Domain (GPMC)",
+    "range": "231–250",
+    "accent": "slate",
+    "summary": "gpmc.msc; GPO lưu tại SYSVOL\\...\\Policies\\<GUID> (Registry.pol); Block Inheritance (!) bị Enforced đè; Link Order & Precedence số càng NHỎ ưu tiên càng CAO."
+  }
+];
+
+window.STUDY_QUESTIONS = [
+  {
+    "id": 1,
+    "topic": 1,
+    "q": "Thông tin tối thiểu của một user account trong Windows gồm những gì?",
+    "opts": {
+      "A": "Password và Profile",
+      "B": "Username và địa chỉ email",
+      "C": "Username và password",
+      "D": "Username và SID"
+    },
+    "ans": "C",
+    "explain": "Một tài khoản Windows cơ bản nhất chỉ cần 2 thứ để đăng nhập: Tên đăng nhập (Username) và Mật khẩu (Password).",
+    "tip": "Thẻ vào cửa tối thiểu = Tên + Mật mã."
+  },
+  {
+    "id": 2,
+    "topic": 1,
+    "q": "Mỗi user account trong Windows có một mã định danh duy nhất gọi là gì?",
+    "opts": {
+      "A": "RID Pool",
+      "B": "GUID (Globally Unique Identifier)",
+      "C": "SID (Security Identifier)",
+      "D": "UPN (User Principal Name)"
+    },
+    "ans": "C",
+    "explain": "Mỗi user hay group trong Windows đều được cấp một mã định danh bảo mật duy nhất gọi là SID (Security Identifier).",
+    "tip": "SID = Số CCCD duy nhất của mỗi tài khoản."
+  },
+  {
+    "id": 3,
+    "topic": 1,
+    "q": "Local user account được lưu trữ trong file nào?",
+    "opts": {
+      "A": "NTDS.dit",
+      "B": "SAM (Security Accounts Manager)",
+      "C": "SYSVOL",
+      "D": "Registry.pol"
+    },
+    "ans": "B",
+    "explain": "Tài khoản cục bộ (Local user) được lưu trong cơ sở dữ liệu SAM (Security Accounts Manager). Còn NTDS.dit là của Domain (Active Directory).",
+    "tip": "Local → SAM; Domain → NTDS.dit."
+  },
+  {
+    "id": 4,
+    "topic": 1,
+    "q": "File SAM nằm trong thư mục nào?",
+    "opts": {
+      "A": "C:\\Windows\\system32\\config",
+      "B": "C:\\Windows\\SYSVOL",
+      "C": "C:\\Windows\\INF",
+      "D": "C:\\Users\\Default"
+    },
+    "ans": "A",
+    "explain": "File SAM nằm trong thư mục cấu hình lõi C:\\Windows\\system32\\config cùng với các file Registry hệ thống.",
+    "tip": "SAM cất trong két sắt: system32\\config."
+  },
+  {
+    "id": 5,
+    "topic": 1,
+    "q": "Công cụ quản lý Local Users and Groups được mở bằng lệnh nào trong hộp thoại Run?",
+    "opts": {
+      "A": "gpedit.msc",
+      "B": "lusrmgr.msc",
+      "C": "secpol.msc",
+      "D": "dsa.msc"
+    },
+    "ans": "B",
+    "explain": "Lệnh mở Local Users and Groups là lusrmgr.msc (viết tắt của Local USeR ManaGeR).",
+    "tip": "L-USR-MGR = Local User Manager."
+  },
+  {
+    "id": 6,
+    "topic": 1,
+    "q": "Hai built-in user account được Windows tạo sẵn là gì?",
+    "opts": {
+      "A": "Administrator và Guest",
+      "B": "Administrator và SYSTEM",
+      "C": "Guest và NETWORK SERVICE",
+      "D": "Administrator và Users"
+    },
+    "ans": "A",
+    "explain": "Windows luôn tạo sẵn 2 tài khoản mặc định (built-in) cho người dùng là Administrator (toàn quyền) và Guest (khách).",
+    "tip": "2 tài khoản sẵn có: Chủ nhà (Admin) và Khách (Guest)."
+  },
+  {
+    "id": 7,
+    "topic": 1,
+    "q": "Tài khoản built-in nào ít được dùng và thường bị disable?",
+    "opts": {
+      "A": "Guest",
+      "B": "SYSTEM",
+      "C": "LOCAL SERVICE",
+      "D": "Administrator"
+    },
+    "ans": "A",
+    "explain": "Tài khoản Guest dành cho khách vãng lai, rất ít dùng và mặc định bị vô hiệu hóa (disable) để đảm bảo an toàn.",
+    "tip": "Khách lạ (Guest) luôn bị khóa cổng mặc định."
+  },
+  {
+    "id": 8,
+    "topic": 1,
+    "q": "Theo mặc định, khi tạo mới một local user, user đó thuộc group nào?",
+    "opts": {
+      "A": "Guests",
+      "B": "Power Users",
+      "C": "Administrators",
+      "D": "Users"
+    },
+    "ans": "D",
+    "explain": "Bất kỳ local user nào mới tạo đều tự động được đưa vào nhóm chuẩn Users với quyền sử dụng cơ bản.",
+    "tip": "Nhân viên mới vào luôn ở nhóm thường: Users."
+  },
+  {
+    "id": 9,
+    "topic": 1,
+    "q": "File lsass.exe hợp lệ nằm trong thư mục nào?",
+    "opts": {
+      "A": "C:\\Program Files",
+      "B": "C:\\Windows\\Temp",
+      "C": "C:\\Windows",
+      "D": "C:\\Windows\\System32"
+    },
+    "ans": "D",
+    "explain": "Tiến trình xác thực lõi lsass.exe hợp lệ luôn nằm đúng tại C:\\Windows\\System32.",
+    "tip": "LSASS thật luôn ở đúng nhà: C:\\Windows\\System32."
+  },
+  {
+    "id": 10,
+    "topic": 1,
+    "q": "Đường dẫn UNC nào sau đây có định dạng đúng?",
+    "opts": {
+      "A": "\\TinTin-PC\\share",
+      "B": "//TinTin-PC/share",
+      "C": "TinTin-PC:\\share",
+      "D": "\\\\TinTin-PC\\share"
+    },
+    "ans": "D",
+    "explain": "Đường dẫn UNC (Universal Naming Convention) trong Windows luôn bắt đầu bằng 2 dấu gạch chéo ngược \\\\ theo dạng \\\\TênMáy\\TênShare.",
+    "tip": "UNC Windows = 2 gạch ngược ở đầu: \\\\Máy\\Share."
+  },
+  {
+    "id": 11,
+    "topic": 1,
+    "q": "Trong đường dẫn UNC \\\\192.168.1.10\\share, phần \"share\" được gọi là gì?",
+    "opts": {
+      "A": "Host name",
+      "B": "Share name",
+      "C": "Volume label",
+      "D": "Profile path"
+    },
+    "ans": "B",
+    "explain": "Trong \\\\192.168.1.10\\share: 192.168.1.10 là máy chủ (Host/IP), còn 'share' là tên thư mục chia sẻ (Share name).",
+    "tip": "Phần sau dấu \\ thứ ba chính là tên Share (Share name)."
+  },
+  {
+    "id": 12,
+    "topic": 1,
+    "q": "Việc đăng nhập trực tiếp vào một máy tính, không thông qua đường truyền mạng, gọi là gì?",
+    "opts": {
+      "A": "Log on locally",
+      "B": "Log on from network",
+      "C": "Remote logon",
+      "D": "Cached logon"
+    },
+    "ans": "A",
+    "explain": "Ngồi trực tiếp trước màn hình máy tính để đăng nhập, không đi qua mạng gọi là Log on locally (đăng nhập cục bộ).",
+    "tip": "Ngồi tại chỗ = Locally; đi qua dây mạng = From network."
+  },
+  {
+    "id": 13,
+    "topic": 1,
+    "q": "Lệnh nào (trong Run) được dùng trong lab để cấu hình máy tự động đăng nhập bằng một tài khoản định sẵn?",
+    "opts": {
+      "A": "msconfig",
+      "B": "gpedit.msc",
+      "C": "lusrmgr.msc",
+      "D": "control userpasswords2"
+    },
+    "ans": "D",
+    "explain": "Trong bài lab, gõ lệnh control userpasswords2 trong Run giúp bỏ yêu cầu nhập mật khẩu để máy tự động đăng nhập bằng 1 tài khoản định sẵn.",
+    "tip": "Auto logon trong lab → nhớ ngay control userpasswords2."
+  },
+  {
+    "id": 14,
+    "topic": 1,
+    "q": "Tùy chọn \"User must change password at next logon\" có ý nghĩa gì?",
+    "opts": {
+      "A": "User không được phép đổi mật khẩu",
+      "B": "User phải đổi mật khẩu ở lần đăng nhập kế tiếp",
+      "C": "Mật khẩu của user không bao giờ hết hạn",
+      "D": "Tài khoản bị vô hiệu hóa"
+    },
+    "ans": "B",
+    "explain": "Tùy chọn này ép người dùng bắt buộc phải đặt mật khẩu mới ngay lần đăng nhập tiếp theo (thường dùng khi admin mới cấp mật khẩu tạm).",
+    "tip": "Must change at next logon = Lần sau vào phải đổi ngay."
+  },
+  {
+    "id": 15,
+    "topic": 1,
+    "q": "Tùy chọn nào làm cho mật khẩu của user không bao giờ hết hạn?",
+    "opts": {
+      "A": "User must change password at next logon",
+      "B": "User cannot change password",
+      "C": "Account is disabled",
+      "D": "Password never expires"
+    },
+    "ans": "D",
+    "explain": "Password never expires nghĩa là mật khẩu không bao giờ hết hạn, không bị bắt đổi định kỳ theo chính sách.",
+    "tip": "Never expires = Không bao giờ hết hạn."
+  },
+  {
+    "id": 16,
+    "topic": 1,
+    "q": "Tùy chọn \"User cannot change password\" có ý nghĩa gì?",
+    "opts": {
+      "A": "Tài khoản tạm thời bị khóa",
+      "B": "User không có quyền tự đổi mật khẩu",
+      "C": "Mật khẩu không bao giờ hết hạn",
+      "D": "User phải đổi mật khẩu ở lần đăng nhập đầu"
+    },
+    "ans": "B",
+    "explain": "User cannot change password khóa chức năng tự đổi mật khẩu của user (dùng cho tài khoản dùng chung như quầy lễ tân).",
+    "tip": "Cannot change = Cấm tự ý đổi mật khẩu."
+  },
+  {
+    "id": 17,
+    "topic": 1,
+    "q": "Trong menu Ctrl+Alt+Del, tùy chọn nào chuyển sang user khác mà KHÔNG đóng phiên làm việc hiện tại?",
+    "opts": {
+      "A": "Lock this computer",
+      "B": "Switch user",
+      "C": "Change a password",
+      "D": "Log off"
+    },
+    "ans": "B",
+    "explain": "Switch user cho phép chuyển sang tài khoản khác mà vẫn giữ nguyên các phần mềm và phiên làm việc đang mở của user cũ.",
+    "tip": "Switch = Tạm nhường ghế, giữ nguyên đồ trên bàn."
+  },
+  {
+    "id": 18,
+    "topic": 1,
+    "q": "Trong menu Ctrl+Alt+Del, tùy chọn nào đóng phiên làm việc hiện tại?",
+    "opts": {
+      "A": "Switch user",
+      "B": "Change a password",
+      "C": "Lock this computer",
+      "D": "Log off"
+    },
+    "ans": "D",
+    "explain": "Log off sẽ đóng sạch toàn bộ ứng dụng, lưu cấu hình và kết thúc hoàn toàn phiên làm việc hiện tại.",
+    "tip": "Log off = Dọn bàn, tắt hết rồi đi ra."
+  },
+  {
+    "id": 19,
+    "topic": 1,
+    "q": "Để enable lại tài khoản Administrator đang bị vô hiệu hóa, ta bỏ chọn tùy chọn nào trong Properties của account?",
+    "opts": {
+      "A": "User cannot change password",
+      "B": "Password never expires",
+      "C": "Account is disabled",
+      "D": "Account is locked out"
+    },
+    "ans": "C",
+    "explain": "Khi tài khoản bị vô hiệu hóa, ô 'Account is disabled' đang được tích. Chỉ cần bỏ chọn ô này để kích hoạt (enable) lại.",
+    "tip": "Muốn bật lại (enable) → bỏ tích 'is disabled'."
+  },
+  {
+    "id": 20,
+    "topic": 1,
+    "q": "Group trong Windows là gì?",
+    "opts": {
+      "A": "Một loại policy áp dụng cho máy tính",
+      "B": "Một thư mục chứa profile của nhiều user",
+      "C": "Tập hợp các user account có chung tính chất, dùng để đơn giản hóa việc phân quyền",
+      "D": "Một vùng lưu trữ trên ổ đĩa"
+    },
+    "ans": "C",
+    "explain": "Group là tập hợp các user có chung tính chất/vai trò, giúp admin phân quyền 1 lần cho cả nhóm thay vì chỉnh lẻ từng người.",
+    "tip": "Gom người vào Group để phân quyền 1 lần cho khỏe."
+  },
+  {
+    "id": 21,
+    "topic": 1,
+    "q": "Vì sao khi đổi tên tài khoản từ \"tinnt\" thành \"teacher\", các quyền NTFS của tài khoản vẫn hoạt động bình thường?",
+    "opts": {
+      "A": "Vì Windows tự cập nhật lại toàn bộ ACL theo tên mới",
+      "B": "Vì Windows phân quyền theo SID, mà SID không đổi khi đổi tên",
+      "C": "Vì quyền NTFS được lưu theo username trong file SAM",
+      "D": "Vì profile của user được đổi tên theo"
+    },
+    "ans": "B",
+    "explain": "Windows lưu quyền NTFS theo mã SID chứ không theo tên tài khoản. Khi đổi tên 'tinnt' sang 'teacher', SID giữ nguyên nên quyền không mất.",
+    "tip": "Đổi tên ≠ Đổi CCCD (SID) → Quyền vẫn y nguyên!"
+  },
+  {
+    "id": 22,
+    "topic": 1,
+    "q": "Thứ tự đúng của quá trình xác thực khi user đăng nhập bằng local account là gì?",
+    "opts": {
+      "A": "Nhập username/password → LSASS mã hóa password → so sánh với hash trong SAM → tạo Access Token",
+      "B": "Nhập username/password → so sánh bản rõ trong SAM → LSASS tạo Access Token",
+      "C": "LSASS tạo Access Token → nhập password → so sánh hash trong SAM",
+      "D": "Nhập username/password → gửi tới Domain Controller → tạo Access Token"
+    },
+    "ans": "A",
+    "explain": "Windows không lưu mật khẩu dạng chữ rõ. LSASS sẽ băm (mã hóa) mật khẩu bạn nhập, so với mã hash trong SAM; khớp thì cấp Access Token.",
+    "tip": "Nhập pass → LSASS băm → So SAM → Cấp thẻ Access Token."
+  },
+  {
+    "id": 23,
+    "topic": 1,
+    "q": "Chức năng nào sau đây KHÔNG thuộc LSASS?",
+    "opts": {
+      "A": "Xác thực đăng nhập",
+      "B": "Ghi nhật ký bảo mật vào Windows Security Log",
+      "C": "Chia sẻ file qua giao thức SMB",
+      "D": "Tạo access token"
+    },
+    "ans": "C",
+    "explain": "LSASS phụ trách xác thực, tạo Access Token và ghi Security Log. Chia sẻ file qua SMB là việc của dịch vụ Server (LanmanServer), không phải LSASS.",
+    "tip": "LSASS chỉ làm bảo vệ (xác thực, token, log), không đi giao hàng (SMB)."
+  },
+  {
+    "id": 24,
+    "topic": 1,
+    "q": "Dấu hiệu nào giúp nhận biết tiến trình LSASS giả mạo?",
+    "opts": {
+      "A": "Chạy dưới quyền SYSTEM",
+      "B": "Nằm ở thư mục khác System32 hoặc chiếm nhiều CPU/RAM trong thời gian dài",
+      "C": "Có tên lsass.exe và nằm trong System32",
+      "D": "Xuất hiện trong Task Manager"
+    },
+    "ans": "B",
+    "explain": "LSASS thật luôn ở C:\\Windows\\System32 và ăn rất ít tài nguyên. Nếu thấy nằm ở thư mục lạ hoặc ngốn CPU/RAM kéo dài thì rất có thể là mã độc giả mạo.",
+    "tip": "LSASS giả = Sai địa chỉ (ngoài System32) hoặc ăn CPU/RAM bất thường."
+  },
+  {
+    "id": 25,
+    "topic": 1,
+    "q": "Điều gì xảy ra nếu tắt cưỡng bức tiến trình LSASS?",
+    "opts": {
+      "A": "Chỉ các user đang đăng nhập bị log off",
+      "B": "Không có ảnh hưởng gì",
+      "C": "Hệ thống chuyển sang Safe Mode",
+      "D": "Hệ thống khởi động lại ngay lập tức"
+    },
+    "ans": "D",
+    "explain": "LSASS là tiến trình bảo mật sống còn của Windows. Nếu bị tắt cưỡng bức, hệ điều hành sẽ lập tức buộc khởi động lại (restart).",
+    "tip": "Giết chú bảo vệ LSASS = Hệ thống lập tức Restart!"
+  },
+  {
+    "id": 26,
+    "topic": 1,
+    "q": "Phát biểu nào đúng về built-in account?",
+    "opts": {
+      "A": "Có thể xóa và đổi SID",
+      "B": "Không thể xóa, chỉ có thể disable",
+      "C": "Có thể xóa nhưng không thể disable",
+      "D": "Chỉ có thể xóa trong Safe Mode"
+    },
+    "ans": "B",
+    "explain": "Các tài khoản built-in (Administrator, Guest) gắn chặt với hệ điều hành nên không bao giờ xóa được, chỉ có thể vô hiệu hóa (disable).",
+    "tip": "Built-in = Hàng theo máy, chỉ tắt (disable), không xóa được."
+  },
+  {
+    "id": 27,
+    "topic": 1,
+    "q": "Tài khoản Administrator đã bị disable vẫn có thể đăng nhập trong trường hợp nào?",
+    "opts": {
+      "A": "Không thể đăng nhập trong mọi trường hợp",
+      "B": "Khi log on from network",
+      "C": "Khi đăng nhập qua Remote Desktop",
+      "D": "Khi khởi động vào Safe Mode"
+    },
+    "ans": "D",
+    "explain": "Ngay cả khi Administrator đã bị disable, Windows vẫn cho phép tài khoản này đăng nhập trong Safe Mode để cứu hộ khi hệ thống gặp sự cố.",
+    "tip": "Admin bị tắt vẫn là 'chìa khóa cứu hộ' trong Safe Mode."
+  },
+  {
+    "id": 28,
+    "topic": 1,
+    "q": "Tài khoản hệ thống nào trong một số trường hợp có quyền cao hơn cả Administrator?",
+    "opts": {
+      "A": "Guest",
+      "B": "NETWORK SERVICE",
+      "C": "LOCAL SERVICE",
+      "D": "SYSTEM"
+    },
+    "ans": "D",
+    "explain": "SYSTEM (LocalSystem) là tài khoản cốt lõi của hệ điều hành, trong nhiều tình huống truy cập tài nguyên lõi có quyền cao hơn cả Administrator.",
+    "tip": "Trên cả Admin là ông trùm hệ điều hành: SYSTEM."
+  },
+  {
+    "id": 29,
+    "topic": 1,
+    "q": "Phát biểu nào đúng về việc phân biệt hoa thường khi đặt tên user và mật khẩu?",
+    "opts": {
+      "A": "Tên user phân biệt hoa thường, mật khẩu không phân biệt",
+      "B": "Tên user không phân biệt hoa thường, mật khẩu có phân biệt",
+      "C": "Cả tên và mật khẩu đều không phân biệt",
+      "D": "Cả tên và mật khẩu đều phân biệt"
+    },
+    "ans": "B",
+    "explain": "Trong Windows, gõ Username chữ hoa hay thường đều được, nhưng Password bắt buộc phải đúng từng chữ hoa/thường.",
+    "tip": "Tên = Thoải mái hoa/thường; Pass = Soi kỹ hoa/thường."
+  },
+  {
+    "id": 30,
+    "topic": 1,
+    "q": "Local user account có giá trị trong phạm vi nào?",
+    "opts": {
+      "A": "Trên mọi máy cùng workgroup",
+      "B": "Trên toàn forest",
+      "C": "Chỉ trên máy đang lưu thông tin tài khoản đó",
+      "D": "Trên toàn domain"
+    },
+    "ans": "C",
+    "explain": "Local user được lưu trong file SAM cục bộ của máy nào thì chỉ có giá trị đăng nhập trên đúng máy đó thôi.",
+    "tip": "Local = Cục bộ → Chỉ dùng tại đúng máy tạo ra nó."
+  },
+  {
+    "id": 31,
+    "topic": 1,
+    "q": "User U1 (không phải admin) đăng nhập rồi mở C:\\Users\\Administrator. Kết quả là gì?",
+    "opts": {
+      "A": "Windows tự chuyển sang profile của U1",
+      "B": "Truy cập thành công với quyền Read",
+      "C": "Truy cập thành công với quyền Full Control",
+      "D": "Báo lỗi không có quyền truy cập profile của user khác"
+    },
+    "ans": "D",
+    "explain": "Mỗi thư mục profile trong C:\\Users\\<Tên> được bảo vệ bằng quyền NTFS riêng. User thường U1 không thể xem thư mục của Administrator.",
+    "tip": "Phòng của Admin có khóa riêng → User thường vào là bị chặn."
+  },
+  {
+    "id": 32,
+    "topic": 1,
+    "q": "Ở chế độ Classic khi log on from network, thứ tự các bước chứng thực là gì?",
+    "opts": {
+      "A": "Current user → Guest → hộp thoại hỏi username/password",
+      "B": "Hộp thoại hỏi username/password → Current user → Guest",
+      "C": "Current user → hộp thoại hỏi username/password → Guest",
+      "D": "Guest → Current user → hộp thoại hỏi username/password"
+    },
+    "ans": "A",
+    "explain": "Ở chế độ Classic khi truy cập qua mạng: Windows thử dùng tài khoản đang đăng nhập trước; nếu không khớp thì thử Guest; nếu Guest tắt mới hiện hộp thoại hỏi.",
+    "tip": "Classic mạng = Thử mình (Current) → Thử khách (Guest) → Mới hỏi tay."
+  },
+  {
+    "id": 33,
+    "topic": 1,
+    "q": "PC01 log on bằng U3/P@ssword và truy cập \\\\PC02; trên PC02 cũng có U3 với cùng password. Ở chế độ Classic, kết quả là gì?",
+    "opts": {
+      "A": "Bị hỏi username và password",
+      "B": "Chỉ truy cập được bằng tài khoản Guest",
+      "C": "Bị từ chối truy cập ngay",
+      "D": "Truy cập thành công mà không bị hỏi username/password"
+    },
+    "ans": "D",
+    "explain": "Vì bước 1 của chế độ Classic thử Current user (U3/P@ssword) và trên PC02 có đúng U3 cùng mật khẩu đó nên xác thực qua luôn, không cần hỏi lại.",
+    "tip": "Trùng cả Tên lẫn Pass ở 2 máy = Đi thẳng không cần hỏi!"
+  },
+  {
+    "id": 34,
+    "topic": 1,
+    "q": "PC01 (Administrator/P@ss123) truy cập \\\\PC02 (Administrator/P@ss456), Guest bị disable, chế độ Classic. Điều gì xảy ra?",
+    "opts": {
+      "A": "Tự động đăng nhập bằng Guest",
+      "B": "Xuất hiện hộp thoại yêu cầu nhập username và password của PC02",
+      "C": "Truy cập thành công không cần nhập gì",
+      "D": "Truy cập bị chặn hoàn toàn"
+    },
+    "ans": "B",
+    "explain": "Bước 1 thử Administrator/P@ss123 bị sai mật khẩu so với PC02 (P@ss456); Bước 2 Guest đã bị disable → Bước 3 bật hộp thoại hỏi tài khoản của PC02.",
+    "tip": "Lệch mật khẩu + Guest tắt → Hiện hộp thoại bắt nhập lại."
+  },
+  {
+    "id": 35,
+    "topic": 1,
+    "q": "Ở chế độ \"Guest only\", khi log on from network thì tài khoản nào được dùng?",
+    "opts": {
+      "A": "Chỉ tài khoản Guest",
+      "B": "Tài khoản đang đăng nhập hiện tại",
+      "C": "Bất kỳ tài khoản nào người dùng nhập",
+      "D": "Tài khoản Administrator của máy đích"
+    },
+    "ans": "A",
+    "explain": "Chế độ 'Guest only' ép mọi kết nối mạng từ máy khác vào đều xác thực bằng duy nhất tài khoản Guest, bất kể bên kia đăng nhập bằng ai.",
+    "tip": "Đúng như tên gọi: Guest only = Chỉ dùng mỗi Guest."
+  },
+  {
+    "id": 36,
+    "topic": 2,
+    "q": "Mỗi policy thường có mấy trạng thái?",
+    "opts": {
+      "A": "3 trạng thái: Allow, Deny, Not Configured",
+      "B": "2 trạng thái: Enabled, Disabled",
+      "C": "3 trạng thái: Enabled, Disabled, Not Configured",
+      "D": "4 trạng thái: Enabled, Disabled, Not Configured, Enforced"
+    },
+    "ans": "C",
+    "explain": "Mỗi policy chuẩn có 3 trạng thái: Not Configured (mặc định), Enabled (bật chính sách) và Disabled (tắt chính sách).",
+    "tip": "Policy là công tắc 3 nấc: Chưa chỉnh – Bật – Tắt."
+  },
+  {
+    "id": 37,
+    "topic": 2,
+    "q": "Trạng thái \"Not Configured\" của một policy có nghĩa là gì?",
+    "opts": {
+      "A": "Xóa policy khỏi hệ thống",
+      "B": "Lấy theo giá trị mặc định",
+      "C": "Tắt chức năng của policy",
+      "D": "Bật chức năng của policy"
+    },
+    "ans": "B",
+    "explain": "Not Configured nghĩa là quản trị viên không can thiệp, Windows sẽ chạy theo cấu hình mặc định ban đầu của hệ điều hành.",
+    "tip": "Not Configured = Không đụng vào, để mặc định."
+  },
+  {
+    "id": 38,
+    "topic": 2,
+    "q": "Lệnh nào mở Local Group Policy Editor?",
+    "opts": {
+      "A": "lusrmgr.msc",
+      "B": "gpmc.msc",
+      "C": "dsa.msc",
+      "D": "gpedit.msc"
+    },
+    "ans": "D",
+    "explain": "Lệnh gpedit.msc (Group Policy EDITor) dùng để mở công cụ chỉnh sửa Local Group Policy.",
+    "tip": "GP-EDIT = Group Policy Editor."
+  },
+  {
+    "id": 39,
+    "topic": 2,
+    "q": "Phạm vi áp dụng của Local Policy là gì?",
+    "opts": {
+      "A": "Trên toàn forest",
+      "B": "Trên một site",
+      "C": "Trên toàn domain",
+      "D": "Trên một máy tính"
+    },
+    "ans": "D",
+    "explain": "Local Policy là chính sách cục bộ nên chỉ tác động trên đúng 1 máy tính duy nhất nơi ta cấu hình.",
+    "tip": "Local Policy = Nội quy riêng của 1 máy."
+  },
+  {
+    "id": 40,
+    "topic": 2,
+    "q": "Group Policy được chia thành hai nhóm chính sách nào?",
+    "opts": {
+      "A": "Security Settings và Administrative Templates",
+      "B": "Password Policy và Lockout Policy",
+      "C": "Local Policy và Domain Policy",
+      "D": "Computer Configuration và User Configuration"
+    },
+    "ans": "D",
+    "explain": "Group Policy luôn chia thành 2 nhánh lớn: Computer Configuration (cấu hình cho máy) và User Configuration (cấu hình cho người dùng).",
+    "tip": "2 nhánh lớn của GP: Một cho Máy (Computer), một cho Người (User)."
+  },
+  {
+    "id": 41,
+    "topic": 2,
+    "q": "Lệnh nào buộc cập nhật ngay các thay đổi policy?",
+    "opts": {
+      "A": "net policy /update",
+      "B": "secedit /refresh",
+      "C": "gpresult /r",
+      "D": "gpupdate /force"
+    },
+    "ans": "D",
+    "explain": "Thay vì chờ máy khởi động lại hoặc chu kỳ làm mới, chạy gpupdate /force sẽ ép cập nhật tất cả thay đổi policy ngay lập tức.",
+    "tip": "Muốn GP ăn ngay lập tức → gpupdate /force."
+  },
+  {
+    "id": 42,
+    "topic": 2,
+    "q": "Ngoài gpedit.msc, có thể mở Group Policy Object Editor bằng cách nào?",
+    "opts": {
+      "A": "control userpasswords2",
+      "B": "mmc → File → Add/Remove Snap-in → Group Policy Object Editor",
+      "C": "regedit → HKLM",
+      "D": "compmgmt.msc → Services"
+    },
+    "ans": "B",
+    "explain": "Ngoài gpedit.msc, ta có thể mở khung quản trị rỗng mmc rồi thêm Snap-in 'Group Policy Object Editor' (thậm chí chọn riêng cho từng user/nhóm).",
+    "tip": "Mở tay bằng MMC → Add Snap-in → Group Policy Object Editor."
+  },
+  {
+    "id": 43,
+    "topic": 2,
+    "q": "Phiên bản Windows nào KHÔNG có lệnh gpedit.msc?",
+    "opts": {
+      "A": "Windows 7 Home",
+      "B": "Windows Server 2012",
+      "C": "Windows Server 2008 R2",
+      "D": "Windows 7 Professional"
+    },
+    "ans": "A",
+    "explain": "Microsoft cắt bỏ gpedit.msc trên các phiên bản Home (như Windows 7 Home). Các bản Pro, Enterprise và Windows Server đều có.",
+    "tip": "Bản Home (gia đình) không có gpedit.msc."
+  },
+  {
+    "id": 44,
+    "topic": 2,
+    "q": "Các settings trong Computer Configuration có tác dụng như thế nào?",
+    "opts": {
+      "A": "Chỉ tác dụng khi máy ở Safe Mode",
+      "B": "Tác dụng lên máy tính, không phụ thuộc user nào đang log on",
+      "C": "Tác dụng lên user, không phụ thuộc máy nào user log on",
+      "D": "Chỉ tác dụng lên user Administrator"
+    },
+    "ans": "B",
+    "explain": "Computer Configuration áp dụng trực tiếp lên chiếc máy tính đó; dù ai đăng nhập vào máy này cũng đều chịu tác dụng như nhau.",
+    "tip": "Computer Config = Gắn vào Máy, ai ngồi máy đó cũng dính."
+  },
+  {
+    "id": 45,
+    "topic": 2,
+    "q": "Các settings trong User Configuration có tác dụng như thế nào?",
+    "opts": {
+      "A": "Tác dụng lên máy, không phụ thuộc user log on",
+      "B": "Chỉ tác dụng khi restart máy",
+      "C": "Chỉ tác dụng với tài khoản Administrator",
+      "D": "Tác dụng lên user, không phụ thuộc user log on vào máy nào"
+    },
+    "ans": "D",
+    "explain": "User Configuration đi theo tài khoản người dùng; user đó sang máy nào đăng nhập thì chính sách vẫn đi theo họ.",
+    "tip": "User Config = Gắn vào Người, ngồi máy nào cũng đi theo."
+  },
+  {
+    "id": 46,
+    "topic": 2,
+    "q": "Policy \"Prohibit access to the Control Panel\" nằm ở nhánh nào?",
+    "opts": {
+      "A": "User Configuration → Windows Settings → Scripts",
+      "B": "Computer Configuration → Windows Settings → Security Settings",
+      "C": "User Configuration → Administrative Templates → Control Panel",
+      "D": "Computer Configuration → Administrative Templates → Control Panel"
+    },
+    "ans": "C",
+    "explain": "Cấm truy cập Control Panel là giới hạn giao diện người dùng nên nằm trong User Configuration → Administrative Templates → Control Panel.",
+    "tip": "Ẩn/cấm Control Panel là việc của Người (User) → Control Panel."
+  },
+  {
+    "id": 47,
+    "topic": 2,
+    "q": "Policy \"Display Shutdown Event Tracker\" nằm ở nhánh nào?",
+    "opts": {
+      "A": "User Configuration → Administrative Templates → Start Menu",
+      "B": "Computer Configuration → Administrative Templates → System",
+      "C": "User Configuration → Administrative Templates → Desktop",
+      "D": "Computer Configuration → Windows Settings → Scripts"
+    },
+    "ans": "B",
+    "explain": "Hộp thoại hỏi lý do tắt máy (Shutdown Event Tracker) là hành vi tắt/khởi động của cả máy chủ nên nằm ở Computer Configuration → Administrative Templates → System.",
+    "tip": "Tắt máy (Shutdown) là chuyện của Máy (Computer → System)."
+  },
+  {
+    "id": 48,
+    "topic": 2,
+    "q": "Để tắt Autorun khi cắm USB cho mọi ổ đĩa, ta cấu hình policy nào?",
+    "opts": {
+      "A": "Turn off Autoplay = Disabled",
+      "B": "Hide and disable all items on the desktop = Enabled",
+      "C": "Prohibit access to the Control Panel = Enabled",
+      "D": "Turn off Autoplay = Enabled, chọn All drives"
+    },
+    "ans": "D",
+    "explain": "Tên policy là 'Turn off Autoplay' (Tắt Autoplay), nên muốn TẮT Autorun cho mọi ổ đĩa (gồm USB) ta phải chọn Enabled rồi chọn All drives.",
+    "tip": "Bật (Enabled) cái 'Turn off' = Tắt hẳn Autoplay trên All drives!"
+  },
+  {
+    "id": 49,
+    "topic": 2,
+    "q": "Policy \"Hide and disable all items on the desktop\" khi Enabled gây ra hiệu ứng gì?",
+    "opts": {
+      "A": "Ẩn toàn bộ biểu tượng trên desktop",
+      "B": "Ẩn nút Shutdown",
+      "C": "Ẩn chức năng Change Password",
+      "D": "Ẩn Control Panel"
+    },
+    "ans": "A",
+    "explain": "Đúng như tên tiếng Anh 'Hide and disable all items on the desktop', khi bật (Enabled) sẽ làm sạch trơn toàn bộ biểu tượng trên màn hình Desktop.",
+    "tip": "Hide all items on desktop = Màn hình nền trống trơn."
+  },
+  {
+    "id": 50,
+    "topic": 2,
+    "q": "Từ Windows Vista về sau, User Configuration của Local Policy có điểm mới gì?",
+    "opts": {
+      "A": "Có thể thiết lập riêng cho từng user, cho nhóm Administrators hoặc Non-Administrators",
+      "B": "Không còn áp dụng cho user local",
+      "C": "Chỉ áp dụng được cho Administrator",
+      "D": "Được gộp vào Computer Configuration"
+    },
+    "ans": "A",
+    "explain": "Từ Windows Vista trở đi, Windows hỗ trợ Multiple Local GPOs cho phép tạo chính sách User riêng cho Admin, Non-Admin hoặc từng user cụ thể.",
+    "tip": "Từ Vista trở đi: Local Policy chia riêng được cho Admin / Non-Admin / từng User."
+  },
+  {
+    "id": 51,
+    "topic": 2,
+    "q": "Thứ tự áp dụng chính sách nhóm mặc định LSDOU là gì?",
+    "opts": {
+      "A": "OU → Domain → Site → Local",
+      "B": "Site → Local → Domain → OU",
+      "C": "Local → Site → Domain → OU",
+      "D": "Local → Domain → Site → OU"
+    },
+    "ans": "C",
+    "explain": "Thứ tự áp dụng chính sách nhóm chuẩn là LSDOU: Local trước, rồi Site, Domain và cuối cùng là OU (cấp sau ghi đè cấp trước nếu xung đột).",
+    "tip": "L-S-D-OU = Lúc Sáng Đi Ô-tô (cấp sau thắng cấp trước)."
+  },
+  {
+    "id": 52,
+    "topic": 2,
+    "q": "Nếu không dùng gpupdate, policy thuộc Computer Configuration có hiệu lực khi nào?",
+    "opts": {
+      "A": "Sau khi restart máy",
+      "B": "Ngay khi lưu policy",
+      "C": "Sau khi log off",
+      "D": "Sau 24 giờ"
+    },
+    "ans": "A",
+    "explain": "Computer Configuration được Windows đọc lúc khởi động hệ thống, nên nếu không chạy gpupdate thì phải restart máy mới có hiệu lực.",
+    "tip": "Máy (Computer) → Restart; Người (User) → Log off/Log on."
+  },
+  {
+    "id": 53,
+    "topic": 2,
+    "q": "Nếu không dùng gpupdate, policy thuộc User Configuration có hiệu lực khi nào?",
+    "opts": {
+      "A": "Sau khi chạy chkdsk",
+      "B": "Chỉ sau khi restart máy",
+      "C": "Sau khi user log off rồi log on lại",
+      "D": "Sau khi đổi mật khẩu"
+    },
+    "ans": "C",
+    "explain": "User Configuration được nạp vào thời điểm người dùng đăng nhập, nên nếu không chạy gpupdate thì user cần log off rồi log on lại.",
+    "tip": "User Config có hiệu lực khi đăng nhập lại (Log off → Log on)."
+  },
+  {
+    "id": 54,
+    "topic": 2,
+    "q": "Policy \"Remove Change Password\" nằm ở nhánh nào?",
+    "opts": {
+      "A": "User Configuration → Administrative Templates → Desktop",
+      "B": "Computer Configuration → Administrative Templates → Network",
+      "C": "User Configuration → Administrative Templates → System → Ctrl+Alt+Del Options",
+      "D": "Computer Configuration → Windows Settings → Security Settings"
+    },
+    "ans": "C",
+    "explain": "Nút Change Password xuất hiện trong màn hình Ctrl+Alt+Del của user, nên policy 'Remove Change Password' nằm trong User Configuration → ... → Ctrl+Alt+Del Options.",
+    "tip": "Xóa nút Change Password → tìm đúng mục Ctrl+Alt+Del Options của User."
+  },
+  {
+    "id": 55,
+    "topic": 3,
+    "q": "Lệnh nào mở Local Security Policy?",
+    "opts": {
+      "A": "eventvwr.msc",
+      "B": "lusrmgr.msc",
+      "C": "gpmc.msc",
+      "D": "secpol.msc"
+    },
+    "ans": "D",
+    "explain": "Lệnh secpol.msc (SECurity POLicy) mở trực tiếp công cụ Local Security Policy.",
+    "tip": "SEC-POL = Security Policy."
+  },
+  {
+    "id": 56,
+    "topic": 3,
+    "q": "Account Policies gồm hai nhóm quan trọng nào?",
+    "opts": {
+      "A": "Password Policy và Security Options",
+      "B": "Password Policy và Account Lockout Policy",
+      "C": "Audit Policy và User Rights Assignment",
+      "D": "Security Options và Audit Policy"
+    },
+    "ans": "B",
+    "explain": "Trong Local Security Policy, nhánh Account Policies (chính sách tài khoản) gồm đúng 2 mục: Password Policy (mật khẩu) và Account Lockout Policy (khóa tài khoản).",
+    "tip": "Tài khoản (Account) = Mật khẩu (Password) + Khóa khi sai (Lockout)."
+  },
+  {
+    "id": 57,
+    "topic": 3,
+    "q": "Policy \"Enforce password history\" dùng để làm gì?",
+    "opts": {
+      "A": "Quy định thời gian tối đa của mật khẩu",
+      "B": "Quy định số lần nhập sai trước khi khóa",
+      "C": "Quy định số mật khẩu cũ Windows ghi nhớ để ngăn dùng lại",
+      "D": "Quy định độ dài tối thiểu của mật khẩu"
+    },
+    "ans": "C",
+    "explain": "Enforce password history ghi nhớ lịch sử các mật khẩu đã từng dùng để user không thể đặt lại mật khẩu cũ ngay được.",
+    "tip": "History = Lịch sử → Nhớ pass cũ để cấm xài lại."
+  },
+  {
+    "id": 58,
+    "topic": 3,
+    "q": "Policy \"Maximum password age\" quy định điều gì?",
+    "opts": {
+      "A": "Thời gian tối thiểu phải dùng mật khẩu trước khi đổi",
+      "B": "Thời gian tối đa một mật khẩu được dùng trước khi phải đổi",
+      "C": "Số mật khẩu cũ được ghi nhớ",
+      "D": "Số ký tự tối đa của mật khẩu"
+    },
+    "ans": "B",
+    "explain": "Maximum password age giới hạn tuổi thọ tối đa (tính theo ngày) của mật khẩu; hết hạn thì bắt buộc phải đổi mật khẩu mới.",
+    "tip": "Max age = Hạn sử dụng tối đa của mật khẩu."
+  },
+  {
+    "id": 59,
+    "topic": 3,
+    "q": "Policy \"Minimum password length\" quy định gì?",
+    "opts": {
+      "A": "Độ dài tối thiểu của mật khẩu",
+      "B": "Số ký tự đặc biệt tối thiểu",
+      "C": "Số lần đổi mật khẩu tối thiểu",
+      "D": "Thời gian sử dụng tối thiểu của mật khẩu"
+    },
+    "ans": "A",
+    "explain": "Minimum password length quy định mật khẩu phải có ít nhất bao nhiêu ký tự trở lên mới hợp lệ.",
+    "tip": "Min length = Độ dài tối thiểu."
+  },
+  {
+    "id": 60,
+    "topic": 3,
+    "q": "Policy \"Account lockout threshold\" quy định gì?",
+    "opts": {
+      "A": "Thời gian đặt lại bộ đếm",
+      "B": "Thời gian tài khoản bị khóa",
+      "C": "Số tài khoản bị khóa tối đa",
+      "D": "Số lần đăng nhập sai tối đa trước khi tài khoản bị khóa"
+    },
+    "ans": "D",
+    "explain": "Account lockout threshold là 'ngưỡng chịu đựng' số lần nhập sai mật khẩu liên tiếp; vượt quá số này tài khoản sẽ bị khóa.",
+    "tip": "Threshold = Ngưỡng → Sai quá ngưỡng là khóa!"
+  },
+  {
+    "id": 61,
+    "topic": 3,
+    "q": "Policy \"Account lockout duration\" quy định gì?",
+    "opts": {
+      "A": "Thời gian mật khẩu hết hạn",
+      "B": "Thời gian (phút) tài khoản bị khóa trước khi tự mở lại",
+      "C": "Số lần đăng nhập sai cho phép",
+      "D": "Thời gian chờ giữa hai lần đăng nhập"
+    },
+    "ans": "B",
+    "explain": "Account lockout duration quy định tài khoản bị khóa trong bao nhiêu phút rồi mới tự động mở lại.",
+    "tip": "Duration = Thời lượng bị nhốt (tính bằng phút)."
+  },
+  {
+    "id": 62,
+    "topic": 3,
+    "q": "User Rights Assignment nằm ở nhánh nào trong Local Security Policy?",
+    "opts": {
+      "A": "Account Policies",
+      "B": "Local Policies",
+      "C": "Public Key Policies",
+      "D": "Advanced Audit Policy Configuration"
+    },
+    "ans": "B",
+    "explain": "User Rights Assignment (gán quyền hệ thống cho user) nằm trong nhánh Local Policies (cùng với Audit Policy và Security Options).",
+    "tip": "User Rights Assignment nằm trong Local Policies."
+  },
+  {
+    "id": 63,
+    "topic": 3,
+    "q": "Quyền \"Change the system time\" cho phép user làm gì?",
+    "opts": {
+      "A": "Sao lưu dữ liệu",
+      "B": "Tắt máy",
+      "C": "Đăng nhập qua Remote Desktop",
+      "D": "Thay đổi thời gian hệ thống"
+    },
+    "ans": "D",
+    "explain": "Quyền 'Change the system time' cho phép user chỉnh sửa ngày giờ đồng hồ của máy tính.",
+    "tip": "System time = Giờ hệ thống."
+  },
+  {
+    "id": 64,
+    "topic": 3,
+    "q": "Quyền nào cho phép user tắt máy?",
+    "opts": {
+      "A": "Back up files and directories",
+      "B": "Shut down the system",
+      "C": "Log on locally",
+      "D": "Change the system time"
+    },
+    "ans": "B",
+    "explain": "Quyền 'Shut down the system' cấp phép cho user/group được quyền tắt máy (trên Windows Server, user thường mặc định không có quyền này).",
+    "tip": "Tắt máy = Shut down the system."
+  },
+  {
+    "id": 65,
+    "topic": 3,
+    "q": "Quyền nào cho phép user/group đăng nhập thông qua Remote Desktop?",
+    "opts": {
+      "A": "Back up files and directories",
+      "B": "Allow log on through Remote Desktop Services",
+      "C": "Allow log on locally",
+      "D": "Change the system time"
+    },
+    "ans": "B",
+    "explain": "Để đăng nhập điều khiển máy từ xa qua Remote Desktop, user/group phải được cấp quyền 'Allow log on through Remote Desktop Services'.",
+    "tip": "Remote Desktop → Allow log on through Remote Desktop Services."
+  },
+  {
+    "id": 66,
+    "topic": 3,
+    "q": "Enforce password history = 5, user đang dùng \"Password01\". Muốn dùng lại \"Password01\" thì user phải làm gì?",
+    "opts": {
+      "A": "Không bao giờ được dùng lại",
+      "B": "Chờ 5 ngày",
+      "C": "Đổi thêm 4 mật khẩu khác nhau",
+      "D": "Đổi thêm 5 mật khẩu khác nhau rồi mới đặt lại được Password01"
+    },
+    "ans": "D",
+    "explain": "Hệ thống nhớ 5 mật khẩu gần nhất (kể cả cái hiện tại khi đổi), nên phải xoay qua đủ 5 mật khẩu mới khác nhau để đẩy Password01 ra khỏi danh sách nhớ.",
+    "tip": "History = 5 → Phải đổi đủ 5 pass khác rồi mới quay về pass cũ."
+  },
+  {
+    "id": 67,
+    "topic": 3,
+    "q": "Maximum password age = 0 nghĩa là gì?",
+    "opts": {
+      "A": "Không cho phép đổi mật khẩu",
+      "B": "User phải đổi mật khẩu mỗi ngày",
+      "C": "Mật khẩu không bao giờ hết hạn",
+      "D": "Mật khẩu hết hạn ngay lập tức"
+    },
+    "ans": "C",
+    "explain": "Đặt Maximum password age = 0 nghĩa là bỏ giới hạn thời gian sử dụng, mật khẩu có thể dùng mãi mãi không hết hạn.",
+    "tip": "Max age = 0 → Không có hạn sử dụng (dùng mãi)."
+  },
+  {
+    "id": 68,
+    "topic": 3,
+    "q": "Minimum password age = 0 nghĩa là gì?",
+    "opts": {
+      "A": "Mật khẩu không bao giờ hết hạn",
+      "B": "Cho phép đổi mật khẩu bất kỳ lúc nào",
+      "C": "Mật khẩu phải đổi ngay",
+      "D": "Không cho phép đổi mật khẩu"
+    },
+    "ans": "B",
+    "explain": "Minimum password age = 0 nghĩa là không bắt chờ ngày nào cả, user vừa đổi mật khẩu xong muốn đổi tiếp ngay lập tức cũng được.",
+    "tip": "Min age = 0 → Thích đổi lúc nào thì đổi."
+  },
+  {
+    "id": 69,
+    "topic": 3,
+    "q": "Enforce password history = 0 nghĩa là gì?",
+    "opts": {
+      "A": "Không ghi nhớ mật khẩu cũ",
+      "B": "Không cho đổi mật khẩu",
+      "C": "Ghi nhớ toàn bộ mật khẩu cũ",
+      "D": "Mật khẩu không bao giờ hết hạn"
+    },
+    "ans": "A",
+    "explain": "Enforce password history = 0 tắt tính năng nhớ lịch sử, user có thể đặt lại mật khẩu cũ thoải mái.",
+    "tip": "History = 0 → Mất trí nhớ, không lưu pass cũ."
+  },
+  {
+    "id": 70,
+    "topic": 3,
+    "q": "Mục đích bảo mật chính của \"Minimum password age\" là gì?",
+    "opts": {
+      "A": "Ngăn user đổi liên tục nhiều lần để lách Enforce password history",
+      "B": "Tăng độ dài mật khẩu",
+      "C": "Buộc user đổi mật khẩu định kỳ",
+      "D": "Khóa tài khoản khi nhập sai"
+    },
+    "ans": "A",
+    "explain": "Nếu không đặt Minimum password age (VD: 1 ngày), user có thể đổi liền 5 mật khẩu trong 1 phút để quay lại dùng mật khẩu cũ, qua mặt Password history!",
+    "tip": "Min age sinh ra để chặn chiêu 'đổi liên thanh' lách History."
+  },
+  {
+    "id": 71,
+    "topic": 3,
+    "q": "Minimum password length = 12. Mật khẩu nào hợp lệ về độ dài?",
+    "opts": {
+      "A": "abc123",
+      "B": "MyServer@2026",
+      "C": "P@ss123",
+      "D": "Admin@1"
+    },
+    "ans": "B",
+    "explain": "Đếm số ký tự: 'MyServer@2026' dài 13 ký tự (≥ 12, hợp lệ). Các đáp án kia chỉ có 6, 7, 7 ký tự nên đều quá ngắn.",
+    "tip": "Đếm nhanh độ dài: MyServer@2026 = 13 ký tự ≥ 12!"
+  },
+  {
+    "id": 72,
+    "topic": 3,
+    "q": "Theo yêu cầu complexity, mật khẩu phải chứa ký tự từ ít nhất bao nhiêu nhóm trong 4 nhóm (hoa, thường, số, ký tự đặc biệt)?",
+    "opts": {
+      "A": "3",
+      "B": "2",
+      "C": "4",
+      "D": "1"
+    },
+    "ans": "A",
+    "explain": "Chính sách complexity yêu cầu mật khẩu có ký tự thuộc ít nhất 3 trên 4 nhóm: chữ HOA, chữ thường, chữ số, ký tự đặc biệt.",
+    "tip": "Luật phức tạp: Phải đủ 3 trên 4 loại ký tự."
+  },
+  {
+    "id": 73,
+    "topic": 3,
+    "q": "Theo yêu cầu complexity, mật khẩu không được chứa một phần tên tài khoản hoặc tên hiển thị quá bao nhiêu ký tự liên tiếp?",
+    "opts": {
+      "A": "6 ký tự",
+      "B": "2 ký tự",
+      "C": "4 ký tự",
+      "D": "8 ký tự"
+    },
+    "ans": "B",
+    "explain": "Theo luật complexity của Windows, mật khẩu không được chứa một phần tên tài khoản hoặc tên hiển thị dài quá 2 ký tự liên tiếp (từ 3 ký tự liên tiếp trở lên là bị chặn).",
+    "tip": "Trùng tên quá 2 ký tự liên tiếp (≥ 3 ký tự) là bị loại!"
+  },
+  {
+    "id": 74,
+    "topic": 3,
+    "q": "Account lockout threshold = 0 có nghĩa là gì?",
+    "opts": {
+      "A": "Khóa tài khoản vĩnh viễn",
+      "B": "Không cho đăng nhập",
+      "C": "Tắt tính năng khóa tài khoản",
+      "D": "Khóa tài khoản ngay lần sai đầu tiên"
+    },
+    "ans": "C",
+    "explain": "Account lockout threshold = 0 nghĩa là KHÔNG áp dụng khóa tài khoản (nhập sai bao nhiêu lần cũng không bị khóa).",
+    "tip": "Bẫy kinh điển: Threshold = 0 là TẮT khóa!"
+  },
+  {
+    "id": 75,
+    "topic": 3,
+    "q": "Account lockout duration = 0 có nghĩa là gì?",
+    "opts": {
+      "A": "Tài khoản không bao giờ bị khóa",
+      "B": "Tài khoản bị xóa",
+      "C": "Tài khoản được mở khóa ngay",
+      "D": "Tài khoản bị khóa cho đến khi Administrator mở khóa thủ công"
+    },
+    "ans": "D",
+    "explain": "Ngược lại với threshold, Account lockout duration = 0 có nghĩa là khóa VĨNH VIỄN không tự mở, phải chờ Administrator vào mở tay!",
+    "tip": "Bẫy kinh điển: Duration = 0 là KHÓA MÃI tới khi Admin mở tay!"
+  },
+  {
+    "id": 76,
+    "topic": 3,
+    "q": "Giá trị hợp lệ của Account lockout duration nằm trong khoảng nào?",
+    "opts": {
+      "A": "0 đến 999 phút",
+      "B": "0 đến 99.999 phút",
+      "C": "0 đến 30 ngày",
+      "D": "1 đến 24 giờ"
+    },
+    "ans": "B",
+    "explain": "Giá trị hợp lệ của Account lockout duration trong Windows nằm trong khoảng từ 0 đến 99.999 phút.",
+    "tip": "Con số giới hạn của Lockout duration: 0 → 99.999 phút."
+  },
+  {
+    "id": 77,
+    "topic": 3,
+    "q": "Ràng buộc giữa \"Reset account lockout counter after\" và \"Account lockout duration\" là gì?",
+    "opts": {
+      "A": "Cả hai phải bằng 0",
+      "B": "Reset counter phải lớn hơn Lockout duration",
+      "C": "Reset counter phải nhỏ hơn hoặc bằng Lockout duration",
+      "D": "Không có ràng buộc"
+    },
+    "ans": "C",
+    "explain": "Thời gian xóa bộ đếm sai (Reset account lockout counter after) bắt buộc phải nhỏ hơn hoặc bằng (≤) thời gian khóa (Account lockout duration).",
+    "tip": "Quy tắc bắt buộc: Reset ≤ Duration."
+  },
+  {
+    "id": 78,
+    "topic": 3,
+    "q": "Mục đích chính của Account Lockout Policy là gì?",
+    "opts": {
+      "A": "Ngăn dò mật khẩu bằng brute force hoặc tấn công từ điển",
+      "B": "Ghi log truy cập file",
+      "C": "Mã hóa mật khẩu trong SAM",
+      "D": "Bắt buộc đổi mật khẩu định kỳ"
+    },
+    "ans": "A",
+    "explain": "Khóa tài khoản sau vài lần nhập sai làm tê liệt các công cụ thử mật khẩu tự động hàng nghìn lần (brute force / dictionary attack).",
+    "tip": "Lockout = Chống hacker dò pass tự động (brute force)."
+  },
+  {
+    "id": 79,
+    "topic": 3,
+    "q": "Giá trị khuyến dùng cho Enforce password history trong bài lab là bao nhiêu?",
+    "opts": {
+      "A": "0",
+      "B": "42",
+      "C": "24",
+      "D": "5"
+    },
+    "ans": "C",
+    "explain": "Giá trị khuyến dùng chuẩn của Microsoft và trong bài lab cho Enforce password history là 24 mật khẩu.",
+    "tip": "Bộ đôi khuyến nghị chuẩn lab: History = 24, Max age = 42 ngày!"
+  },
+  {
+    "id": 80,
+    "topic": 3,
+    "q": "Giá trị khuyến dùng cho Maximum password age trong bài lab là bao nhiêu ngày?",
+    "opts": {
+      "A": "90",
+      "B": "24",
+      "C": "1",
+      "D": "42"
+    },
+    "ans": "D",
+    "explain": "Giá trị khuyến dùng chuẩn (và mặc định trong Default Domain Policy) cho Maximum password age là 42 ngày.",
+    "tip": "Nhớ cặp số đảo nhau: History 24 – Max age 42!"
+  },
+  {
+    "id": 81,
+    "topic": 3,
+    "q": "Trên Windows Server mặc định, tạo user với mật khẩu \"123\" thì kết quả là gì?",
+    "opts": {
+      "A": "Tạo thành công nhưng bắt đổi mật khẩu",
+      "B": "Tạo thành công nhưng account bị disable",
+      "C": "Tạo thành công",
+      "D": "Báo lỗi vì không thỏa yêu cầu độ phức tạp"
+    },
+    "ans": "D",
+    "explain": "Trên Windows Server, chính sách Password Complexity mặc định đang BẬT nên mật khẩu yếu như '123' sẽ bị từ chối ngay khi tạo user.",
+    "tip": "Server mặc định bật Complexity → đặt pass '123' là báo lỗi ngay."
+  },
+  {
+    "id": 82,
+    "topic": 3,
+    "q": "Policy \"Do not require CTRL+ALT+DEL\" nằm ở mục nào?",
+    "opts": {
+      "A": "Local Policies → Security Options",
+      "B": "Local Policies → Audit Policy",
+      "C": "Local Policies → User Rights Assignment",
+      "D": "Account Policies → Password Policy"
+    },
+    "ans": "A",
+    "explain": "Policy 'Interactive logon: Do not require CTRL+ALT+DEL' nằm trong nhánh Local Policies → Security Options.",
+    "tip": "Các tùy chọn màn hình đăng nhập (CTRL+ALT+DEL, thông báo) → Security Options."
+  },
+  {
+    "id": 83,
+    "topic": 3,
+    "q": "Để hiển thị một thông báo khi user đăng nhập, ta cấu hình policy nào?",
+    "opts": {
+      "A": "Do not require CTRL+ALT+DEL",
+      "B": "Message text/title for users attempting to log on",
+      "C": "Turn off Autoplay",
+      "D": "Display Shutdown Event Tracker"
+    },
+    "ans": "B",
+    "explain": "Để hiện bảng thông báo chào mừng hoặc cảnh báo bảo mật trước khi đăng nhập, ta cấu hình 'Interactive logon: Message title / Message text for users attempting to log on'.",
+    "tip": "Hiện thông báo lúc đăng nhập → Message text/title for users attempting to log on."
+  },
+  {
+    "id": 84,
+    "topic": 4,
+    "q": "Share permission có tác dụng với loại đăng nhập nào?",
+    "opts": {
+      "A": "Cả local và network",
+      "B": "Chỉ user log on locally",
+      "C": "Chỉ tài khoản Administrator",
+      "D": "Chỉ user log on from network"
+    },
+    "ans": "D",
+    "explain": "Share permission chỉ kiểm soát các kết nối đi vào qua mạng (Log on from network); người ngồi trực tiếp trên máy (local) không chịu tác dụng của quyền Share.",
+    "tip": "Share = Cửa sổ ngoài đường → Chỉ áp dụng cho khách qua mạng."
+  },
+  {
+    "id": 85,
+    "topic": 4,
+    "q": "Share permission có mấy loại quyền?",
+    "opts": {
+      "A": "6 loại như quyền NTFS chuẩn",
+      "B": "4 loại: Read, Write, Modify, Full Control",
+      "C": "2 loại: Allow, Deny",
+      "D": "3 loại: Read, Change, Full Control"
+    },
+    "ans": "D",
+    "explain": "Share permission rất gọn, chỉ có đúng 3 mức quyền: Read (đọc), Change (sửa/thêm/xóa) và Full Control (toàn quyền).",
+    "tip": "Share chỉ có 3 quyền: Read – Change – Full Control (không có Modify!)."
+  },
+  {
+    "id": 86,
+    "topic": 4,
+    "q": "Share permission áp dụng được trên hệ thống tập tin nào?",
+    "opts": {
+      "A": "Chỉ NTFS",
+      "B": "Chỉ FAT32",
+      "C": "NTFS, ReFS và FAT32",
+      "D": "Chỉ ReFS"
+    },
+    "ans": "C",
+    "explain": "Khác với NTFS permission chỉ chạy trên NTFS, Share permission là tính năng mạng nên áp dụng được trên cả NTFS, ReFS lẫn FAT32.",
+    "tip": "Share dễ tính: NTFS, ReFS hay FAT32 đều chơi được hết."
+  },
+  {
+    "id": 87,
+    "topic": 4,
+    "q": "Chia sẻ ẩn (hidden share) có đặc điểm gì về tên?",
+    "opts": {
+      "A": "Có dấu @ ở cuối tên",
+      "B": "Tên viết hoa toàn bộ",
+      "C": "Có dấu $ ở cuối tên share",
+      "D": "Có dấu # ở đầu tên"
+    },
+    "ans": "C",
+    "explain": "Thêm ký tự $ vào cuối tên chia sẻ (VD: BiMat$) sẽ biến nó thành Hidden Share — không hiện khi người khác duyệt \\\\TênMáy.",
+    "tip": "Đuôi $ = Chia sẻ ẩn (Hidden Share)."
+  },
+  {
+    "id": 88,
+    "topic": 4,
+    "q": "Lệnh nào liệt kê các thư mục đang được chia sẻ trên máy?",
+    "opts": {
+      "A": "net use",
+      "B": "net share",
+      "C": "ipconfig /all",
+      "D": "net user"
+    },
+    "ans": "B",
+    "explain": "Chạy lệnh net share trong CMD sẽ liệt kê tất cả các thư mục đang được chia sẻ (kể cả share ẩn $) trên máy hiện tại.",
+    "tip": "Xem máy đang share gì → net share."
+  },
+  {
+    "id": 89,
+    "topic": 4,
+    "q": "Administrative share nào tương ứng với thư mục %Systemroot% (thư mục Windows)?",
+    "opts": {
+      "A": "IPC$",
+      "B": "PRINT$",
+      "C": "C$",
+      "D": "ADMIN$"
+    },
+    "ans": "D",
+    "explain": "ADMIN$ là administrative share mặc định trỏ thẳng tới thư mục hệ điều hành %Systemroot% (thường là C:\\Windows).",
+    "tip": "ADMIN$ = C:\\Windows (%Systemroot%)."
+  },
+  {
+    "id": 90,
+    "topic": 4,
+    "q": "Administrative share cho thư mục gốc ổ D là gì?",
+    "opts": {
+      "A": "D$",
+      "B": "DRIVE_D",
+      "C": "D#",
+      "D": "ADMIN$"
+    },
+    "ans": "A",
+    "explain": "Windows tự động tạo administrative share cho thư mục gốc mỗi phân vùng ổ đĩa theo dạng <KýTựỔ>$ như C$, D$, E$...",
+    "tip": "Gốc ổ D = D$, gốc ổ C = C$."
+  },
+  {
+    "id": 91,
+    "topic": 4,
+    "q": "Map Network Drive là gì?",
+    "opts": {
+      "A": "Tạo phân vùng mới trên ổ cứng",
+      "B": "Sao chép toàn bộ share folder về máy local",
+      "C": "Tạo kết nối trên máy local tới một share folder ở máy xa, gán ký tự ổ đĩa",
+      "D": "Chia sẻ ổ đĩa local cho máy khác"
+    },
+    "ans": "C",
+    "explain": "Map Network Drive giúp ánh xạ một thư mục share ở máy xa thành một ký tự ổ đĩa (VD: Y:, Z:) ngay trên máy local để mở nhanh như ổ cứng thật.",
+    "tip": "Map Network Drive = Gắn tên ổ đĩa (Y:, Z:) cho thư mục mạng."
+  },
+  {
+    "id": 92,
+    "topic": 4,
+    "q": "Lệnh nào map share \\\\PC01\\BiMat$ thành ổ Y:?",
+    "opts": {
+      "A": "net use Y: \\\\PC01\\BiMat$",
+      "B": "map Y: \\\\PC01\\BiMat$",
+      "C": "net mount Y: \\\\PC01\\BiMat$",
+      "D": "net share Y: \\\\PC01\\BiMat$"
+    },
+    "ans": "A",
+    "explain": "Cú pháp chuẩn để map ổ đĩa mạng bằng CMD là: net use <ỔĐĩa>: \\\\<Máy>\\<Share>.",
+    "tip": "Dùng (map) share máy khác → net use Y: \\\\Máy\\Share."
+  },
+  {
+    "id": 93,
+    "topic": 4,
+    "q": "Windows dùng giao thức nào để chia sẻ file và máy in qua mạng?",
+    "opts": {
+      "A": "HTTP",
+      "B": "SNMP",
+      "C": "SMB (Server Message Block)",
+      "D": "FTP"
+    },
+    "ans": "C",
+    "explain": "Giao thức tiêu chuẩn của Windows để chia sẻ tập tin, thư mục và máy in qua mạng nội bộ là SMB (Server Message Block).",
+    "tip": "Chia sẻ file/máy in Windows = Giao thức SMB."
+  },
+  {
+    "id": 94,
+    "topic": 4,
+    "q": "Công cụ Computer Management được mở bằng lệnh nào?",
+    "opts": {
+      "A": "devmgmt.msc",
+      "B": "compmgmt.msc",
+      "C": "diskmgmt.msc",
+      "D": "services.msc"
+    },
+    "ans": "B",
+    "explain": "Lệnh compmgmt.msc (COMPuter ManaGeMenT) mở công cụ Computer Management để quản lý đĩa, dịch vụ, user và Shared Folders.",
+    "tip": "COMP-MGMT = Computer Management."
+  },
+  {
+    "id": 95,
+    "topic": 4,
+    "q": "Để thấy hộp thoại Advanced Sharing, lab yêu cầu bỏ chọn tùy chọn nào trong Folder Options?",
+    "opts": {
+      "A": "Hide extensions for known file types",
+      "B": "Hide protected operating system files",
+      "C": "Show hidden files",
+      "D": "Use Sharing Wizard (Recommended)"
+    },
+    "ans": "D",
+    "explain": "Mặc định Windows dùng Sharing Wizard rút gọn. Muốn thấy nút Advanced Sharing để chỉnh quyền chi tiết, ta bỏ chọn 'Use Sharing Wizard (Recommended)' trong Folder Options.",
+    "tip": "Muốn dùng Advanced Sharing → tắt Sharing Wizard đi."
+  },
+  {
+    "id": 96,
+    "topic": 4,
+    "q": "Quyền Change trong share permission bao gồm những gì?",
+    "opts": {
+      "A": "Đọc, ghi và thay đổi phân quyền",
+      "B": "Chiếm quyền sở hữu file",
+      "C": "Chỉ đọc và chạy file",
+      "D": "Thêm/xóa file và folder, sửa dữ liệu, cùng mọi quyền của Read"
+    },
+    "ans": "D",
+    "explain": "Quyền Change cho phép làm mọi thứ của Read, cộng thêm tạo mới, sửa nội dung và xóa file/thư mục (nhưng không được sửa phân quyền hay chiếm sở hữu).",
+    "tip": "Change = Read + Thêm/Sửa/Xóa (chưa được đổi quyền)."
+  },
+  {
+    "id": 97,
+    "topic": 4,
+    "q": "Quyền nào trong share permission cho phép thay đổi phân quyền và chiếm quyền sở hữu?",
+    "opts": {
+      "A": "Full Control",
+      "B": "Read",
+      "C": "Modify",
+      "D": "Change"
+    },
+    "ans": "A",
+    "explain": "Chỉ có quyền cao nhất là Full Control mới cho phép thay đổi phân quyền (Change permissions) và chiếm quyền sở hữu (Take ownership).",
+    "tip": "Đổi quyền + Chiếm sở hữu → chỉ Full Control mới có."
+  },
+  {
+    "id": 98,
+    "topic": 4,
+    "q": "Với quyền Read trên share, user có thể làm gì?",
+    "opts": {
+      "A": "Thay đổi phân quyền",
+      "B": "Tạo file mới trong share",
+      "C": "Xóa file trong share",
+      "D": "Xem tên file/folder, thuộc tính, dữ liệu và chạy ứng dụng"
+    },
+    "ans": "D",
+    "explain": "Quyền Read trên share cho phép xem danh sách file/folder, thuộc tính, đọc dữ liệu và chạy chương trình bên trong nhưng không thể sửa hay xóa.",
+    "tip": "Read = Chỉ xem, đọc và chạy — tuyệt đối không ghi/xóa."
+  },
+  {
+    "id": 99,
+    "topic": 4,
+    "q": "Trong Computer Management → Shared Folders, mục nào cho biết máy nào đang kết nối?",
+    "opts": {
+      "A": "Services",
+      "B": "Shares",
+      "C": "Open Files",
+      "D": "Sessions"
+    },
+    "ans": "D",
+    "explain": "Trong Shared Folders của Computer Management: mục Sessions hiển thị danh sách các máy/user đang có phiên kết nối tới máy chủ.",
+    "tip": "Ai đang kết nối → xem Sessions (phiên)."
+  },
+  {
+    "id": 100,
+    "topic": 4,
+    "q": "Trong Computer Management → Shared Folders, mục nào cho biết file nào đang được người dùng mạng mở?",
+    "opts": {
+      "A": "Open Files",
+      "B": "Event Viewer",
+      "C": "Shares",
+      "D": "Sessions"
+    },
+    "ans": "A",
+    "explain": "Mục Open Files liệt kê chính xác những tập tin nào đang bị người dùng mạng mở và ai đang mở chúng.",
+    "tip": "File nào đang bị mở → xem Open Files."
+  },
+  {
+    "id": 101,
+    "topic": 4,
+    "q": "Thư mục được share với tên BiMat$. Khi PC02 truy cập \\\\PC01 thì sao?",
+    "opts": {
+      "A": "Không thể truy cập bằng bất kỳ cách nào",
+      "B": "Chỉ truy cập được bằng lệnh net share",
+      "C": "Không thấy BiMat$ trong danh sách, nhưng truy cập trực tiếp \\\\PC01\\BiMat$ vẫn được",
+      "D": "Thấy BiMat$ như share thường"
+    },
+    "ans": "C",
+    "explain": "Dấu $ chỉ ẩn tên share khỏi danh sách duyệt chung chứ không khóa truy cập; ai biết đúng đường dẫn \\\\PC01\\BiMat$ (và có quyền) vẫn vào được bình thường.",
+    "tip": "Share ẩn $ = Giấu khỏi danh sách, gõ thẳng tên vẫn vào được."
+  },
+  {
+    "id": 102,
+    "topic": 4,
+    "q": "Một folder có thể được chia sẻ với nhiều tên khác nhau không?",
+    "opts": {
+      "A": "Có, thêm share name mới bằng nút Add trong Advanced Sharing",
+      "B": "Chỉ khi folder nằm trên FAT32",
+      "C": "Không, mỗi folder chỉ có một share name",
+      "D": "Có, nhưng phải tạo bản copy folder"
+    },
+    "ans": "A",
+    "explain": "Một thư mục vật lý có thể chia sẻ dưới nhiều tên khác nhau bằng nút Add trong Advanced Sharing, mỗi tên gán bộ quyền Share riêng.",
+    "tip": "1 thư mục thật có thể mở nhiều 'cửa sổ' (Add thêm share name)."
+  },
+  {
+    "id": 103,
+    "topic": 4,
+    "q": "Các administrative share như C$, ADMIN$ được tạo ra để làm gì?",
+    "opts": {
+      "A": "Cho Administrator, chương trình và dịch vụ quản lý máy tính qua mạng",
+      "B": "Lưu trữ profile người dùng",
+      "C": "Cho user Guest truy cập dữ liệu",
+      "D": "Lưu bản sao lưu hệ thống"
+    },
+    "ans": "A",
+    "explain": "Các Administrative Shares (C$, ADMIN$...) được Windows tạo tự động phục vụ quản trị viên, chương trình và dịch vụ quản trị hệ thống từ xa.",
+    "tip": "Administrative share = Cổng hậu quản trị từ xa cho Admin & dịch vụ."
+  },
+  {
+    "id": 104,
+    "topic": 4,
+    "q": "Tính năng Access-based Enumeration (ABE) có tác dụng gì?",
+    "opts": {
+      "A": "Ẩn các thư mục mà user không có quyền truy cập khỏi danh sách hiển thị",
+      "B": "Mã hóa dữ liệu trên share",
+      "C": "Giới hạn dung lượng share",
+      "D": "Chặn loại file theo phần mở rộng"
+    },
+    "ans": "A",
+    "explain": "Access-based Enumeration (ABE) giúp user chỉ nhìn thấy những thư mục/file mà họ thực sự có quyền đọc; cái gì không có quyền sẽ bị giấu sạch khỏi mắt họ.",
+    "tip": "ABE = Không có quyền thì khỏi nhìn thấy luôn!"
+  },
+  {
+    "id": 105,
+    "topic": 4,
+    "q": "Khi tạo Map Network Drive, ký tự ổ đĩa cần thỏa điều kiện gì?",
+    "opts": {
+      "A": "Phải là ký tự C",
+      "B": "Không trùng với ký tự đã dùng cho ổ đĩa trên máy local",
+      "C": "Phải trùng với ký tự ổ trên máy chủ",
+      "D": "Phải là ký tự A hoặc B"
+    },
+    "ans": "B",
+    "explain": "Ký tự ổ đĩa mạng phải là chữ cái còn trống, không được trùng với các ổ đĩa vật lý hay ổ mạng đã gán sẵn trên máy local.",
+    "tip": "Chọn chữ cái ổ đĩa chưa ai dùng trên máy mình."
+  },
+  {
+    "id": 106,
+    "topic": 5,
+    "q": "CIFS (Common Internet File System) là tên gọi cũ của phiên bản SMB nào?",
+    "opts": {
+      "A": "SMB 3.0",
+      "B": "SMB 2.0",
+      "C": "SMB 3.1.1",
+      "D": "SMB 1.0"
+    },
+    "ans": "D",
+    "explain": "CIFS (Common Internet File System) là tên gọi cũ của phiên bản SMB 1.0 từ thập niên 1990, nay đã lỗi thời và thường bị tắt vì lý do bảo mật.",
+    "tip": "CIFS = Tên cũ thời xưa của SMB 1.0."
+  },
+  {
+    "id": 107,
+    "topic": 5,
+    "q": "Samba là gì?",
+    "opts": {
+      "A": "Công cụ quản lý share trên Windows",
+      "B": "Giao thức thay thế SMB",
+      "C": "Phiên bản SMB mới nhất của Microsoft",
+      "D": "Bản triển khai SMB mã nguồn mở trên Linux/Unix"
+    },
+    "ans": "D",
+    "explain": "Samba là bộ phần mềm mã nguồn mở triển khai lại giao thức SMB trên Linux/Unix để chia sẻ file và máy in mượt mà với Windows.",
+    "tip": "Samba = Phiên bản SMB mã nguồn mở cho Linux/Unix."
+  },
+  {
+    "id": 108,
+    "topic": 5,
+    "q": "SMB là giao thức tầng nào, hoạt động theo mô hình gì?",
+    "opts": {
+      "A": "Tầng liên kết dữ liệu, mô hình token ring",
+      "B": "Tầng ứng dụng, mô hình client/server (yêu cầu – phản hồi)",
+      "C": "Tầng vật lý, mô hình peer-to-peer",
+      "D": "Tầng mạng, mô hình broadcast"
+    },
+    "ans": "B",
+    "explain": "SMB hoạt động ở tầng ứng dụng (Application Layer) theo mô hình Client/Server: client gửi yêu cầu (request), server trả phản hồi (response).",
+    "tip": "SMB = Tầng Ứng dụng + Client/Server."
+  },
+  {
+    "id": 109,
+    "topic": 5,
+    "q": "Cổng mặc định khi SMB chạy trực tiếp qua TCP là gì?",
+    "opts": {
+      "A": "UDP 53",
+      "B": "TCP 80",
+      "C": "TCP 139",
+      "D": "TCP 445"
+    },
+    "ans": "D",
+    "explain": "Từ Windows 2000 trở đi, SMB chạy trực tiếp trên TCP sử dụng cổng mặc định cực kỳ quen thuộc là TCP 445.",
+    "tip": "SMB trực tiếp qua TCP = Cổng 445!"
+  },
+  {
+    "id": 110,
+    "topic": 5,
+    "q": "SMB over QUIC sử dụng cổng nào?",
+    "opts": {
+      "A": "TCP 445",
+      "B": "UDP 443",
+      "C": "TCP 3389",
+      "D": "UDP 137"
+    },
+    "ans": "B",
+    "explain": "SMB over QUIC đóng gói SMB trong giao thức QUIC (TLS 1.3 trên UDP) qua cổng UDP 443, giúp truy cập file an toàn qua Internet mà không cần VPN.",
+    "tip": "SMB over QUIC = UDP 443 (giống 443 của HTTPS nhưng chạy UDP)."
+  },
+  {
+    "id": 111,
+    "topic": 5,
+    "q": "SMB qua NetBIOS (NBT) sử dụng các cổng nào?",
+    "opts": {
+      "A": "UDP 137, 138 và TCP 139",
+      "B": "TCP 445 và UDP 443",
+      "C": "TCP 3389",
+      "D": "TCP 20 và 21"
+    },
+    "ans": "A",
+    "explain": "Kiểu cũ chạy SMB qua NetBIOS over TCP/IP (NBT) sử dụng bộ 3 cổng: UDP 137 (Name), UDP 138 (Datagram) và TCP 139 (Session).",
+    "tip": "NetBIOS cổ điển = Bộ ba liên tiếp 137, 138 (UDP) & 139 (TCP)."
+  },
+  {
+    "id": 112,
+    "topic": 5,
+    "q": "Windows 7 / Server 2008 R2 hỗ trợ dialect SMB cao nhất là gì?",
+    "opts": {
+      "A": "SMB 2.1",
+      "B": "SMB 3.1.1",
+      "C": "SMB 2.0.2",
+      "D": "SMB 3.0"
+    },
+    "ans": "A",
+    "explain": "Thang phiên bản theo Windows: Vista/2008 dùng 2.0.2 → Windows 7 / Server 2008 R2 hỗ trợ tối đa SMB 2.1.",
+    "tip": "Win 7 / Server 2008 R2 = SMB 2.1."
+  },
+  {
+    "id": 113,
+    "topic": 5,
+    "q": "Windows 8 / Server 2012 đi kèm dialect SMB nào?",
+    "opts": {
+      "A": "SMB 2.1",
+      "B": "SMB 1.0",
+      "C": "SMB 3.0",
+      "D": "SMB 3.1.1"
+    },
+    "ans": "C",
+    "explain": "Windows 8 và Windows Server 2012 đánh dấu bước nhảy lớn lên thế hệ SMB 3.0.",
+    "tip": "Win 8 / Server 2012 = SMB 3.0."
+  },
+  {
+    "id": 114,
+    "topic": 5,
+    "q": "Dialect SMB 3.1.1 có từ hệ điều hành nào?",
+    "opts": {
+      "A": "Windows 7 / Server 2008 R2",
+      "B": "Windows 10 / Server 2016 trở lên",
+      "C": "Windows Vista / Server 2008",
+      "D": "Windows XP / Server 2003"
+    },
+    "ans": "B",
+    "explain": "SMB 3.1.1 là dialect mới và bảo mật cao, được giới thiệu từ Windows 10 và Windows Server 2016 trở về sau.",
+    "tip": "Win 10 / Server 2016 trở lên = SMB 3.1.1."
+  },
+  {
+    "id": 115,
+    "topic": 5,
+    "q": "Windows 11 kết nối tới Windows Server 2008 R2 sẽ dùng dialect SMB nào?",
+    "opts": {
+      "A": "SMB 2.1",
+      "B": "SMB 3.0",
+      "C": "SMB 1.0",
+      "D": "SMB 3.1.1"
+    },
+    "ans": "A",
+    "explain": "Khi thương lượng, hai máy luôn chọn dialect cao nhất mà CẢ HAI cùng hỗ trợ. Win 11 hỗ trợ tới 3.1.1, Server 2008 R2 chỉ tới 2.1 → chốt dùng SMB 2.1.",
+    "tip": "Thương lượng SMB = Lấy mức cao nhất mà bên yếu hơn hỗ trợ (2008 R2 → 2.1)."
+  },
+  {
+    "id": 116,
+    "topic": 5,
+    "q": "SMB 2.0.2 (Vista / Server 2008) có điểm mới nào?",
+    "opts": {
+      "A": "Thiết kế lại, giảm còn 19 lệnh, durable handle, signing HMAC-SHA256",
+      "B": "Nén LZ4",
+      "C": "SMB over QUIC",
+      "D": "Mã hóa AES-128-CCM và Multichannel"
+    },
+    "ans": "A",
+    "explain": "SMB 2.0.2 (Vista/2008) đập đi xây lại SMB1: tinh gọn từ hơn 100 lệnh xuống chỉ còn 19 lệnh, thêm durable handle và ký số HMAC-SHA256.",
+    "tip": "SMB 2.0.2 = Cuộc đại tu: còn 19 lệnh + Durable handle + HMAC-SHA256."
+  },
+  {
+    "id": 117,
+    "topic": 5,
+    "q": "Leasing, large MTU và BranchCache xuất hiện ở dialect nào?",
+    "opts": {
+      "A": "SMB 3.0",
+      "B": "SMB 2.0.2",
+      "C": "SMB 1.0",
+      "D": "SMB 2.1"
+    },
+    "ans": "D",
+    "explain": "SMB 2.1 (Win 7 / 2008 R2) bổ sung 3 tính năng tối ưu mạng nổi tiếng: Leasing, Large MTU và BranchCache.",
+    "tip": "SMB 2.1 = Bộ ba tối ưu: Leasing + Large MTU + BranchCache."
+  },
+  {
+    "id": 118,
+    "topic": 5,
+    "q": "Mã hóa AES-128-CCM, Multichannel và SMB Direct xuất hiện ở dialect nào?",
+    "opts": {
+      "A": "SMB 3.0",
+      "B": "SMB 2.1",
+      "C": "SMB 3.0.2",
+      "D": "SMB 1.0"
+    },
+    "ans": "A",
+    "explain": "SMB 3.0 (Win 8 / 2012) lần đầu đưa vào mã hóa đầu-cuối AES-128-CCM, SMB Multichannel và SMB Direct (RDMA).",
+    "tip": "SMB 3.0 = Bước nhảy lớn: Mã hóa AES-128-CCM + Multichannel + SMB Direct."
+  },
+  {
+    "id": 119,
+    "topic": 5,
+    "q": "Pre-authentication integrity (SHA-512) là tính năng của dialect nào?",
+    "opts": {
+      "A": "SMB 3.0",
+      "B": "SMB 2.0.2",
+      "C": "SMB 3.1.1",
+      "D": "SMB 2.1"
+    },
+    "ans": "C",
+    "explain": "SMB 3.1.1 thêm cơ chế Pre-authentication integrity dùng hàm băm SHA-512 để chống tấn công hạ cấp giao thức ngay từ bước thương lượng.",
+    "tip": "3.1.1 = Siêu bảo mật: Pre-auth integrity SHA-512."
+  },
+  {
+    "id": 120,
+    "topic": 5,
+    "q": "SMB 3.0.2 (Windows 8.1 / Server 2012 R2) có điểm đáng chú ý nào?",
+    "opts": {
+      "A": "Cho phép gỡ bỏ SMB1, cải tiến Scale-Out File Server",
+      "B": "Thêm nén LZ4",
+      "C": "Thêm SMB over QUIC",
+      "D": "Lần đầu có durable handle"
+    },
+    "ans": "A",
+    "explain": "SMB 3.0.2 (Windows 8.1 / Server 2012 R2) nổi bật với việc cho phép gỡ bỏ hoàn toàn SMB1 và cải tiến Scale-Out File Server.",
+    "tip": "3.0.2 (Win 8.1/2012 R2) = Gỡ được SMB1 + nâng cấp Scale-Out File Server."
+  },
+  {
+    "id": 121,
+    "topic": 5,
+    "q": "Ở bước SESSION_SETUP, SMB xác thực qua cơ chế nào?",
+    "opts": {
+      "A": "Chỉ Basic Authentication",
+      "B": "Chứng chỉ TLS bắt buộc",
+      "C": "Chỉ NTLM",
+      "D": "SPNEGO (ưu tiên Kerberos, có thể quay về NTLM)"
+    },
+    "ans": "D",
+    "explain": "Ở bước SESSION_SETUP, SMB dùng cơ chế thương lượng xác thực SPNEGO: trong Domain sẽ ưu tiên dùng Kerberos, nếu không được mới quay về NTLM.",
+    "tip": "SESSION_SETUP = SPNEGO (Kerberos trước, NTLM sau)."
+  },
+  {
+    "id": 122,
+    "topic": 5,
+    "q": "Ở bước nào của phiên SMB, share permission được kiểm tra?",
+    "opts": {
+      "A": "TREE_CONNECT",
+      "B": "NEGOTIATE",
+      "C": "SESSION_SETUP",
+      "D": "LOGOFF"
+    },
+    "ans": "A",
+    "explain": "Bước TREE_CONNECT kết nối vào một thư mục chia sẻ cụ thể (VD: \\\\Server\\Share), nên chính tại đây Share Permission được kiểm tra.",
+    "tip": "Vào khu Share (TREE_CONNECT) → kiểm tra vé Share Permission."
+  },
+  {
+    "id": 123,
+    "topic": 5,
+    "q": "Ở bước nào của phiên SMB, NTFS ACL được kiểm tra và Oplock/Lease được cấp?",
+    "opts": {
+      "A": "TREE_CONNECT",
+      "B": "CREATE",
+      "C": "NEGOTIATE",
+      "D": "CLOSE"
+    },
+    "ans": "B",
+    "explain": "Bước CREATE dùng để mở hoặc tạo một file/folder cụ thể, nên lúc này hệ thống kiểm tra NTFS ACL và cấp Oplock/Lease cho file đó.",
+    "tip": "Chạm vào file (CREATE) → kiểm tra khóa NTFS ACL & cấp Oplock/Lease."
+  },
+  {
+    "id": 124,
+    "topic": 5,
+    "q": "Thứ tự kết thúc một phiên SMB là gì?",
+    "opts": {
+      "A": "CLOSE → TREE_DISCONNECT → LOGOFF",
+      "B": "CLOSE → LOGOFF → TREE_DISCONNECT",
+      "C": "TREE_DISCONNECT → CLOSE → LOGOFF",
+      "D": "LOGOFF → TREE_DISCONNECT → CLOSE"
+    },
+    "ans": "A",
+    "explain": "Đóng phiên theo đúng thứ tự từ trong ra ngoài (ngược lúc mở): Đóng file (CLOSE) → Rời thư mục share (TREE_DISCONNECT) → Đăng xuất phiên (LOGOFF).",
+    "tip": "Đóng từ trong ra ngoài: File (CLOSE) → Share (TREE_DISCONNECT) → Phiên (LOGOFF)."
+  },
+  {
+    "id": 125,
+    "topic": 5,
+    "q": "Ở bước NEGOTIATE, client và server thỏa thuận những gì?",
+    "opts": {
+      "A": "Dialect, khả năng hỗ trợ (signing, encryption, multichannel…), thuật toán mã hóa và nén",
+      "B": "Tên share cần kết nối",
+      "C": "Ký tự ổ đĩa map",
+      "D": "Quyền NTFS trên file"
+    },
+    "ans": "A",
+    "explain": "NEGOTIATE là bước 'bắt tay mở đầu' để client và server thống nhất ngôn ngữ (dialect), tính năng hỗ trợ và thuật toán mã hóa/nén.",
+    "tip": "NEGOTIATE = Đàm phán đầu giờ (phiên bản, mã hóa, nén, tính năng)."
+  },
+  {
+    "id": 126,
+    "topic": 5,
+    "q": "Cơ chế \"Credits\" trong SMB có tác dụng gì?",
+    "opts": {
+      "A": "Xác thực người dùng",
+      "B": "Tính phí sử dụng share",
+      "C": "Cho phép client gửi nhiều yêu cầu song song mà không làm quá tải server",
+      "D": "Nén dữ liệu"
+    },
+    "ans": "C",
+    "explain": "Server cấp 'Credits' (hạn mức) cho client để client biết mình được gửi đồng thời bao nhiêu yêu cầu, vừa tăng tốc vừa bảo vệ server khỏi bị quá tải.",
+    "tip": "Credits = Hạn mức gửi song song chống quá tải server."
+  },
+  {
+    "id": 127,
+    "topic": 5,
+    "q": "Cơ chế \"Compounding\" trong SMB là gì?",
+    "opts": {
+      "A": "Gộp nhiều share thành một namespace",
+      "B": "Nén file trước khi gửi",
+      "C": "Kết hợp nhiều card mạng",
+      "D": "Gộp nhiều lệnh vào một gói để giảm số vòng truyền"
+    },
+    "ans": "D",
+    "explain": "Compounding gom nhiều lệnh liên tiếp (VD: CREATE + READ + CLOSE) vào chung 1 gói tin để tiết kiệm độ trễ mạng (giảm số vòng đi-về).",
+    "tip": "Compounding = Gom đơn nhiều lệnh vào 1 gói tin cho nhanh."
+  },
+  {
+    "id": 128,
+    "topic": 5,
+    "q": "SMB Multichannel mang lại lợi ích gì?",
+    "opts": {
+      "A": "Giảm số lệnh SMB còn 19",
+      "B": "Truy cập qua Internet không cần VPN",
+      "C": "Mã hóa dữ liệu bằng TLS 1.3",
+      "D": "Dùng nhiều card mạng/hàng đợi RSS cùng lúc, cộng gộp băng thông và chịu lỗi"
+    },
+    "ans": "D",
+    "explain": "SMB Multichannel tận dụng đồng thời nhiều đường mạng/hàng đợi RSS: vừa cộng dồn tốc độ truyền, vừa tự chuyển đường nếu một card mạng bị đứt.",
+    "tip": "Multichannel = Đi nhiều làn đường cùng lúc: Nhanh hơn + Chịu lỗi!"
+  },
+  {
+    "id": 129,
+    "topic": 6,
+    "q": "NTFS permission chỉ có trên ổ đĩa định dạng gì?",
+    "opts": {
+      "A": "FAT32",
+      "B": "NTFS",
+      "C": "exFAT",
+      "D": "CDFS"
+    },
+    "ans": "B",
+    "explain": "Đúng như tên gọi, NTFS permission là tính năng gắn liền với hệ thống tệp NTFS; các ổ định dạng FAT32, exFAT hay CDFS không có quyền này.",
+    "tip": "NTFS permission chỉ sống được trên ổ đĩa NTFS!"
+  },
+  {
+    "id": 130,
+    "topic": 6,
+    "q": "Để cấu hình NTFS permission, ta vào tab nào trong Properties của file/folder?",
+    "opts": {
+      "A": "Sharing",
+      "B": "Security",
+      "C": "Previous Versions",
+      "D": "General"
+    },
+    "ans": "B",
+    "explain": "Tab Sharing dùng cho quyền Share, còn muốn chỉnh quyền NTFS cho file/folder ta vào Properties → tab Security.",
+    "tip": "NTFS → tab Security; Share → tab Sharing."
+  },
+  {
+    "id": 131,
+    "topic": 6,
+    "q": "NTFS permission được lưu ở đâu?",
+    "opts": {
+      "A": "Trong file Registry.pol",
+      "B": "Trong Security Descriptor của từng file/thư mục",
+      "C": "Trong file SAM",
+      "D": "Trong SYSVOL"
+    },
+    "ans": "B",
+    "explain": "Mỗi file hoặc thư mục trên ổ NTFS đều tự mang theo một 'tờ lý lịch bảo mật' gọi là Security Descriptor chứa thông tin phân quyền của chính nó.",
+    "tip": "Quyền NTFS nằm ngay trong Security Descriptor của từng file/thư mục."
+  },
+  {
+    "id": 132,
+    "topic": 6,
+    "q": "Thành phần nào trong Security Descriptor chứa danh sách ACE cấp/chặn quyền?",
+    "opts": {
+      "A": "SID",
+      "B": "SACL",
+      "C": "Owner",
+      "D": "DACL"
+    },
+    "ans": "D",
+    "explain": "Trong Security Descriptor, DACL (Discretionary Access Control List) chứa danh sách các ACE quy định ai được Allow và ai bị Deny.",
+    "tip": "DACL = Danh sách cấp/chặn quyền (Allow/Deny)."
+  },
+  {
+    "id": 133,
+    "topic": 6,
+    "q": "SACL dùng cho mục đích gì?",
+    "opts": {
+      "A": "Cấp quyền truy cập",
+      "B": "Cấu hình kiểm tra truy cập (Audit)",
+      "C": "Xác định chủ sở hữu",
+      "D": "Mã hóa file"
+    },
+    "ans": "B",
+    "explain": "SACL (System Access Control List) không dùng để cấp hay chặn quyền, mà dùng để cấu hình Audit — ghi nhật ký theo dõi ai đã truy cập đối tượng.",
+    "tip": "SACL = Sổ camera giám sát (Audit)."
+  },
+  {
+    "id": 134,
+    "topic": 6,
+    "q": "NTFS permission chia thành hai nhóm nào?",
+    "opts": {
+      "A": "Read và Write",
+      "B": "Basic (Standard) permission và Advanced (Special) permission",
+      "C": "Share và Local",
+      "D": "Allow và Deny"
+    },
+    "ans": "B",
+    "explain": "Quyền NTFS chia làm 2 mức: Basic (Standard) là các gói quyền gộp sẵn dễ dùng, còn Advanced (Special) là các quyền chi tiết lẻ bên trong.",
+    "tip": "2 nhóm NTFS: Basic (gói sẵn) và Advanced/Special (chi tiết lẻ)."
+  },
+  {
+    "id": 135,
+    "topic": 6,
+    "q": "Quyền NTFS cơ bản nào cao nhất?",
+    "opts": {
+      "A": "Read & Execute",
+      "B": "Modify",
+      "C": "Write",
+      "D": "Full Control"
+    },
+    "ans": "D",
+    "explain": "Full Control là quyền NTFS cơ bản cao nhất, bao gồm toàn bộ quyền đọc/ghi/xóa cộng thêm Change permissions và Take ownership.",
+    "tip": "Đỉnh cao nhất trong NTFS = Full Control."
+  },
+  {
+    "id": 136,
+    "topic": 6,
+    "q": "Bảng phân quyền NTFS có hai cột nào?",
+    "opts": {
+      "A": "Read và Write",
+      "B": "Grant và Revoke",
+      "C": "Allow và Deny",
+      "D": "Local và Network"
+    },
+    "ans": "C",
+    "explain": "Bảng phân quyền NTFS luôn có 2 cột để tích chọn: Allow (cho phép) và Deny (cấm tường minh).",
+    "tip": "2 cột quyền NTFS: Allow (Cho) và Deny (Cấm)."
+  },
+  {
+    "id": 137,
+    "topic": 6,
+    "q": "Hai special permission đặc biệt quan trọng là gì?",
+    "opts": {
+      "A": "List Folder và Traverse Folder",
+      "B": "Read Data và Write Data",
+      "C": "Change permissions và Take ownership",
+      "D": "Delete và Create Files"
+    },
+    "ans": "C",
+    "explain": "Hai special permission cực kỳ nhạy cảm là Change permissions (sửa phân quyền của file) và Take ownership (chiếm làm chủ sở hữu file).",
+    "tip": "2 quyền đặc biệt tối cao: Đổi quyền (Change permissions) & Chiếm chủ (Take ownership)."
+  },
+  {
+    "id": 138,
+    "topic": 6,
+    "q": "Owner mặc định của một đối tượng NTFS là ai?",
+    "opts": {
+      "A": "Người tạo ra đối tượng (nếu là thành viên Administrators có thể là nhóm Administrators)",
+      "B": "Luôn là group Everyone",
+      "C": "Luôn là SYSTEM",
+      "D": "Luôn là Guest"
+    },
+    "ans": "A",
+    "explain": "Ai tạo ra file/thư mục thì mặc định là Owner của đối tượng đó (riêng nếu người tạo thuộc nhóm Administrators thì Owner thường là nhóm Administrators).",
+    "tip": "Ai đẻ ra file thì mặc định làm Owner (chủ sở hữu)."
+  },
+  {
+    "id": 139,
+    "topic": 6,
+    "q": "Quyền Modify trên thư mục tương đương tổ hợp nào?",
+    "opts": {
+      "A": "Read + Write",
+      "B": "Read & Execute + Write + Delete",
+      "C": "Full Control trừ Read",
+      "D": "List Folder Contents + Write"
+    },
+    "ans": "B",
+    "explain": "Modify mạnh hơn Read & Execute + Write ở chỗ có thêm quyền xóa (Delete), nhưng vẫn chưa có Change permissions và Take ownership như Full Control.",
+    "tip": "Modify = Read & Execute + Write + Delete."
+  },
+  {
+    "id": 140,
+    "topic": 6,
+    "q": "Điểm khác nhau giữa \"List Folder Contents\" và \"Read & Execute\" là gì?",
+    "opts": {
+      "A": "List Folder Contents cho phép xóa file",
+      "B": "List Folder Contents chỉ kế thừa cho thư mục, Read & Execute kế thừa xuống cả file và thư mục con",
+      "C": "Read & Execute chỉ áp dụng cho thư mục",
+      "D": "Không có khác biệt"
+    },
+    "ans": "B",
+    "explain": "Hai quyền này có tập quyền con giống nhau nhưng khác phạm vi kế thừa: List Folder Contents chỉ truyền xuống thư mục, còn Read & Execute truyền xuống cả file lẫn thư mục con.",
+    "tip": "List Folder = Chỉ thư mục; Read & Execute = Cả file lẫn thư mục."
+  },
+  {
+    "id": 141,
+    "topic": 6,
+    "q": "Quyền Read cơ bản gồm những special permission nào?",
+    "opts": {
+      "A": "Read Data, Read Attributes, Read Extended Attributes, Read Permissions",
+      "B": "Read Data và Write Data",
+      "C": "Read Attributes và Take Ownership",
+      "D": "Read Data và Delete"
+    },
+    "ans": "A",
+    "explain": "Quyền Read cơ bản là gói gộp của 4 quyền đọc chi tiết: đọc dữ liệu, đọc thuộc tính, đọc thuộc tính mở rộng và đọc phân quyền.",
+    "tip": "Read cơ bản = 4 chữ Read (Data, Attributes, Extended Attributes, Permissions)."
+  },
+  {
+    "id": 142,
+    "topic": 6,
+    "q": "\"Cấm tường minh\" (Deny Explicitly) là gì?",
+    "opts": {
+      "A": "Quyền bị kế thừa từ thư mục cha",
+      "B": "Đánh dấu chọn vào cột Deny cho user/group",
+      "C": "User bị disable",
+      "D": "User không được phân quyền nào cả"
+    },
+    "ans": "B",
+    "explain": "Cấm tường minh (Deny Explicitly) là khi quản trị viên chủ động tích thẳng vào cột Deny cho user hoặc group đó.",
+    "tip": "Tường minh (Explicit) = Tích thẳng tay vào ô Deny."
+  },
+  {
+    "id": 143,
+    "topic": 6,
+    "q": "\"Cấm ngầm định\" (Deny Implicitly) xảy ra khi nào?",
+    "opts": {
+      "A": "User bị khóa tài khoản",
+      "B": "User thuộc group Guests",
+      "C": "Đánh dấu Deny cho user",
+      "D": "User không được gán bất kỳ quyền nào"
+    },
+    "ans": "D",
+    "explain": "Cấm ngầm định (Deny Implicitly) xảy ra tự nhiên khi user không hề có mặt trong danh sách Allow (không được cấp quyền nào → mặc nhiên không vào được).",
+    "tip": "Ngầm định (Implicit) = Không cho quyền gì thì tự hiểu là cấm!"
+  },
+  {
+    "id": 144,
+    "topic": 6,
+    "q": "Tính kế thừa (inheritance) trong NTFS là gì?",
+    "opts": {
+      "A": "Sao chép quyền share sang NTFS",
+      "B": "Tự động sao chép ACL từ thư mục cha xuống đối tượng con",
+      "C": "Chuyển owner từ cha sang con",
+      "D": "Sao chép quyền giữa các ổ đĩa"
+    },
+    "ans": "B",
+    "explain": "Tính kế thừa (Inheritance) giúp các file và thư mục con tự động thừa hưởng bộ quyền ACL từ thư mục cha để admin đỡ phải chỉnh tay từng file.",
+    "tip": "Inheritance = Con tự thừa hưởng quyền từ thư mục Cha."
+  },
+  {
+    "id": 145,
+    "topic": 6,
+    "q": "Khi Disable inheritance, Windows đưa ra hai lựa chọn nào?",
+    "opts": {
+      "A": "Copy hoặc Move",
+      "B": "Allow hoặc Deny",
+      "C": "Convert inherited permissions into explicit permissions hoặc Remove all inherited permissions",
+      "D": "Take ownership hoặc Change permissions"
+    },
+    "ans": "C",
+    "explain": "Khi tắt kế thừa (Disable inheritance), Windows luôn hỏi bạn muốn: chuyển quyền kế thừa thành quyền gán trực tiếp (Convert) hay xóa sạch chúng đi (Remove).",
+    "tip": "Tắt kế thừa = 2 lựa chọn: Convert (giữ lại sửa) hoặc Remove (xóa sạch)."
+  },
+  {
+    "id": 146,
+    "topic": 6,
+    "q": "Tùy chọn \"Replace all child object permission entries with inheritable permission entries from this object\" có tác dụng gì?",
+    "opts": {
+      "A": "Ép toàn bộ cây con lấy lại quyền từ thư mục hiện tại",
+      "B": "Chuyển owner cho Administrator",
+      "C": "Xóa toàn bộ quyền của thư mục con",
+      "D": "Tắt kế thừa cho thư mục con"
+    },
+    "ans": "A",
+    "explain": "Tùy chọn này đẩy mạnh toàn bộ quyền có thể kế thừa từ thư mục cha ghi đè xuống mọi thư mục con và file bên dưới, xóa sạch các chỉnh tay lẻ tẻ trước đó.",
+    "tip": "Replace all child... = Đẩy quyền từ cha xuống đè lại toàn bộ cây con."
+  },
+  {
+    "id": 147,
+    "topic": 6,
+    "q": "U1 thuộc G1 (Allow Read) và G2 (Allow Write) trên folder DATA. Quyền hiệu lực của U1 là gì?",
+    "opts": {
+      "A": "Không có quyền",
+      "B": "Chỉ Write",
+      "C": "Read + Write",
+      "D": "Chỉ Read"
+    },
+    "ans": "C",
+    "explain": "Quy tắc tổng hợp quyền NTFS: các quyền Allow từ nhiều group khác nhau sẽ được CỘNG DỒN lại (Allow Read + Allow Write = Read + Write).",
+    "tip": "Nhiều Allow từ các nhóm khác nhau → CỘNG DỒN lại hết!"
+  },
+  {
+    "id": 148,
+    "topic": 6,
+    "q": "U1 thuộc G1 (Allow Read) và G2 (Deny Read) trên folder DATA. Quyền hiệu lực của U1 là gì?",
+    "opts": {
+      "A": "Deny Read",
+      "B": "Allow Read",
+      "C": "Full Control",
+      "D": "Read + Write"
+    },
+    "ans": "A",
+    "explain": "Trong Windows, Deny luôn có độ ưu tiên cao nhất và phủ quyết Allow. U1 vừa có Allow Read vừa bị Deny Read → kết quả cuối cùng là Deny Read.",
+    "tip": "Một phiếu Deny bóp chết mọi phiếu Allow!"
+  },
+  {
+    "id": 149,
+    "topic": 6,
+    "q": "Để xem quyền tổng hợp (effective permission) của một user, ta vào đâu?",
+    "opts": {
+      "A": "Properties → Sharing → Permissions",
+      "B": "lusrmgr.msc → Properties của user",
+      "C": "Computer Management → Shared Folders",
+      "D": "Properties → Security → Advanced → Effective Permissions"
+    },
+    "ans": "D",
+    "explain": "Để Windows tự tính hộ quyền thực tế cuối cùng của một user (đã cộng nhóm và xét Deny), ta mở Properties → Security → Advanced → Effective Permissions.",
+    "tip": "Xem quyền tổng hợp → Security → Advanced → Effective Permissions."
+  },
+  {
+    "id": 150,
+    "topic": 6,
+    "q": "Trường \"Applies to\" trong Advanced Security Settings quyết định điều gì?",
+    "opts": {
+      "A": "Thời gian quyền có hiệu lực",
+      "B": "User nào là owner",
+      "C": "Phạm vi áp dụng của quyền (thư mục, thư mục con, file)",
+      "D": "Loại hệ thống tập tin"
+    },
+    "ans": "C",
+    "explain": "Trường 'Applies to' cho phép chỉ định quyền này áp vào đâu: chỉ thư mục này, thư mục này + thư mục con + file, hay chỉ file bên trong...",
+    "tip": "Applies to = Áp dụng tới đâu (thư mục, thư mục con, hay file)."
+  },
+  {
+    "id": 151,
+    "topic": 6,
+    "q": "Copy một folder sang vị trí khác (cùng hoặc khác volume), quyền NTFS của bản copy thế nào?",
+    "opts": {
+      "A": "Chuyển thành Everyone Full Control",
+      "B": "Kế thừa quyền thư mục đích, người copy thành Owner",
+      "C": "Mất toàn bộ quyền",
+      "D": "Giữ nguyên quyền gốc"
+    },
+    "ans": "B",
+    "explain": "Khi Copy, hệ điều hành tạo ra một bản sao hoàn toàn mới tại thư mục đích → nó kế thừa quyền của thư mục đích và người thực hiện copy trở thành Owner.",
+    "tip": "Copy = Tạo file mới → Kế thừa quyền đích + Người copy làm Owner."
+  },
+  {
+    "id": 152,
+    "topic": 6,
+    "q": "Move folder trong cùng một volume thì quyền NTFS gán trực tiếp (explicit) thế nào?",
+    "opts": {
+      "A": "Chuyển owner sang Administrator",
+      "B": "Bị thay bằng quyền thư mục đích",
+      "C": "Được giữ nguyên",
+      "D": "Bị xóa toàn bộ"
+    },
+    "ans": "C",
+    "explain": "Move trong CÙNG một ổ (volume NTFS) chỉ thay đổi con trỏ vị trí trong bảng MFT chứ không tạo lại file, nên quyền NTFS gán trực tiếp (explicit) được GIỮ NGUYÊN!",
+    "tip": "Move CÙNG ổ NTFS = Duy nhất trường hợp GIỮ NGUYÊN quyền cũ!"
+  },
+  {
+    "id": 153,
+    "topic": 6,
+    "q": "Move folder sang volume khác thì quyền NTFS thế nào?",
+    "opts": {
+      "A": "Chỉ giữ quyền Deny",
+      "B": "Kế thừa quyền thư mục đích (thực chất là copy + delete)",
+      "C": "Giữ nguyên quyền gốc",
+      "D": "Mất toàn bộ quyền"
+    },
+    "ans": "B",
+    "explain": "Move sang một volume (ổ đĩa) khác về bản chất là Copy sang ổ mới rồi Delete ở ổ cũ → bản mới ở ổ đích sẽ kế thừa quyền của thư mục đích.",
+    "tip": "Move KHÁC ổ = Copy + Delete → Kế thừa quyền đích!"
+  },
+  {
+    "id": 154,
+    "topic": 6,
+    "q": "Copy file từ ổ NTFS sang ổ FAT32 thì quyền NTFS thế nào?",
+    "opts": {
+      "A": "Chỉ giữ quyền của Owner",
+      "B": "Mất toàn bộ quyền",
+      "C": "Chuyển thành share permission",
+      "D": "Giữ nguyên quyền"
+    },
+    "ans": "B",
+    "explain": "Vì hệ thống tập tin FAT32 hoàn toàn không có cấu trúc lưu trữ quyền NTFS, nên copy từ NTFS sang FAT32 sẽ mất sạch mọi quyền NTFS.",
+    "tip": "Sang FAT32 = Mất trắng toàn bộ quyền NTFS."
+  },
+  {
+    "id": 155,
+    "topic": 6,
+    "q": "Ai luôn có quyền thay đổi permission trên một đối tượng NTFS?",
+    "opts": {
+      "A": "Guest",
+      "B": "Group Users",
+      "C": "Owner (chủ sở hữu)",
+      "D": "Group Everyone"
+    },
+    "ans": "C",
+    "explain": "Chủ sở hữu (Owner) có đặc quyền tối thượng là luôn được phép sửa đổi phân quyền (Change permissions) trên đối tượng NTFS mà mình sở hữu.",
+    "tip": "Chủ nhà (Owner) luôn có quyền đổi ổ khóa!"
+  },
+  {
+    "id": 156,
+    "topic": 7,
+    "q": "FSRM là viết tắt của gì?",
+    "opts": {
+      "A": "File Security Rights Manager",
+      "B": "File Share Remote Monitor",
+      "C": "File System Recovery Manager",
+      "D": "File Server Resource Manager"
+    },
+    "ans": "D",
+    "explain": "FSRM là viết tắt của File Server Resource Manager — bộ công cụ quản trị tài nguyên lưu trữ nâng cao trên Windows Server.",
+    "tip": "FSRM = File Server Resource Manager."
+  },
+  {
+    "id": 157,
+    "topic": 7,
+    "q": "FSRM quản lý dữ liệu chủ yếu ở mức nào?",
+    "opts": {
+      "A": "Từng user trên toàn forest",
+      "B": "Từng gói tin mạng",
+      "C": "Thư mục",
+      "D": "Từng tiến trình"
+    },
+    "ans": "C",
+    "explain": "Điểm mạnh lớn nhất của FSRM so với Disk Quota truyền thống là quản lý hạn ngạch và chặn file trực tiếp ở mức Thư mục (Folder).",
+    "tip": "Disk Quota = Mức Volume; FSRM = Mức Thư mục (Folder)."
+  },
+  {
+    "id": 158,
+    "topic": 7,
+    "q": "Chức năng nào của FSRM chặn loại file được lưu theo phần mở rộng?",
+    "opts": {
+      "A": "Storage Reports",
+      "B": "File Screening",
+      "C": "Quota Management",
+      "D": "Classification"
+    },
+    "ans": "B",
+    "explain": "File Screening (sàng lọc tập tin) cho phép chặn hoặc giám sát các file được lưu dựa trên phần mở rộng (như *.mp3, *.mp4, *.exe).",
+    "tip": "Chặn đuôi file (.mp3, .exe) → File Screening."
+  },
+  {
+    "id": 159,
+    "topic": 7,
+    "q": "Hard quota trong FSRM có đặc điểm gì?",
+    "opts": {
+      "A": "Chỉ tạo báo cáo",
+      "B": "Chặn không cho ghi vượt giới hạn",
+      "C": "Tự động xóa file cũ",
+      "D": "Cho phép vượt, chỉ cảnh báo"
+    },
+    "ans": "B",
+    "explain": "Hard quota là hạn ngạch cứng: chạm trần dung lượng là chặn đứng, không cho user lưu thêm bất kỳ dữ liệu nào nữa.",
+    "tip": "Hard (Cứng) = Đầy là chặn thẳng tay."
+  },
+  {
+    "id": 160,
+    "topic": 7,
+    "q": "Soft quota trong FSRM có đặc điểm gì?",
+    "opts": {
+      "A": "Xóa file vượt giới hạn",
+      "B": "Chặn ghi khi vượt giới hạn",
+      "C": "Khóa tài khoản người dùng",
+      "D": "Cho phép vượt giới hạn, chỉ cảnh báo – dùng để giám sát"
+    },
+    "ans": "D",
+    "explain": "Soft quota là hạn ngạch mềm: vẫn cho phép ghi vượt mức nhưng sẽ phát thông báo/cảnh báo để quản trị viên theo dõi, giám sát.",
+    "tip": "Soft (Mềm) = Vẫn cho vượt, chỉ nhắc nhở để giám sát."
+  },
+  {
+    "id": 161,
+    "topic": 7,
+    "q": "Disk Quota là tính năng của hệ thống tập tin nào?",
+    "opts": {
+      "A": "exFAT",
+      "B": "FAT32",
+      "C": "NTFS",
+      "D": "CDFS"
+    },
+    "ans": "C",
+    "explain": "NTFS Disk Quota là tính năng tích hợp sẵn của hệ thống tệp NTFS (FAT32, exFAT hay CDFS không có tab Quota).",
+    "tip": "Disk Quota cũng chỉ có trên NTFS!"
+  },
+  {
+    "id": 162,
+    "topic": 7,
+    "q": "Disk Quota được cấu hình ở đâu?",
+    "opts": {
+      "A": "Volume Properties → tab Quota",
+      "B": "Server Manager → Features",
+      "C": "FSRM → File Screens",
+      "D": "Folder Properties → tab Security"
+    },
+    "ans": "A",
+    "explain": "Vì Disk Quota áp dụng cho toàn bộ phân vùng ổ đĩa, ta cấu hình nó bằng cách chuột phải vào ổ đĩa (Volume Properties) → chọn tab Quota.",
+    "tip": "Chỉnh Disk Quota → Chuột phải Ổ đĩa (Volume) → tab Quota."
+  },
+  {
+    "id": 163,
+    "topic": 7,
+    "q": "File Screening trong FSRM có hai chế độ nào?",
+    "opts": {
+      "A": "Include và Exclude",
+      "B": "Active Screening và Passive Screening",
+      "C": "Hard và Soft",
+      "D": "Allow và Deny"
+    },
+    "ans": "B",
+    "explain": "File Screening có 2 chế độ: Active Screening (chặn thật không cho lưu) và Passive Screening (cho lưu nhưng ghi log/cảnh báo).",
+    "tip": "2 chế độ Screening: Active (Chặn) và Passive (Chỉ báo)."
+  },
+  {
+    "id": 164,
+    "topic": 7,
+    "q": "Báo cáo \"Duplicate Files\" trong FSRM liệt kê gì?",
+    "opts": {
+      "A": "Các tập tin theo owner",
+      "B": "Các quota vượt ngưỡng",
+      "C": "Các tập tin có dấu hiệu trùng lặp",
+      "D": "Các tập tin lớn"
+    },
+    "ans": "C",
+    "explain": "Báo cáo Duplicate Files quét và liệt kê các tập tin bị lưu trùng lặp nhiều nơi trên server giúp admin tiết kiệm dung lượng.",
+    "tip": "Duplicate = Trùng lặp."
+  },
+  {
+    "id": 165,
+    "topic": 7,
+    "q": "Trên Windows Server 2008 R2, FSRM được cài dưới dạng Role Service của role nào?",
+    "opts": {
+      "A": "Print and Document Services",
+      "B": "Active Directory Domain Services",
+      "C": "File Services",
+      "D": "Remote Desktop Services"
+    },
+    "ans": "C",
+    "explain": "Trên Windows Server 2008 R2, để có FSRM ta vào Server Manager cài nó dưới dạng một Role Service nằm trong role File Services.",
+    "tip": "FSRM nằm trong role File Services."
+  },
+  {
+    "id": 166,
+    "topic": 7,
+    "q": "Active Screening khác Passive Screening ở điểm nào?",
+    "opts": {
+      "A": "Active chỉ ghi log; Passive chặn file",
+      "B": "Active ngăn lưu file bị cấm; Passive cho lưu nhưng giám sát/thông báo",
+      "C": "Không khác nhau",
+      "D": "Active áp dụng cho volume; Passive cho thư mục"
+    },
+    "ans": "B",
+    "explain": "Active = hành động mạnh (chặn lưu file cấm); Passive = thụ động (vẫn cho lưu để theo dõi/thông báo).",
+    "tip": "Active = Chặn thật; Passive = Cho lưu để theo dõi."
+  },
+  {
+    "id": 167,
+    "topic": 7,
+    "q": "File Group trong FSRM gồm hai thành phần nào?",
+    "opts": {
+      "A": "Hard và Soft",
+      "B": "Files to include và Files to exclude",
+      "C": "Owner và Path",
+      "D": "Template và Auto apply"
+    },
+    "ans": "B",
+    "explain": "Một File Group định nghĩa nhóm định dạng file thông qua 2 danh sách: Files to include (đưa vào nhóm) và Files to exclude (ngoại lệ loại trừ ra).",
+    "tip": "File Group = Include (đưa vào) + Exclude (loại trừ)."
+  },
+  {
+    "id": 168,
+    "topic": 7,
+    "q": "Tính năng Auto apply quota trong FSRM dùng để làm gì?",
+    "opts": {
+      "A": "Tự động xóa file khi đầy",
+      "B": "Tự động gửi email cho mọi user",
+      "C": "Tự động tạo File Group",
+      "D": "Mỗi thư mục con tự có quota riêng (ví dụ Home Folder)"
+    },
+    "ans": "D",
+    "explain": "Auto apply quota giúp gán mẫu quota lên thư mục cha (VD: \\Homes) để mỗi thư mục con của từng user (hiện có và tạo sau này) tự động có 1 quota riêng độc lập.",
+    "tip": "Auto apply quota = Sinh quota riêng cho từng thư mục con (rất hợp Home Folder)."
+  },
+  {
+    "id": 169,
+    "topic": 7,
+    "q": "Biến [Source Io Owner] trong thông báo FSRM có ý nghĩa gì?",
+    "opts": {
+      "A": "Tỷ lệ quota đã dùng",
+      "B": "Đường dẫn đang áp dụng quota",
+      "C": "Email quản trị mặc định",
+      "D": "Tên người dùng thực hiện thao tác I/O gây vượt ngưỡng"
+    },
+    "ans": "D",
+    "explain": "Trong email/log cảnh báo của FSRM, biến [Source Io Owner] tự động điền tên user vừa thực hiện thao tác ghi (I/O) làm vượt ngưỡng.",
+    "tip": "[Source Io Owner] = Thủ phạm (user) vừa ghi làm đầy quota."
+  },
+  {
+    "id": 170,
+    "topic": 7,
+    "q": "Biến [Quota Used Percent] có ý nghĩa gì?",
+    "opts": {
+      "A": "Ngưỡng phát sinh thông báo",
+      "B": "Dung lượng còn trống",
+      "C": "Giới hạn quota theo MB",
+      "D": "Tỷ lệ dung lượng quota đã sử dụng"
+    },
+    "ans": "D",
+    "explain": "Biến [Quota Used Percent] hiển thị con số phần trăm (%) dung lượng hạn ngạch đã dùng tới thời điểm phát sinh cảnh báo.",
+    "tip": "[Quota Used Percent] = Phần trăm (%) quota đã dùng."
+  },
+  {
+    "id": 171,
+    "topic": 7,
+    "q": "Để FSRM gửi email cảnh báo, cấu hình SMTP ở đâu?",
+    "opts": {
+      "A": "FSRM → Configure Options → tab E-mail Notifications",
+      "B": "Event Viewer → Subscriptions",
+      "C": "Group Policy → Administrative Templates",
+      "D": "Disk Properties → Quota"
+    },
+    "ans": "A",
+    "explain": "Muốn FSRM gửi được email cảnh báo, ta phải khai báo địa chỉ SMTP server trong FSRM → Configure Options → tab E-mail Notifications.",
+    "tip": "Cấu hình SMTP cho FSRM → Configure Options → E-mail Notifications."
+  },
+  {
+    "id": 172,
+    "topic": 7,
+    "q": "Với mỗi ngưỡng thông báo quota (ví dụ 85%), FSRM có thể thực hiện những hành động nào?",
+    "opts": {
+      "A": "Chỉ xóa file",
+      "B": "Chỉ ghi Event log",
+      "C": "Gửi email, ghi Event log, chạy Command/Script, tạo báo cáo",
+      "D": "Chỉ khóa tài khoản"
+    },
+    "ans": "C",
+    "explain": "Tại mỗi ngưỡng cảnh báo (VD: 85%), FSRM hỗ trợ đủ 4 loại hành động tự động: Gửi E-mail, ghi Event Log, chạy Command/Script và sinh Report.",
+    "tip": "4 tuyệt chiêu của ngưỡng FSRM: Email – Event log – Script – Report."
+  },
+  {
+    "id": 173,
+    "topic": 7,
+    "q": "Báo cáo \"Least Recently Accessed\" liệt kê gì?",
+    "opts": {
+      "A": "Các tập tin không được truy cập trong khoảng thời gian đã cấu hình",
+      "B": "Các tập tin bị trùng",
+      "C": "Các quota vượt ngưỡng",
+      "D": "Các tập tin lớn nhất"
+    },
+    "ans": "A",
+    "explain": "Least Recently Accessed (ít được truy cập gần đây nhất) tìm ra các file 'bám bụi' lâu ngày không ai mở để cân nhắc lưu trữ hoặc xóa.",
+    "tip": "Least Recently Accessed = File bỏ quên lâu ngày không ai mở."
+  },
+  {
+    "id": 174,
+    "topic": 7,
+    "q": "Disk Quota tính dung lượng của user dựa trên yếu tố nào?",
+    "opts": {
+      "A": "Share permission",
+      "B": "Vị trí folder chứa file",
+      "C": "Tên file",
+      "D": "Quyền sở hữu (ownership) của file"
+    },
+    "ans": "D",
+    "explain": "NTFS Disk Quota cộng tổng dung lượng của một user dựa trên việc user đó là Owner (chủ sở hữu) của những file nào trên volume — không phụ thuộc file nằm ở folder nào.",
+    "tip": "Disk Quota tính tiền theo Chủ sở hữu (Ownership) của file!"
+  },
+  {
+    "id": 175,
+    "topic": 7,
+    "q": "Phạm vi và đối tượng áp dụng của NTFS Disk Quota là gì?",
+    "opts": {
+      "A": "Toàn domain",
+      "B": "Từng file",
+      "C": "Từng thư mục, không phân biệt user",
+      "D": "Toàn volume, theo từng user"
+    },
+    "ans": "D",
+    "explain": "NTFS Disk Quota có phạm vi áp dụng trên cả phân vùng ổ đĩa (toàn volume) và theo dõi giới hạn riêng cho từng tài khoản user.",
+    "tip": "NTFS Disk Quota = Toàn Volume + Theo từng User."
+  },
+  {
+    "id": 176,
+    "topic": 7,
+    "q": "NTFS Disk Quota thông báo khi vượt ngưỡng bằng cách nào?",
+    "opts": {
+      "A": "Gửi email",
+      "B": "Chạy script",
+      "C": "Ghi Event log",
+      "D": "Tạo báo cáo HTML"
+    },
+    "ans": "C",
+    "explain": "Khác với FSRM gửi được email và chạy script, NTFS Disk Quota cơ bản chỉ hỗ trợ ghi thông báo vào Event Log khi user vượt ngưỡng cảnh báo hoặc giới hạn.",
+    "tip": "Disk Quota đơn giản → chỉ biết ghi Event Log."
+  },
+  {
+    "id": 177,
+    "topic": 7,
+    "q": "Mục \"Quota Entries\" trong Disk Quota dùng để làm gì?",
+    "opts": {
+      "A": "Bật Shadow Copy",
+      "B": "Tạo File Group",
+      "C": "Đặt mức quota riêng cho từng user, export/import sang volume khác",
+      "D": "Xem file trùng lặp"
+    },
+    "ans": "C",
+    "explain": "Cửa sổ Quota Entries liệt kê mức dùng của từng user, cho phép admin tạo ngoại lệ mức quota riêng cho user bất kỳ và Export/Import danh sách sang ổ khác.",
+    "tip": "Quota Entries = Chỉnh hạn mức riêng từng user + Export/Import."
+  },
+  {
+    "id": 178,
+    "topic": 8,
+    "q": "Domain là gì?",
+    "opts": {
+      "A": "Một ổ đĩa mạng dùng chung",
+      "B": "Một nhóm máy được quản lý riêng lẻ trên từng máy",
+      "C": "Khái niệm logic chỉ một nhóm máy tính được quản lý tập trung",
+      "D": "Một loại cáp mạng"
+    },
+    "ans": "C",
+    "explain": "Domain là một tập hợp logic gồm máy tính, user, máy in... dùng chung một cơ sở dữ liệu danh bạ và được quản trị tập trung tại Domain Controller.",
+    "tip": "Domain = Nhóm máy quản lý tập trung."
+  },
+  {
+    "id": 179,
+    "topic": 8,
+    "q": "Môi trường mà việc quản lý được thực hiện trên từng máy được gọi là gì?",
+    "opts": {
+      "A": "Workgroup",
+      "B": "Tree",
+      "C": "Forest",
+      "D": "Domain"
+    },
+    "ans": "A",
+    "explain": "Trong môi trường Workgroup (mạng ngang hàng), không có máy chủ trung tâm; mỗi máy tự quản lý tài khoản và chính sách riêng trên chính máy đó.",
+    "tip": "Tự quản từng máy = Workgroup; Tập trung = Domain."
+  },
+  {
+    "id": 180,
+    "topic": 8,
+    "q": "Thành phần nào bắt buộc phải có ít nhất một máy để tạo nên domain?",
+    "opts": {
+      "A": "Domain Controller",
+      "B": "Workstation",
+      "C": "Print Server",
+      "D": "Member Server"
+    },
+    "ans": "A",
+    "explain": "Để hình thành một Domain, bắt buộc phải có ít nhất một máy chủ đóng vai trò Domain Controller (DC) lưu giữ cơ sở dữ liệu Active Directory.",
+    "tip": "Không có DC thì không thể có Domain!"
+  },
+  {
+    "id": 181,
+    "topic": 8,
+    "q": "Microsoft sử dụng cơ chế quản lý danh bạ có tên thương mại là gì?",
+    "opts": {
+      "A": "Novell Directory Service",
+      "B": "Directory Manager",
+      "C": "OpenLDAP",
+      "D": "Active Directory Service"
+    },
+    "ans": "D",
+    "explain": "Hệ thống dịch vụ danh bạ tập trung do Microsoft phát triển trên Windows Server mang tên thương mại là Active Directory Service (AD).",
+    "tip": "Dịch vụ danh bạ của Microsoft = Active Directory Service."
+  },
+  {
+    "id": 182,
+    "topic": 8,
+    "q": "User được tạo và quản lý trong Active Directory gọi là gì?",
+    "opts": {
+      "A": "Domain User",
+      "B": "Local User",
+      "C": "Built-in User",
+      "D": "Guest User"
+    },
+    "ans": "A",
+    "explain": "Tài khoản người dùng được tạo và quản lý tập trung trong Active Directory gọi là Domain User (đăng nhập được trên nhiều máy đã join domain).",
+    "tip": "Tạo trong AD = Domain User; tạo trong SAM máy lẻ = Local User."
+  },
+  {
+    "id": 183,
+    "topic": 8,
+    "q": "Lệnh nào mở trình cài đặt Active Directory trên Windows Server 2008 R2?",
+    "opts": {
+      "A": "dsa.msc",
+      "B": "adprep",
+      "C": "dcpromo",
+      "D": "gpmc.msc"
+    },
+    "ans": "C",
+    "explain": "Trên Windows Server 2008 R2 (và 2003/2008), lệnh dcpromo (Domain Controller Promotion) dùng để mở trình hướng dẫn cài đặt Active Directory và nâng cấp máy thành DC.",
+    "tip": "DC-PROMO = Thăng chức máy lên Domain Controller!"
+  },
+  {
+    "id": 184,
+    "topic": 8,
+    "q": "Để tạo Domain Controller cần phải có dịch vụ nào?",
+    "opts": {
+      "A": "IIS",
+      "B": "DHCP server",
+      "C": "WINS",
+      "D": "DNS server"
+    },
+    "ans": "D",
+    "explain": "Active Directory phụ thuộc hoàn toàn vào DNS (đặc biệt là các bản ghi SRV) để máy trạm và các DC tìm thấy nhau. Không có DNS sẽ không tạo được DC.",
+    "tip": "AD và DNS như hình với bóng → Tạo DC bắt buộc có DNS!"
+  },
+  {
+    "id": 185,
+    "topic": 8,
+    "q": "Trong mô hình single domain, domain, tree và forest có quan hệ gì?",
+    "opts": {
+      "A": "Trùng nhau",
+      "B": "Tree nằm trong domain",
+      "C": "Forest nằm trong domain",
+      "D": "Khác nhau hoàn toàn"
+    },
+    "ans": "A",
+    "explain": "Khi doanh nghiệp chỉ xây dựng duy nhất một domain (single domain), thì 1 domain đó vừa là Domain, vừa là Tree, vừa là cả Forest — ba khái niệm trùng nhau.",
+    "tip": "Single domain: 1 cái kiêm luôn cả 3 (Domain = Tree = Forest)."
+  },
+  {
+    "id": 186,
+    "topic": 8,
+    "q": "Có tổng cộng bao nhiêu vai trò FSMO?",
+    "opts": {
+      "A": "3",
+      "B": "7",
+      "C": "2",
+      "D": "5"
+    },
+    "ans": "D",
+    "explain": "Active Directory có tổng cộng đúng 5 vai trò FSMO: 2 vai trò phạm vi toàn Forest và 3 vai trò phạm vi từng Domain.",
+    "tip": "FSMO = Tổng cộng 5 vai trò (2 Forest + 3 Domain)."
+  },
+  {
+    "id": 187,
+    "topic": 8,
+    "q": "Vai trò FSMO nào là DC duy nhất được sửa Schema?",
+    "opts": {
+      "A": "RID Master",
+      "B": "Domain Naming Master",
+      "C": "Schema Master",
+      "D": "PDC Emulator"
+    },
+    "ans": "C",
+    "explain": "Schema Master là DC duy nhất trong cả Forest được phép chỉnh sửa Schema (bộ định nghĩa cấu trúc lớp và thuộc tính của AD).",
+    "tip": "Sửa Schema → chỉ có Schema Master!"
+  },
+  {
+    "id": 188,
+    "topic": 8,
+    "q": "Trên máy muốn join domain, Preferred DNS cần trỏ về đâu?",
+    "opts": {
+      "A": "Default gateway",
+      "B": "Máy làm DNS của domain",
+      "C": "8.8.8.8",
+      "D": "Chính máy đó"
+    },
+    "ans": "B",
+    "explain": "Trước khi join domain, máy client phải trỏ Preferred DNS về đúng IP của DNS Server quản lý domain (thường là DC) để phân giải được tên domain và tìm thấy DC.",
+    "tip": "Muốn join domain → trỏ Preferred DNS về DNS của domain!"
+  },
+  {
+    "id": 189,
+    "topic": 8,
+    "q": "Sau khi join domain thành công, máy client yêu cầu làm gì?",
+    "opts": {
+      "A": "Đổi tên máy",
+      "B": "Restart",
+      "C": "Format ổ C",
+      "D": "Cài lại Windows"
+    },
+    "ans": "B",
+    "explain": "Sau khi nhập thông tin domain và hiện thông báo 'Welcome to the ... domain', Windows yêu cầu Restart máy trạm để hoàn tất áp dụng thay đổi.",
+    "tip": "Join domain xong luôn phải Restart!"
+  },
+  {
+    "id": 190,
+    "topic": 8,
+    "q": "Các domain trong cùng forest thuộc cùng một tree khi nào?",
+    "opts": {
+      "A": "Khi dùng chung một DC",
+      "B": "Khi có kế thừa về cách đặt tên",
+      "C": "Khi cùng nằm trong một site",
+      "D": "Khi có cùng số lượng user"
+    },
+    "ans": "B",
+    "explain": "Các domain trong cùng forest thuộc chung một Tree khi chúng tạo thành không gian tên phân cấp liên tục (VD: fit.local → hcm.fit.local → q1.hcm.fit.local).",
+    "tip": "Cùng Tree = Cùng 'họ' (kế thừa cách đặt tên miền)."
+  },
+  {
+    "id": 191,
+    "topic": 8,
+    "q": "Hai vai trò FSMO có phạm vi toàn forest là gì?",
+    "opts": {
+      "A": "RID Master và PDC Emulator",
+      "B": "Schema Master và RID Master",
+      "C": "PDC Emulator và Infrastructure Master",
+      "D": "Schema Master và Domain Naming Master"
+    },
+    "ans": "D",
+    "explain": "Hai vai trò FSMO chỉ có 1 duy nhất cho toàn bộ Forest là Schema Master (sửa cấu trúc chung) và Domain Naming Master (thêm/xóa domain trong forest).",
+    "tip": "2 vai trò toàn Forest: S-D ('Sếp Đầu': Schema & Domain Naming)."
+  },
+  {
+    "id": 192,
+    "topic": 8,
+    "q": "Ba vai trò FSMO có phạm vi domain là gì?",
+    "opts": {
+      "A": "Schema Master, Domain Naming Master, PDC Emulator",
+      "B": "Domain Naming Master, RID Master, Infrastructure Master",
+      "C": "Schema Master, RID Master, PDC Emulator",
+      "D": "RID Master, PDC Emulator, Infrastructure Master"
+    },
+    "ans": "D",
+    "explain": "Ba vai trò FSMO có ở mỗi Domain riêng biệt là: RID Master, PDC Emulator và Infrastructure Master.",
+    "tip": "3 vai trò theo Domain: R-P-I (RID, PDC, Infrastructure)."
+  },
+  {
+    "id": 193,
+    "topic": 8,
+    "q": "FSMO là viết tắt của gì?",
+    "opts": {
+      "A": "Forest Schema Master Operations",
+      "B": "Flexible Server Management Options",
+      "C": "File System Management Objects",
+      "D": "Flexible Single Master Operations"
+    },
+    "ans": "D",
+    "explain": "FSMO viết tắt của Flexible Single Master Operations — các tác vụ vận hành chỉ giao cho 1 DC chủ duy nhất tại một thời điểm nhưng có thể chuyển đổi linh hoạt giữa các DC.",
+    "tip": "FSMO = Flexible Single Master Operations."
+  },
+  {
+    "id": 194,
+    "topic": 8,
+    "q": "Vai trò FSMO nào cấp khối RID cho các DC để tạo SID?",
+    "opts": {
+      "A": "PDC Emulator",
+      "B": "Schema Master",
+      "C": "RID Master",
+      "D": "Infrastructure Master"
+    },
+    "ans": "C",
+    "explain": "RID Master cấp phát từng khối số RID (Relative ID) riêng biệt cho từng DC trong domain để khi DC tạo user mới sẽ ghép thành SID không bao giờ bị trùng.",
+    "tip": "Cấp khối RID để tạo SID → RID Master!"
+  },
+  {
+    "id": 195,
+    "topic": 8,
+    "q": "Vai trò FSMO nào là nguồn thời gian chuẩn của domain?",
+    "opts": {
+      "A": "Infrastructure Master",
+      "B": "RID Master",
+      "C": "Schema Master",
+      "D": "PDC Emulator"
+    },
+    "ans": "D",
+    "explain": "PDC Emulator đóng vai trò là nguồn đồng bộ thời gian chuẩn (time server) cho toàn domain (để Kerberos hoạt động chính xác), ngoài ra còn xử lý đổi pass và khóa tài khoản.",
+    "tip": "Đồng hồ chuẩn của domain = PDC Emulator."
+  },
+  {
+    "id": 196,
+    "topic": 8,
+    "q": "Vai trò FSMO nào điều phối việc thêm/xóa domain trong forest?",
+    "opts": {
+      "A": "Schema Master",
+      "B": "PDC Emulator",
+      "C": "Domain Naming Master",
+      "D": "RID Master"
+    },
+    "ans": "C",
+    "explain": "Domain Naming Master chịu trách nhiệm quản lý không gian tên của forest — kiểm soát việc thêm mới hoặc xóa bỏ một domain trong forest.",
+    "tip": "Thêm/xóa domain trong forest → Domain Naming Master."
+  },
+  {
+    "id": 197,
+    "topic": 8,
+    "q": "Vai trò FSMO nào cập nhật tham chiếu đối tượng liên domain (DN, SID)?",
+    "opts": {
+      "A": "RID Master",
+      "B": "Domain Naming Master",
+      "C": "Infrastructure Master",
+      "D": "PDC Emulator"
+    },
+    "ans": "C",
+    "explain": "Infrastructure Master chuyên cập nhật các tham chiếu (DN, SID) của những đối tượng đến từ domain khác khi chúng bị đổi tên hoặc di chuyển.",
+    "tip": "Cập nhật tham chiếu liên domain → Infrastructure Master."
+  },
+  {
+    "id": 198,
+    "topic": 8,
+    "q": "Theo tài liệu, mặc định một domain user có thể join tối đa bao nhiêu máy vào domain?",
+    "opts": {
+      "A": "5",
+      "B": "Không giới hạn",
+      "C": "1",
+      "D": "10"
+    },
+    "ans": "D",
+    "explain": "Theo thuộc tính mặc định ms-DS-MachineAccountQuota của Active Directory, một tài khoản Domain User thường có thể join tối đa 10 máy tính vào domain.",
+    "tip": "1 Domain User thường join tối đa 10 máy!"
+  },
+  {
+    "id": 199,
+    "topic": 8,
+    "q": "Sau khi máy join domain, group nào tự động được thêm vào group Administrators local của máy trạm?",
+    "opts": {
+      "A": "Domain Users",
+      "B": "Domain Admins",
+      "C": "Authenticated Users",
+      "D": "Domain Guests"
+    },
+    "ans": "B",
+    "explain": "Ngay khi máy trạm gia nhập domain, nhóm Domain Admins tự động được thêm vào nhóm Administrators cục bộ của máy trạm để admin domain toàn quyền quản trị.",
+    "tip": "Join domain xong: Domain Admins tự chui vào Administrators local!"
+  },
+  {
+    "id": 200,
+    "topic": 8,
+    "q": "Sau khi nâng cấp lên DC, điều gì xảy ra với Local Users and Groups trên máy DC?",
+    "opts": {
+      "A": "Tự động sao chép sang client",
+      "B": "Không còn xuất hiện trong Server Manager",
+      "C": "Được chuyển sang ổ D",
+      "D": "Vẫn hoạt động như máy thường"
+    },
+    "ans": "B",
+    "explain": "Khi nâng cấp lên DC, máy không còn dùng cơ sở dữ liệu SAM local nữa mà chuyển sang AD (NTDS.dit), nên mục Local Users and Groups biến mất khỏi Server Manager.",
+    "tip": "Lên DC rồi thì mất luôn Local Users and Groups!"
+  },
+  {
+    "id": 201,
+    "topic": 8,
+    "q": "Mặc định Domain User có quyền log on locally trên máy DC không?",
+    "opts": {
+      "A": "Không",
+      "B": "Có nhưng chỉ trong giờ hành chính",
+      "C": "Có",
+      "D": "Có nếu thuộc group Guests"
+    },
+    "ans": "A",
+    "explain": "Vì Domain Controller chứa toàn bộ dữ liệu mật của hệ thống nên mặc định Domain User thường KHÔNG được phép ngồi đăng nhập trực tiếp (log on locally) trên DC.",
+    "tip": "DC là phòng mật → Domain User thường KHÔNG được Log on locally."
+  },
+  {
+    "id": 202,
+    "topic": 8,
+    "q": "Schema định nghĩa gì trong Active Directory?",
+    "opts": {
+      "A": "Các lớp đối tượng và thuộc tính được phép tồn tại",
+      "B": "Thứ tự áp dụng GPO",
+      "C": "Danh sách bản ghi DNS",
+      "D": "Cấu trúc thư mục SYSVOL"
+    },
+    "ans": "A",
+    "explain": "Schema là 'bản thiết kế khung' của Active Directory, định nghĩa danh sách tất cả các lớp đối tượng (User, Computer, Group...) và thuộc tính hợp lệ của chúng.",
+    "tip": "Schema = Bộ khuôn mẫu định nghĩa lớp đối tượng & thuộc tính."
+  },
+  {
+    "id": 203,
+    "topic": 8,
+    "q": "Khi tạo domain đầu tiên fit.local trong lab, ta chọn tùy chọn triển khai nào?",
+    "opts": {
+      "A": "Join to a workgroup",
+      "B": "Existing forest - Add a domain controller to an existing domain",
+      "C": "Create a new domain in an existing forest",
+      "D": "Create a new domain in a new forest"
+    },
+    "ans": "D",
+    "explain": "Khi dựng domain đầu tiên (như fit.local trong bài lab) trên hạ tầng chưa có AD, ta phải tạo đồng thời cả Forest mới lẫn Domain mới: 'Create a new domain in a new forest'.",
+    "tip": "Domain đầu tiên của hệ thống = New domain in a new forest."
+  },
+  {
+    "id": 204,
+    "topic": 9,
+    "q": "Công cụ dùng để tạo domain user và domain group là gì?",
+    "opts": {
+      "A": "DFS Management",
+      "B": "Active Directory Users and Computers",
+      "C": "Disk Management",
+      "D": "Local Users and Groups"
+    },
+    "ans": "B",
+    "explain": "Active Directory Users and Computers (ADUC / dsa.msc) là công cụ quản trị trung tâm dùng để tạo và quản lý Domain User, Domain Group, Computer và OU.",
+    "tip": "Tạo Domain User/Group/OU → ADUC (Active Directory Users and Computers)."
+  },
+  {
+    "id": 205,
+    "topic": 9,
+    "q": "OU là viết tắt của gì?",
+    "opts": {
+      "A": "Operational Unit",
+      "B": "Organizational Unit",
+      "C": "Object User",
+      "D": "Organization User"
+    },
+    "ans": "B",
+    "explain": "OU là viết tắt của Organizational Unit (Đơn vị tổ chức) — thùng chứa logic giúp phân chia đối tượng AD theo phòng ban/chi nhánh để áp GPO và ủy quyền.",
+    "tip": "OU = Organizational Unit."
+  },
+  {
+    "id": 206,
+    "topic": 9,
+    "q": "Để tạo OU, ta chuột phải vào domain và chọn gì?",
+    "opts": {
+      "A": "New → Organizational Unit",
+      "B": "New → Site",
+      "C": "Delegate Control",
+      "D": "New → Group"
+    },
+    "ans": "A",
+    "explain": "Trong ADUC, để tạo OU mới ta chỉ cần chuột phải vào tên domain (hoặc OU cha) → chọn New → Organizational Unit.",
+    "tip": "Tạo OU = Chuột phải → New → Organizational Unit."
+  },
+  {
+    "id": 207,
+    "topic": 9,
+    "q": "Để xóa OU, trước tiên cần tắt tùy chọn nào?",
+    "opts": {
+      "A": "Enforced",
+      "B": "Account is disabled",
+      "C": "Protect object from accidental deletion",
+      "D": "Block Inheritance"
+    },
+    "ans": "C",
+    "explain": "Mặc định khi tạo OU, Windows tự tích sẵn 'Protect object from accidental deletion' để chống xóa nhầm. Muốn xóa OU phải bỏ chọn tùy chọn này trước.",
+    "tip": "Xóa OU bị chặn → nhớ tắt 'Protect object from accidental deletion'!"
+  },
+  {
+    "id": 208,
+    "topic": 9,
+    "q": "Tùy chọn \"Protect object from accidental deletion\" nằm ở tab nào (sau khi bật Advanced Features)?",
+    "opts": {
+      "A": "Security",
+      "B": "General",
+      "C": "Managed By",
+      "D": "Object"
+    },
+    "ans": "D",
+    "explain": "Sau khi bật View → Advanced Features, mở Properties của OU thì tùy chọn 'Protect object from accidental deletion' nằm trong tab Object.",
+    "tip": "Bật Advanced Features → Properties OU → tab Object để gỡ bảo vệ xóa."
+  },
+  {
+    "id": 209,
+    "topic": 9,
+    "q": "Để thấy tab Attribute Editor, cần bật tùy chọn nào trong ADUC?",
+    "opts": {
+      "A": "Action → Find",
+      "B": "View → Advanced Features",
+      "C": "View → Users, Contacts, Groups and Computers as containers",
+      "D": "View → Filter Options"
+    },
+    "ans": "B",
+    "explain": "Mặc định ADUC ẩn các tab nâng cao (như Attribute Editor, Object, Security). Phải vào menu View → tích chọn Advanced Features thì các tab này mới hiện ra.",
+    "tip": "Muốn thấy Attribute Editor hay tab Object → View → Advanced Features!"
+  },
+  {
+    "id": 210,
+    "topic": 9,
+    "q": "Home Folder và Roaming Profile của user được cấu hình ở tab nào?",
+    "opts": {
+      "A": "General",
+      "B": "Account",
+      "C": "Profile",
+      "D": "Member Of"
+    },
+    "ans": "C",
+    "explain": "Cả đường dẫn Roaming Profile (Profile path) lẫn thư mục cá nhân Home Folder đều được cấu hình chung tại tab Profile trong Properties của User.",
+    "tip": "Home Folder + Roaming Profile → cùng ở tab Profile."
+  },
+  {
+    "id": 211,
+    "topic": 9,
+    "q": "Roaming Profile có đặc điểm gì?",
+    "opts": {
+      "A": "Profile chỉ tồn tại trên máy user log on",
+      "B": "Profile chỉ dùng cho Administrator",
+      "C": "Profile bị xóa mỗi lần log off",
+      "D": "Profile được lưu trên server và đi theo user khi đăng nhập ở máy khác"
+    },
+    "ans": "D",
+    "explain": "Roaming Profile được đồng bộ lưu trên thư mục chia sẻ của Server, nên user ngồi ở bất kỳ máy trạm nào trong domain cũng tải về đúng giao diện và dữ liệu cá nhân của mình.",
+    "tip": "Roaming = Di động → Lưu trên Server, đi theo user khắp mọi máy."
+  },
+  {
+    "id": 212,
+    "topic": 9,
+    "q": "Local Profile có đặc điểm gì?",
+    "opts": {
+      "A": "Chỉ tồn tại trên máy mà user log on",
+      "B": "Được lưu trong SYSVOL",
+      "C": "Được đồng bộ lên server",
+      "D": "Dùng chung cho mọi user"
+    },
+    "ans": "A",
+    "explain": "Local Profile chỉ được lưu cục bộ trên ổ cứng của đúng máy tính nơi user đăng nhập; khi sang máy khác sẽ không có các file cá nhân đó.",
+    "tip": "Local Profile = Ở yên trên đúng 1 máy."
+  },
+  {
+    "id": 213,
+    "topic": 9,
+    "q": "RSAT là gì?",
+    "opts": {
+      "A": "Công cụ quét virus",
+      "B": "Dịch vụ Remote Desktop",
+      "C": "Remote Server Administration Tools – bộ công cụ quản trị server cài trên máy client",
+      "D": "Công cụ sao lưu hệ thống"
+    },
+    "ans": "C",
+    "explain": "RSAT (Remote Server Administration Tools) là bộ công cụ cài lên máy trạm Windows để quản trị viên điều khiển và quản lý Server/AD từ xa mà không cần ngồi trực tiếp trên DC.",
+    "tip": "RSAT = Bộ remote quản trị Server cài trên máy Client."
+  },
+  {
+    "id": 214,
+    "topic": 9,
+    "q": "Trong lab tạo group NhanSu, Group Scope được chọn là gì?",
+    "opts": {
+      "A": "Universal",
+      "B": "Global",
+      "C": "Domain Local",
+      "D": "Local"
+    },
+    "ans": "B",
+    "explain": "Khi tạo nhóm phòng ban chứa các user cùng domain (như group NhanSu trong bài lab), Group Scope chuẩn được chọn là Global.",
+    "tip": "Nhóm nhân sự/phòng ban (như NhanSu) → Group Scope = Global."
+  },
+  {
+    "id": 215,
+    "topic": 9,
+    "q": "Để giới hạn khung giờ user được đăng nhập, ta dùng nút nào trong tab Account?",
+    "opts": {
+      "A": "Log On To",
+      "B": "Unlock account",
+      "C": "Account expires",
+      "D": "Logon Hours"
+    },
+    "ans": "D",
+    "explain": "Trong Properties của user → tab Account, nút Logon Hours mở bảng lịch 7 ngày × 24 giờ cho phép giới hạn khung giờ user được phép đăng nhập.",
+    "tip": "Giới hạn giờ đăng nhập → tab Account → Logon Hours."
+  },
+  {
+    "id": 216,
+    "topic": 9,
+    "q": "Biến %username% trong đường dẫn \\\\PC01\\Homes\\%username% được thay bằng gì?",
+    "opts": {
+      "A": "Tên máy tính",
+      "B": "Tên đăng nhập của user (ví dụ u1)",
+      "C": "SID của user",
+      "D": "Tên domain"
+    },
+    "ans": "B",
+    "explain": "Biến môi trường %username% là biến động: Windows tự động thay nó bằng đúng tên đăng nhập (logon name) của user đang cấu hình (VD: u1) và tự tạo thư mục tương ứng.",
+    "tip": "%username% = Tự điền tên đăng nhập của user!"
+  },
+  {
+    "id": 217,
+    "topic": 9,
+    "q": "User Template trong AD được sử dụng như thế nào?",
+    "opts": {
+      "A": "Dùng lệnh dcpromo",
+      "B": "Export user ra file CSV",
+      "C": "Tạo GPO cho user",
+      "D": "Tạo user mẫu (thường để disable) rồi Copy để tạo user mới mang các thuộc tính chung"
+    },
+    "ans": "D",
+    "explain": "Admin tạo sẵn 1 tài khoản mẫu (template) gắn đủ group, profile, home folder rồi disable nó đi; mỗi lần có nhân viên mới chỉ cần chuột phải → Copy là xong cực nhanh.",
+    "tip": "User Template = Bản mẫu (để Disable) rồi Copy nhân bản cho lẹ."
+  },
+  {
+    "id": 218,
+    "topic": 9,
+    "q": "Khi Copy user template NS1 thành NS2, thuộc tính nào được giữ lại?",
+    "opts": {
+      "A": "Password của NS1",
+      "B": "SID của NS1",
+      "C": "Tên đăng nhập của NS1",
+      "D": "Group membership, Roaming Profile và Home Folder"
+    },
+    "ans": "D",
+    "explain": "Khi Copy từ user template NS1 sang NS2, các cấu hình dùng chung như danh sách Group tham gia, đường dẫn Roaming Profile và Home Folder sẽ được chép sang (còn Password, SID, Tên thì tạo mới).",
+    "tip": "Copy template giữ lại đồ chung: Group + Profile + Home Folder."
+  },
+  {
+    "id": 219,
+    "topic": 9,
+    "q": "Vì sao user template thường được đặt trạng thái \"Account is disabled\"?",
+    "opts": {
+      "A": "Để tăng tốc nhân bản",
+      "B": "Để không ai đăng nhập được bằng tài khoản mẫu",
+      "C": "Để bảo vệ khỏi bị xóa",
+      "D": "Để giữ nguyên SID"
+    },
+    "ans": "B",
+    "explain": "User template chỉ sinh ra làm khuôn để Copy tạo user thật, nên luôn phải đặt 'Account is disabled' để tránh lỗ hổng bảo mật khiến người khác đăng nhập bằng tài khoản mẫu.",
+    "tip": "Tắt (Disable) user mẫu để không ai lén đăng nhập bằng nó!"
+  },
+  {
+    "id": 220,
+    "topic": 9,
+    "q": "Có thể chỉnh Logon Hours cho nhiều user cùng lúc không?",
+    "opts": {
+      "A": "Không, phải chỉnh từng user",
+      "B": "Chỉ chỉnh được qua GPO",
+      "C": "Chỉ chỉnh được bằng lệnh dsmod",
+      "D": "Có, chọn nhiều user (giữ Ctrl) → Properties → tab Account"
+    },
+    "ans": "D",
+    "explain": "ADUC hỗ trợ chỉnh sửa hàng loạt: giữ phím Ctrl chọn nhiều user cùng lúc → chuột phải Properties → tab Account để đặt chung Logon Hours cho tất cả.",
+    "tip": "Giữ Ctrl chọn nhiều user → chỉnh Logon Hours 1 phát ăn hết!"
+  },
+  {
+    "id": 221,
+    "topic": 9,
+    "q": "Tab \"Managed By\" của group với tùy chọn \"Manager can update membership list\" cho phép gì?",
+    "opts": {
+      "A": "User quản lý được thêm/bớt thành viên của group",
+      "B": "User được xóa group",
+      "C": "User được reset mật khẩu mọi user",
+      "D": "User được toàn quyền domain"
+    },
+    "ans": "A",
+    "explain": "Tích chọn 'Manager can update membership list' ở tab Managed By cho phép đúng user quản lý đó tự thêm hoặc xóa thành viên của group mà không cần quyền Domain Admin.",
+    "tip": "Managed By + tick update membership = Tự thêm/bớt người trong group."
+  },
+  {
+    "id": 222,
+    "topic": 9,
+    "q": "Tính năng Delegate Control trên OU dùng để làm gì?",
+    "opts": {
+      "A": "Sao lưu OU",
+      "B": "Áp đặt GPO cho OU",
+      "C": "Ủy quyền cho user/group thực hiện tác vụ quản trị trên OU",
+      "D": "Chặn kế thừa GPO"
+    },
+    "ans": "C",
+    "explain": "Delegate Control (Trình hướng dẫn ủy quyền) cho phép Domain Admin chia bớt một số quyền quản trị cụ thể (như tạo user, reset mật khẩu) cho user/group khác trong phạm vi 1 OU.",
+    "tip": "Delegate Control = Giao phó quyền quản trị trên một OU."
+  },
+  {
+    "id": 223,
+    "topic": 9,
+    "q": "Sau khi ủy quyền \"Create, delete and manage user accounts\" cho U1 trên OU saigon, U1 có tạo được user trong container Users không?",
+    "opts": {
+      "A": "Có, nếu là thành viên Domain Users",
+      "B": "Không, U1 chỉ quản lý được user trong OU saigon",
+      "C": "Chỉ khi có RSAT",
+      "D": "Có, trong toàn domain"
+    },
+    "ans": "B",
+    "explain": "Quyền ủy quyền qua Delegate Control được khoanh vùng chặt chẽ theo phạm vi OU được giao. U1 chỉ tạo/quản lý user trong OU saigon, không đụng được vào container Users hay OU khác.",
+    "tip": "Ủy quyền trên OU nào thì chỉ có quyền trong đúng OU đó!"
+  },
+  {
+    "id": 224,
+    "topic": 9,
+    "q": "Để tước quyền đã ủy quyền của U1 trên OU saigon, ta làm thế nào?",
+    "opts": {
+      "A": "Xóa user U1",
+      "B": "Properties của OU → tab Security → Remove U1",
+      "C": "Block Inheritance trên OU",
+      "D": "Disable OU"
+    },
+    "ans": "B",
+    "explain": "Vì bản chất Delegate Control là ghi thêm quyền ACL cho U1 vào OU đó, nên muốn tước quyền ta vào Properties của OU → tab Security → chọn U1 và bấm Remove.",
+    "tip": "Thu hồi ủy quyền OU → Properties OU → tab Security → Remove."
+  },
+  {
+    "id": 225,
+    "topic": 9,
+    "q": "Thuộc tính nào trong Attribute Editor lưu đường dẫn Home Folder?",
+    "opts": {
+      "A": "profilePath",
+      "B": "userPrincipalName",
+      "C": "scriptPath",
+      "D": "homeDirectory"
+    },
+    "ans": "D",
+    "explain": "Trong Attribute Editor của user, thuộc tính lưu đường dẫn thư mục Home Folder mang tên homeDirectory (còn homeDrive lưu ký tự ổ đĩa như Z:).",
+    "tip": "Home Folder → thuộc tính homeDirectory."
+  },
+  {
+    "id": 226,
+    "topic": 9,
+    "q": "Thuộc tính nào trong Attribute Editor lưu đường dẫn Roaming Profile?",
+    "opts": {
+      "A": "homeDrive",
+      "B": "homeDirectory",
+      "C": "profilePath",
+      "D": "distinguishedName"
+    },
+    "ans": "C",
+    "explain": "Trong Attribute Editor của user, thuộc tính lưu đường dẫn mạng của Roaming Profile mang tên profilePath.",
+    "tip": "Roaming Profile → thuộc tính profilePath."
+  },
+  {
+    "id": 227,
+    "topic": 9,
+    "q": "Sau khi cấu hình Connect Z: tới \\\\PC01\\Homes\\%username%, user U1 log on tại PC02 sẽ thấy gì?",
+    "opts": {
+      "A": "Thư mục Homes trên desktop",
+      "B": "Không có thay đổi gì",
+      "C": "Ổ Z: chứa thư mục của mọi user",
+      "D": "Ổ đĩa mạng Z: trỏ tới thư mục U1 trên server"
+    },
+    "ans": "D",
+    "explain": "Khi cấu hình Home Folder dạng Connect Z: tới \\\\PC01\\Homes\\%username%, mỗi khi U1 đăng nhập ở máy trạm (PC02), Windows tự map ổ mạng Z: trỏ thẳng vào thư mục riêng U1 trên server.",
+    "tip": "Connect Z: + %username% → Đăng nhập thấy ngay ổ Z: là thư mục riêng của mình."
+  },
+  {
+    "id": 228,
+    "topic": 9,
+    "q": "Thư mục Profiles dùng cho Roaming Profile trong lab được cấp share permission gì?",
+    "opts": {
+      "A": "Users - Change",
+      "B": "Everyone - Full Control",
+      "C": "Everyone - Read",
+      "D": "Administrators - Read"
+    },
+    "ans": "B",
+    "explain": "Theo cấu hình thực hành bài lab, thư mục share Profiles cho Roaming Profile được mở Share Permission là Everyone - Full Control (sau đó siết chặt bảo mật ở mức NTFS).",
+    "tip": "Lab Roaming Profile: Share = Everyone Full Control."
+  },
+  {
+    "id": 229,
+    "topic": 9,
+    "q": "Sau khi chạy gói RSAT trên Windows 7, cần làm thêm bước gì để dùng các công cụ quản trị?",
+    "opts": {
+      "A": "Vào Turn Windows features on or off và chọn các công cụ cần dùng",
+      "B": "Join lại domain",
+      "C": "Chạy dcpromo trên client",
+      "D": "Restart DC"
+    },
+    "ans": "A",
+    "explain": "Trên Windows 7, chạy file cài RSAT mới chỉ nạp gói công cụ vào máy; bạn phải mở Control Panel → Turn Windows features on or off để bật các công cụ quản trị muốn dùng.",
+    "tip": "Cài RSAT trên Win 7 xong nhớ bật trong 'Turn Windows features on or off'!"
+  },
+  {
+    "id": 230,
+    "topic": 9,
+    "q": "Trên PC02 đã cài RSAT, đăng nhập fit\\Administrator và tạo user U2. Kết quả trên DC?",
+    "opts": {
+      "A": "U2 xuất hiện trong ADUC trên DC",
+      "B": "U2 bị disable",
+      "C": "U2 chỉ xuất hiện sau khi restart DC",
+      "D": "U2 chỉ tồn tại local trên PC02"
+    },
+    "ans": "A",
+    "explain": "RSAT kết nối trực tiếp vào Active Directory của Domain Controller, nên mọi thao tác tạo user U2 từ máy trạm PC02 đều được lưu trực tiếp trên DC và thấy ngay trong ADUC trên DC.",
+    "tip": "RSAT điều khiển trực tiếp DC → tạo U2 ở client là có ngay trên DC!"
+  },
+  {
+    "id": 231,
+    "topic": 10,
+    "q": "Công cụ quản lý Group Policy trên domain là gì?",
+    "opts": {
+      "A": "Group Policy Management (gpmc.msc)",
+      "B": "Local Security Policy",
+      "C": "Computer Management",
+      "D": "Event Viewer"
+    },
+    "ans": "A",
+    "explain": "Trên môi trường Domain, công cụ quản trị tập trung mọi GPO là Group Policy Management Console, mở nhanh bằng lệnh gpmc.msc.",
+    "tip": "Local GP = gpedit.msc; Domain GP = gpmc.msc!"
+  },
+  {
+    "id": 232,
+    "topic": 10,
+    "q": "GPO là viết tắt của gì?",
+    "opts": {
+      "A": "Global Policy Option",
+      "B": "Group Policy Object",
+      "C": "General Policy Organization",
+      "D": "Group Permission Object"
+    },
+    "ans": "B",
+    "explain": "GPO là viết tắt của Group Policy Object — một đối tượng chứa tập hợp các thiết lập chính sách nhóm để gán (link) vào Site, Domain hoặc OU.",
+    "tip": "GPO = Group Policy Object."
+  },
+  {
+    "id": 233,
+    "topic": 10,
+    "q": "Để một GPO đã tạo có tác dụng lên OU, ta thực hiện thao tác gì?",
+    "opts": {
+      "A": "Copy GPO vào OU",
+      "B": "Link an Existing GPO vào OU",
+      "C": "Backup GPO",
+      "D": "Import GPO"
+    },
+    "ans": "B",
+    "explain": "Một GPO mới tạo nằm trong kho Group Policy Objects chưa tác dụng lên ai cả; muốn nó áp lên một OU ta phải thực hiện thao tác Link (Link an Existing GPO) vào OU đó.",
+    "tip": "GPO tạo xong phải LINK vào OU mới có tác dụng!"
+  },
+  {
+    "id": 234,
+    "topic": 10,
+    "q": "Tính năng Block Inheritance trên OU có tác dụng gì?",
+    "opts": {
+      "A": "Ngăn xóa OU",
+      "B": "Ngăn user đăng nhập",
+      "C": "Chặn OU nhận các GPO kế thừa từ cấp trên",
+      "D": "Chặn GPO của OU áp dụng xuống máy"
+    },
+    "ans": "C",
+    "explain": "Bật Block Inheritance trên một OU sẽ dựng 'tấm khiên' chặn không cho các GPO bình thường từ Domain hoặc OU cha truyền xuống áp dụng lên OU này.",
+    "tip": "Block Inheritance = Dựng khiên chặn GPO từ cấp trên rơi xuống."
+  },
+  {
+    "id": 235,
+    "topic": 10,
+    "q": "Tính năng Enforced trên GPO link có tác dụng gì?",
+    "opts": {
+      "A": "Tạm tắt GPO",
+      "B": "Xóa GPO",
+      "C": "Chặn GPO",
+      "D": "Bắt buộc GPO áp dụng xuống, vượt qua Block Inheritance"
+    },
+    "ans": "D",
+    "explain": "Enforced (cưỡng chế) gắn lên một GPO link sẽ ép GPO đó luôn có hiệu lực cao nhất, xuyên thủng cả Block Inheritance ở các OU con bên dưới.",
+    "tip": "Enforced = Lệnh tối thượng, đè bẹp cả Block Inheritance!"
+  },
+  {
+    "id": 236,
+    "topic": 10,
+    "q": "Trong GPMC, OU đã bật Block Inheritance được nhận biết bằng biểu tượng gì?",
+    "opts": {
+      "A": "Dấu ổ khóa",
+      "B": "Dấu chấm than",
+      "C": "Dấu X màu đỏ",
+      "D": "Dấu mũi tên xuống"
+    },
+    "ans": "B",
+    "explain": "Trong giao diện GPMC, một OU đã bật Block Inheritance sẽ có biểu tượng dấu chấm than (!) màu xanh nằm trên icon OU (còn Enforced có biểu tượng ổ khóa).",
+    "tip": "Block Inheritance = Dấu chấm than (!); Enforced = Ổ khóa."
+  },
+  {
+    "id": 237,
+    "topic": 10,
+    "q": "GPO mặc định link vào toàn domain là gì?",
+    "opts": {
+      "A": "Default Site Policy",
+      "B": "Default Domain Controllers Policy",
+      "C": "Local Computer Policy",
+      "D": "Default Domain Policy"
+    },
+    "ans": "D",
+    "explain": "Khi dựng xong Domain, Active Directory tạo sẵn 2 GPO mặc định: Default Domain Policy (link vào toàn Domain) và Default Domain Controllers Policy (chỉ link vào OU Domain Controllers).",
+    "tip": "Link vào toàn Domain = Default Domain Policy."
+  },
+  {
+    "id": 238,
+    "topic": 10,
+    "q": "Trong lab, Password Policy của domain được chỉnh trong GPO nào?",
+    "opts": {
+      "A": "Default Domain Controllers Policy",
+      "B": "Local Computer Policy của client",
+      "C": "An Control Panel",
+      "D": "Default Domain Policy"
+    },
+    "ans": "D",
+    "explain": "Trong môi trường Domain chuẩn (và bài lab), chính sách mật khẩu (Password Policy) áp dụng ở cấp độ Domain nên phải chỉnh trong Default Domain Policy.",
+    "tip": "Password Policy của Domain → chỉnh trong Default Domain Policy!"
+  },
+  {
+    "id": 239,
+    "topic": 10,
+    "q": "Các file của GPO được lưu tại thư mục nào trên DC?",
+    "opts": {
+      "A": "C:\\Windows\\System32\\config",
+      "B": "C:\\Windows\\INF",
+      "C": "C:\\Windows\\SYSVOL\\sysvol\\<tên domain>\\Policies",
+      "D": "C:\\Users\\Default"
+    },
+    "ans": "C",
+    "explain": "Phần file thực tế (GPT - Group Policy Template) của mọi GPO được lưu và nhân bản giữa các DC tại thư mục C:\\Windows\\SYSVOL\\sysvol\\<tên domain>\\Policies.",
+    "tip": "Nhà của file GPO nằm trong SYSVOL\\...\\Policies."
+  },
+  {
+    "id": 240,
+    "topic": 10,
+    "q": "Các setting Administrative Templates của User Configuration được lưu trong file nào trong thư mục GPO?",
+    "opts": {
+      "A": "Policy.xml",
+      "B": "SAM",
+      "C": "NTDS.dit",
+      "D": "Registry.pol"
+    },
+    "ans": "D",
+    "explain": "Các thiết lập nằm trong nhánh Administrative Templates (cả User và Computer) được Windows lưu trữ thành tệp Registry.pol bên trong thư mục của GPO.",
+    "tip": "Administrative Templates lưu trong file Registry.pol."
+  },
+  {
+    "id": 241,
+    "topic": 10,
+    "q": "Mục Security Filtering của GPO mới mặc định chứa group nào?",
+    "opts": {
+      "A": "Authenticated Users",
+      "B": "Domain Admins",
+      "C": "Domain Users",
+      "D": "Everyone"
+    },
+    "ans": "A",
+    "explain": "Mọi GPO mới tạo đều có sẵn nhóm Authenticated Users trong mục Security Filtering để toàn bộ user và máy tính đã xác thực trong phạm vi link đều đọc và nhận chính sách.",
+    "tip": "Security Filtering mặc định luôn là Authenticated Users."
+  },
+  {
+    "id": 242,
+    "topic": 10,
+    "q": "Trong cùng một OU có nhiều GPO (không Enforce), GPO nào có độ ưu tiên cao nhất?",
+    "opts": {
+      "A": "GPO được tạo trước",
+      "B": "GPO có Link Order lớn nhất",
+      "C": "GPO được tạo sau",
+      "D": "GPO có Link Order nhỏ nhất"
+    },
+    "ans": "D",
+    "explain": "Trong cùng 1 OU (không có Enforce), GPO có Link Order nhỏ nhất (số 1) được ưu tiên cao nhất — hiểu như bảng xếp hạng: hạng 1 luôn thắng hạng 2, hạng 3!",
+    "tip": "Link Order càng NHỎ (số 1) = Hạng nhất = Ưu tiên CAO nhất!"
+  },
+  {
+    "id": 243,
+    "topic": 10,
+    "q": "Trong tab Group Policy Inheritance, cột Precedence có ý nghĩa gì?",
+    "opts": {
+      "A": "Giá trị càng nhỏ thì độ ưu tiên càng cao",
+      "B": "Số lượng setting trong GPO",
+      "C": "Thứ tự tạo GPO",
+      "D": "Giá trị càng lớn thì độ ưu tiên càng cao"
+    },
+    "ans": "A",
+    "explain": "Tương tự Link Order, trong tab Group Policy Inheritance của OU, cột Precedence xếp thứ tự ưu tiên tổng thể: số 1 là quyền lực cao nhất, càng nhỏ càng mạnh.",
+    "tip": "Precedence càng NHỎ = Càng MẠNH (số 1 là trùm cuối)!"
+  },
+  {
+    "id": 244,
+    "topic": 10,
+    "q": "Group Policy Modeling Wizard dùng để làm gì?",
+    "opts": {
+      "A": "Tạo GPO mới",
+      "B": "Mô phỏng các policy sẽ được áp lên user/computer tại một vị trí trong AD",
+      "C": "Sao lưu GPO",
+      "D": "Xóa GPO không dùng"
+    },
+    "ans": "B",
+    "explain": "Group Policy Modeling Wizard giúp quản trị viên chạy thử 'giả lập' (what-if) xem nếu một user/máy tính nằm ở OU nào đó thì tổng hợp các GPO áp lên sẽ ra sao.",
+    "tip": "Modeling = Mô phỏng thử trước khi áp dụng thật."
+  },
+  {
+    "id": 245,
+    "topic": 10,
+    "q": "Item-level targeting là tính năng của thành phần nào trong GPO?",
+    "opts": {
+      "A": "Security Settings",
+      "B": "Software Installation",
+      "C": "Administrative Templates",
+      "D": "Preferences"
+    },
+    "ans": "D",
+    "explain": "Item-level targeting là tính năng lọc điều kiện siêu chi tiết (theo IP, hệ điều hành, laptop/desktop, nhóm...) chỉ có trong phần Group Policy Preferences.",
+    "tip": "Item-level targeting = Vũ khí đặc trưng của Preferences."
+  },
+  {
+    "id": 246,
+    "topic": 10,
+    "q": "GPO chỉ dùng phần User Configuration. Để tăng tốc xử lý, ta làm gì?",
+    "opts": {
+      "A": "Enforce GPO",
+      "B": "Đặt GPO Status: Computer Configuration settings disabled",
+      "C": "Block Inheritance",
+      "D": "Xóa nhánh Computer Configuration"
+    },
+    "ans": "B",
+    "explain": "Nếu GPO chỉ có cấu hình ở User Configuration, ta tắt nhánh Computer Configuration đi (Computer Configuration settings disabled) để client không mất công xử lý nhánh rỗng, tăng tốc độ đăng nhập.",
+    "tip": "Không dùng nhánh nào → Disable nhánh đó để GPO chạy nhanh hơn!"
+  },
+  {
+    "id": 247,
+    "topic": 10,
+    "q": "Tab Settings của GPO trong GPMC dùng để làm gì?",
+    "opts": {
+      "A": "Xóa GPO",
+      "B": "Chỉnh Security Filtering",
+      "C": "Link GPO",
+      "D": "Xem báo cáo các setting đã cấu hình trong GPO"
+    },
+    "ans": "D",
+    "explain": "Tab Settings hiển thị bản báo cáo dạng trang web liệt kê gọn gàng tất cả các mục đã bật/tắt trong GPO, giúp kiểm tra nhanh mà không cần bấm Edit.",
+    "tip": "Tab Settings = Bản tóm tắt mọi cài đặt đã chỉnh trong GPO."
+  },
+  {
+    "id": 248,
+    "topic": 10,
+    "q": "Unique ID của GPO xem ở đâu?",
+    "opts": {
+      "A": "Tab Settings",
+      "B": "Tab Delegation",
+      "C": "Tab Details của GPO",
+      "D": "Tab Scope"
+    },
+    "ans": "C",
+    "explain": "Thông tin kỹ thuật của GPO gồm Unique ID (GUID), ngày tạo, phiên bản (version) và GPO Status đều nằm tại tab Details.",
+    "tip": "Xem Unique ID (GUID) & GPO Status → tab Details."
+  },
+  {
+    "id": 249,
+    "topic": 10,
+    "q": "Thư mục của GPO trong SYSVOL được đặt tên theo gì?",
+    "opts": {
+      "A": "Ngày tạo GPO",
+      "B": "Unique ID (GUID) của GPO",
+      "C": "Tên OU được link",
+      "D": "Tên GPO"
+    },
+    "ans": "B",
+    "explain": "Để tránh trùng tên và vẫn chạy ổn khi admin đổi tên hiển thị của GPO, thư mục lưu GPO trong SYSVOL được đặt tên theo mã Unique ID (GUID) duy nhất của nó.",
+    "tip": "Tên thư mục GPO trong SYSVOL = Unique ID (GUID)."
+  },
+  {
+    "id": 250,
+    "topic": 10,
+    "q": "Để vừa tạo GPO vừa link ngay vào OU, ta chọn thao tác nào?",
+    "opts": {
+      "A": "Create a GPO in this domain, and Link it here...",
+      "B": "Link an Existing GPO...",
+      "C": "Group Policy Modeling Wizard",
+      "D": "Block Inheritance"
+    },
+    "ans": "A",
+    "explain": "Thay vì tạo GPO riêng rồi mới đi link, chuột phải vào OU chọn 'Create a GPO in this domain, and Link it here...' sẽ làm gọn cả 2 bước trong 1 lần bấm.",
+    "tip": "Vừa tạo vừa link ngay = 'Create a GPO in this domain, and Link it here...'."
+  }
+];
