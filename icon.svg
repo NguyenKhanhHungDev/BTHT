@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#2c5cc5"/>
+  <rect x="36" y="36" width="440" height="440" rx="84" fill="none" stroke="#f5d76e" stroke-width="14" stroke-opacity="0.45"/>
+  <text x="256" y="275" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-weight="800" font-size="188" fill="#ffffff" letter-spacing="-6">AD</text>
+  <rect x="136" y="330" width="240" height="58" rx="29" fill="#f7df85"/>
+  <text x="256" y="370" text-anchor="middle" font-family="ui-monospace, monospace" font-weight="700" font-size="34" fill="#3b2b05">250 CÂU</text>
+</svg>

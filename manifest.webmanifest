@@ -1,0 +1,19 @@
+{
+  "name": "Ôn Tập 250 Câu Windows Server & AD",
+  "short_name": "Ôn AD 250",
+  "description": "Web ôn tập 250 câu trắc nghiệm Windows Server & Active Directory kèm giải thích dễ hiểu và mẹo nhớ nhanh.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#faf7f0",
+  "theme_color": "#2c5cc5",
+  "lang": "vi",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
