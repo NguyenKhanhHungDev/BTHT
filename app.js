@@ -59,6 +59,7 @@
 
     // Quiz
     quizStage: document.getElementById("quizStage"),
+    quizCard: document.getElementById("quizCard"),
     quizCounter: document.getElementById("quizCounter"),
     quizTopicTag: document.getElementById("quizTopicTag"),
     quizStarBtn: document.getElementById("quizStarBtn"),
@@ -198,6 +199,10 @@
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
     el.themeIcon.textContent = state.theme === "dark" ? "☀️" : "🌙";
+    const metaTheme = document.getElementById("metaThemeColor");
+    if (metaTheme) {
+      metaTheme.setAttribute("content", state.theme === "dark" ? "#1c2028" : "#faf7f0");
+    }
   }
 
   // --- Render Stats & Progress ---
@@ -737,6 +742,42 @@
       }
     }
   });
+
+  // --- Touch Swipe Gestures for Mobile ---
+  function attachSwipe(targetEl, onSwipeLeft, onSwipeRight) {
+    if (!targetEl) return;
+    let startX = 0;
+    let startY = 0;
+    let tracking = false;
+
+    targetEl.addEventListener("touchstart", e => {
+      if (e.touches.length !== 1) return;
+      startX = e.touches[0].clientX;
+      startY = e.touches[0].clientY;
+      tracking = true;
+    }, { passive: true });
+
+    targetEl.addEventListener("touchend", e => {
+      if (!tracking || !e.changedTouches.length) return;
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - startX;
+      const dy = e.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) >= 58 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx < 0) onSwipeLeft();
+        else onSwipeRight();
+      }
+    }, { passive: true });
+  }
+
+  attachSwipe(el.quizCard, () => moveCard(1), () => moveCard(-1));
+  attachSwipe(el.flashCard, () => moveCard(1), () => moveCard(-1));
+
+  // Register offline Service Worker when hosted over HTTP/HTTPS (GitHub Pages / localhost)
+  if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
+    window.addEventListener("load", () => {
+      navigator.serviceWorker.register("./sw.js").catch(() => {});
+    });
+  }
 
   // Init
   loadState();

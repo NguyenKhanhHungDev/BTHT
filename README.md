@@ -38,12 +38,15 @@ BTHT/
 - **Tự động lưu tiến độ** trên trình duyệt (`localStorage`): theo dõi câu đã thuộc, câu làm sai để ôn riêng, câu đánh dấu sao `★` và chuỗi trả lời đúng.
 - **Phím tắt tiện lợi:** `A/B/C/D` hoặc `1–4` chọn đáp án, `Space` lật thẻ, `←/→` chuyển câu, `S` đánh dấu sao.
 
-## Cách sử dụng
+## Truy cập học ngay (Điện thoại & Máy tính)
 
-- **Mở trực tiếp (offline):** Nhấp đúp file `index.html` bằng trình duyệt bất kỳ.
+- **Link học trực tuyến (GitHub Pages):** https://nguyenkhanhhungdev.github.io/BTHT/
+- **Cài thành App trên điện thoại (học được cả khi tắt mạng):**
+  - **iPhone (Safari):** Mở link trên → bấm nút **Chia sẻ (Share)** → chọn **Thêm vào MH chính (Add to Home Screen)**.
+  - **Android (Chrome):** Mở link trên → bấm menu **⋮** → chọn **Cài đặt ứng dụng / Thêm vào màn hình chính**.
+- **Mở trực tiếp (offline trên máy tính):** Nhấp đúp file `index.html` bằng trình duyệt bất kỳ.
 - **Chạy qua local server:**
   ```bash
   python3 -m http.server 8765
   ```
   sau đó truy cập `http://localhost:8765/`.
-- **Triển khai GitHub Pages:** Vào *Settings → Pages → Deploy from a branch (`main` / `/ (root)`)* để học online trên mọi thiết bị.
