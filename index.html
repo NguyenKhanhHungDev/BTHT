@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ôn Tập 250 Câu Windows Server & Active Directory</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Header -->
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">AD</span>
+          <div class="brand-text">
+            <h1>Ôn Tập Windows Server &amp; AD</h1>
+            <p class="brand-sub">250 câu · 10 chủ đề · Giải thích &amp; mẹo nhớ nhanh</p>
+          </div>
+        </div>
+
+        <nav class="mode-tabs" role="tablist" aria-label="Chế độ học">
+          <button class="mode-tab is-active" data-mode="quiz" role="tab" aria-selected="true">Trắc nghiệm</button>
+          <button class="mode-tab" data-mode="flashcard" role="tab" aria-selected="false">Lật thẻ nhớ</button>
+          <button class="mode-tab" data-mode="list" role="tab" aria-selected="false">Đọc nhanh</button>
+        </nav>
+
+        <div class="topbar-actions">
+          <button class="icon-btn" id="btnToggleTheme" title="Đổi giao diện Sáng / Tối dịu mắt" aria-label="Đổi giao diện Sáng hoặc Tối">
+            <span id="themeIcon">🌙</span>
+          </button>
+          <button class="icon-btn" id="btnOpenMap" title="Bảng chọn nhanh 250 câu" aria-label="Mở bản đồ câu hỏi">
+            <span>☰</span>
+            <span class="btn-label">Bản đồ</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Progress & Stats Strip -->
+    <section class="progress-strip" aria-label="Tiến độ học tập">
+      <div class="progress-strip-inner">
+        <div class="stats-row">
+          <div class="stat-pill stat-mastered">
+            <span class="stat-dot"></span>
+            <span>Đã thuộc: <strong id="statMastered">0</strong> / 250</span>
+          </div>
+          <div class="stat-pill stat-wrong">
+            <span class="stat-dot"></span>
+            <span>Cần ôn lại: <strong id="statWrong">0</strong></span>
+          </div>
+          <div class="stat-pill stat-star">
+            <span class="stat-dot"></span>
+            <span>Đánh dấu sao: <strong id="statStar">0</strong></span>
+          </div>
+          <div class="stat-pill stat-streak" id="streakPill">
+            <span>🔥 Chuỗi đúng: <strong id="statStreak">0</strong></span>
+          </div>
+        </div>
+        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="250" aria-valuenow="0" id="progressTrack">
+          <div class="progress-fill" id="progressFill"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Layout: Sidebar Topics + Study Stage -->
+    <main class="workspace">
+      <!-- Topic Rail -->
+      <aside class="topic-rail" aria-label="Chọn chủ đề">
+        <div class="rail-head">
+          <h2>10 Chủ đề ôn tập</h2>
+          <button class="text-btn" id="btnResetProgress" title="Xóa tiến độ học để làm lại từ đầu">Làm lại</button>
+        </div>
+        <div class="topic-list" id="topicList"></div>
+      </aside>
+
+      <!-- Study Stage -->
+      <section class="stage" aria-live="polite">
+        <!-- Toolbar: Filter, Search, Shuffle -->
+        <div class="stage-toolbar">
+          <div class="filter-group" role="group" aria-label="Bộ lọc trạng thái">
+            <button class="chip is-active" data-filter="all">Tất cả</button>
+            <button class="chip" data-filter="unseen">Chưa làm</button>
+            <button class="chip" data-filter="wrong">Câu sai</button>
+            <button class="chip" data-filter="starred">★ Đã lưu</button>
+          </div>
+
+          <div class="toolbar-right">
+            <label class="search-box">
+              <span class="search-icon" aria-hidden="true">⌕</span>
+              <input type="search" id="searchInput" placeholder="Tìm nhanh: 445, FSMO, SID..." autocomplete="off" />
+            </label>
+            <button class="chip chip-toggle" id="btnShuffle" title="Trộn ngẫu nhiên thứ tự câu hỏi">⇄ Trộn câu</button>
+          </div>
+        </div>
+
+        <!-- Topic 30s Memory Prime Banner -->
+        <div class="prime-banner" id="primeBanner" hidden>
+          <div class="prime-badge" id="primeBadge">Chủ đề</div>
+          <div class="prime-body">
+            <div class="prime-title" id="primeTitle"></div>
+            <p class="prime-text" id="primeText"></p>
+          </div>
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon" aria-hidden="true">✓</div>
+          <h3 id="emptyTitle">Không có câu nào trong bộ lọc này</h3>
+          <p id="emptyDesc">Bạn có thể chuyển sang bộ lọc "Tất cả" hoặc chọn chủ đề khác để tiếp tục ôn.</p>
+          <button class="primary-btn" id="btnClearFilter">Xem tất cả câu</button>
+        </div>
+
+        <!-- MODE 1: QUIZ VIEW -->
+        <div class="quiz-stage" id="quizStage">
+          <article class="study-card" id="quizCard">
+            <div class="card-meta">
+              <div class="meta-left">
+                <span class="q-counter" id="quizCounter">Câu 1 / 250</span>
+                <span class="topic-tag" id="quizTopicTag">Chủ đề 1</span>
+              </div>
+              <div class="meta-right">
+                <button class="star-btn" id="quizStarBtn" title="Đánh dấu câu hay nhầm (Phím S)" aria-label="Đánh dấu sao">☆ Lưu</button>
+              </div>
+            </div>
+
+            <h2 class="question-text" id="quizQuestion"></h2>
+
+            <div class="options-grid" id="quizOptions"></div>
+
+            <!-- Instant Explanation + Yellow Highlighter Memory Tip -->
+            <div class="feedback-panel" id="quizFeedback" hidden>
+              <div class="feedback-status" id="feedbackStatus"></div>
+              <div class="tip-callout">
+                <div class="tip-label">⚡ MẸO NHỚ CỰC NHANH</div>
+                <div class="tip-content" id="quizTip"></div>
+              </div>
+              <div class="explain-box">
+                <div class="explain-label">💡 Giải thích dễ hiểu</div>
+                <p class="explain-content" id="quizExplain"></p>
+              </div>
+            </div>
+
+            <div class="card-footer">
+              <button class="secondary-btn" id="btnPrevQuiz">← Câu trước</button>
+              <button class="ghost-btn" id="btnPeekAnswer" title="Xem đáp án ngay nếu chưa nhớ">Xem đáp án</button>
+              <button class="primary-btn" id="btnNextQuiz">Câu tiếp →</button>
+            </div>
+          </article>
+
+          <p class="shortcut-hint">
+            Phím tắt: <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> hoặc <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án · <kbd>←</kbd><kbd>→</kbd> chuyển câu · <kbd>S</kbd> đánh dấu sao
+          </p>
+        </div>
+
+        <!-- MODE 2: FLASHCARD VIEW -->
+        <div class="flash-stage" id="flashStage" hidden>
+          <div class="flash-header">
+            <span class="q-counter" id="flashCounter">Thẻ 1 / 250</span>
+            <span class="topic-tag" id="flashTopicTag">Chủ đề 1</span>
+            <button class="star-btn" id="flashStarBtn">☆ Lưu</button>
+          </div>
+
+          <div class="flashcard" id="flashCard" tabindex="0" role="button" aria-label="Bấm để lật thẻ">
+            <div class="flashcard-inner">
+              <div class="flash-face flash-front">
+                <span class="face-tag">CÂU HỎI · BẤM HOẶC PHÍM SPACE ĐỂ LẬT</span>
+                <h2 class="flash-question" id="flashQuestion"></h2>
+                <ul class="flash-choices" id="flashChoices"></ul>
+              </div>
+              <div class="flash-face flash-back">
+                <span class="face-tag face-tag-ok">ĐÁP ÁN ĐÚNG &amp; MẸO NHỚ</span>
+                <div class="flash-answer" id="flashAnswer"></div>
+                <div class="tip-callout">
+                  <div class="tip-label">⚡ MẸO NHỚ CỰC NHANH</div>
+                  <div class="tip-content" id="flashTip"></div>
+                </div>
+                <div class="explain-box">
+                  <div class="explain-label">💡 Giải thích dễ hiểu</div>
+                  <p class="explain-content" id="flashExplain"></p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="flash-actions">
+            <button class="secondary-btn" id="btnPrevFlash">← Thẻ trước</button>
+            <div class="rate-group">
+              <button class="rate-btn rate-again" id="btnFlashAgain">✗ Chưa nhớ (Ôn lại)</button>
+              <button class="rate-btn rate-good" id="btnFlashGood">✓ Đã thuộc</button>
+            </div>
+            <button class="secondary-btn" id="btnNextFlash">Thẻ sau →</button>
+          </div>
+          <p class="shortcut-hint">
+            Phím tắt: <kbd>Space</kbd> lật thẻ · <kbd>1</kbd> Chưa nhớ · <kbd>2</kbd> Đã thuộc · <kbd>←</kbd><kbd>→</kbd> chuyển thẻ
+          </p>
+        </div>
+
+        <!-- MODE 3: STUDY LIST / QUICK READ VIEW -->
+        <div class="list-stage" id="listStage" hidden>
+          <div class="list-controls">
+            <span class="list-summary" id="listSummary">Hiển thị 250 câu</span>
+            <button class="secondary-btn" id="btnToggleRevealAll">👁 Ẩn đáp án để tự dò</button>
+          </div>
+          <div class="study-list" id="studyList"></div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Question Navigator Modal / Drawer -->
+  <div class="drawer-backdrop" id="mapBackdrop" hidden>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
+      <div class="drawer-head">
+        <div>
+          <h2 id="mapTitle">Bản đồ câu hỏi</h2>
+          <p class="drawer-sub">Xanh = Đã thuộc · Đỏ = Cần ôn lại · Vàng = Đã lưu sao</p>
+        </div>
+        <button class="icon-btn" id="btnCloseMap" aria-label="Đóng bản đồ">✕</button>
+      </div>
+      <div class="map-grid" id="mapGrid"></div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
