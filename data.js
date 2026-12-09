@@ -1,84 +1,94 @@
-// Auto-generated & 100% verified dataset for 250 Windows Server & AD questions
+// Verified 250 Windows Server & AD questions with Memory Cues (cue -> anchor) & Trigger Highlights
 window.STUDY_TOPICS = [
   {
     "id": 1,
-    "short": "Local Users & LSASS",
+    "icon": "🪪",
+    "short": "Users & LSASS",
     "name": "Tài khoản, Nhóm cục bộ & Xác thực",
     "range": "1–35",
     "accent": "terracotta",
-    "summary": "SID = số CCCD không đổi khi đổi tên; SAM ở system32\\config; LSASS băm pass so SAM rồi cấp Access Token; Classic mạng: Current → Guest → Hộp thoại."
+    "summary": "SID = số CCCD không đổi khi đổi tên · SAM nằm ở system32\\config · LSASS băm pass so SAM → Access Token · Classic mạng: Current → Guest → Hộp thoại."
   },
   {
     "id": 2,
-    "short": "Local Group Policy",
+    "icon": "📋",
+    "short": "Local Policy",
     "name": "Chính sách nhóm cục bộ (gpedit.msc)",
     "range": "36–54",
     "accent": "amber",
-    "summary": "3 trạng thái (Enabled/Disabled/Not Configured); Computer → Restart, User → Log off/on; gpupdate /force; Thứ tự LSDOU (Lúc Sáng Đi Ô-tô)."
+    "summary": "3 trạng thái (Enabled/Disabled/Not Configured) · Computer → Restart, User → Log off/on · gpupdate /force · Thứ tự LSDOU (Lúc Sáng Đi Ô-tô)."
   },
   {
     "id": 3,
-    "short": "Local Security Policy",
+    "icon": "🔐",
+    "short": "Security Policy",
     "name": "Chính sách bảo mật cục bộ (secpol.msc)",
     "range": "55–83",
     "accent": "crimson",
-    "summary": "Complexity 3/4 nhóm & không trùng tên >2 ký tự; History 24, Max age 42; Threshold=0 là TẮT khóa ≠ Duration=0 là KHÓA MÃI chờ Admin; Reset ≤ Duration."
+    "summary": "Complexity: 3/4 nhóm & không trùng tên >2 ký tự · History 24, Max age 42 · Threshold=0 là TẮT khóa ≠ Duration=0 là KHÓA MÃI chờ Admin · Reset ≤ Duration."
   },
   {
     "id": 4,
+    "icon": "📂",
     "short": "Shared Folders",
     "name": "Chia sẻ thư mục & Quyền Share",
     "range": "84–105",
     "accent": "emerald",
-    "summary": "Chỉ tác dụng qua Network; chạy trên NTFS/ReFS/FAT32; 3 quyền Read/Change/Full Control; Share ẩn đuôi $; ADMIN$ = %Systemroot%; net share vs net use; ABE."
+    "summary": "Chỉ tác dụng qua Network · Hỗ trợ NTFS/ReFS/FAT32 · 3 quyền Read/Change/Full Control · Share ẩn đuôi $ · ADMIN$ = %Systemroot% · net share vs net use · ABE."
   },
   {
     "id": 5,
+    "icon": "🌐",
     "short": "Giao thức SMB",
     "name": "Giao thức SMB (Server Message Block)",
     "range": "106–128",
     "accent": "cobalt",
-    "summary": "TCP 445, QUIC UDP 443, NetBIOS 137-139; Thang Win: Vista 2.0.2 → Win7 2.1 → Win8 3.0 → Win8.1 3.0.2 → Win10 3.1.1; TREE_CONNECT check Share, CREATE check NTFS."
+    "summary": "TCP 445 · QUIC UDP 443 · NetBIOS 137-139 · Win Vista 2.0.2 → Win7 2.1 → Win8 3.0 → Win8.1 3.0.2 → Win10 3.1.1 · TREE_CONNECT check Share, CREATE check NTFS."
   },
   {
     "id": 6,
-    "short": "NTFS Permissions",
+    "icon": "🛡️",
+    "short": "Quyền NTFS",
     "name": "Phân quyền hệ thống tệp NTFS",
     "range": "129–155",
     "accent": "indigo",
-    "summary": "Chỉ có trên NTFS (tab Security); DACL cấp/chặn, SACL audit; Allow cộng dồn, Deny thắng tuyệt đối; Duy nhất Move CÙNG ổ giữ nguyên explicit, còn lại kế thừa đích."
+    "summary": "Chỉ có trên NTFS (tab Security) · DACL cấp/chặn, SACL audit · Allow cộng dồn, Deny thắng tuyệt đối · Duy nhất Move CÙNG ổ giữ nguyên explicit, còn lại kế thừa đích."
   },
   {
     "id": 7,
-    "short": "FSRM & Disk Quota",
+    "icon": "💾",
+    "short": "FSRM & Quota",
     "name": "Hạn ngạch & Lưu trữ (FSRM / Disk Quota)",
     "range": "156–177",
     "accent": "teal",
-    "summary": "Disk Quota: toàn Volume theo Ownership, chỉ Event Log. FSRM: mức Thư mục, Hard/Soft Quota, Active/Passive File Screening, 4 hành động (Email/Event/Script/Report)."
+    "summary": "Disk Quota: toàn Volume theo Ownership, chỉ Event Log · FSRM: mức Thư mục, Hard/Soft Quota, Active/Passive File Screening, 4 hành động (Email/Event/Script/Report)."
   },
   {
     "id": 8,
-    "short": "Active Directory & FSMO",
+    "icon": "🏛️",
+    "short": "AD & 5 FSMO",
     "name": "Tổng quan AD, Domain, DC & 5 FSMO",
     "range": "178–203",
     "accent": "plum",
-    "summary": "DC bắt buộc DNS; dcpromo; Join domain trỏ DNS về DC, 1 user join tối đa 10 máy; 5 FSMO = 2 Forest (Schema, Domain Naming) + 3 Domain (RID, PDC, Infrastructure)."
+    "summary": "DC bắt buộc DNS · dcpromo · Join domain trỏ DNS về DC, 1 user join tối đa 10 máy · 5 FSMO = 2 Forest (Schema, Domain Naming) + 3 Domain (RID, PDC, Infrastructure)."
   },
   {
     "id": 9,
-    "short": "ADUC, OU & RSAT",
+    "icon": "👥",
+    "short": "ADUC & RSAT",
     "name": "Quản trị đối tượng AD, Profile & RSAT",
     "range": "204–230",
     "accent": "ochre",
-    "summary": "Xóa OU nhớ bật Advanced Features → tab Object tắt Protect; Home Folder (%username%, homeDirectory) & Roaming Profile (profilePath); Delegate Control; RSAT."
+    "summary": "Xóa OU: bật Advanced Features → tab Object tắt Protect · Home Folder (%username%, homeDirectory) & Roaming Profile (profilePath) · Delegate Control · RSAT."
   },
   {
     "id": 10,
-    "short": "Domain GPO & GPMC",
+    "icon": "⚙️",
+    "short": "Domain GPO",
     "name": "Chính sách nhóm trên Domain (GPMC)",
     "range": "231–250",
     "accent": "slate",
-    "summary": "gpmc.msc; GPO lưu tại SYSVOL\\...\\Policies\\<GUID> (Registry.pol); Block Inheritance (!) bị Enforced đè; Link Order & Precedence số càng NHỎ ưu tiên càng CAO."
+    "summary": "gpmc.msc · GPO lưu tại SYSVOL\\...\\Policies\\<GUID> (Registry.pol) · Block Inheritance (!) bị Enforced đè · Link Order & Precedence số càng NHỎ ưu tiên càng CAO."
   }
 ];
 
@@ -87,6 +97,9 @@ window.STUDY_QUESTIONS = [
     "id": 1,
     "topic": 1,
     "q": "Thông tin tối thiểu của một user account trong Windows gồm những gì?",
+    "hl": "tối thiểu",
+    "cue": "Thông tin tối thiểu của User",
+    "anchor": "Username + Password",
     "opts": {
       "A": "Password và Profile",
       "B": "Username và địa chỉ email",
@@ -101,6 +114,9 @@ window.STUDY_QUESTIONS = [
     "id": 2,
     "topic": 1,
     "q": "Mỗi user account trong Windows có một mã định danh duy nhất gọi là gì?",
+    "hl": "mã định danh duy nhất",
+    "cue": "Mã định danh duy nhất của User",
+    "anchor": "SID (Số CCCD)",
     "opts": {
       "A": "RID Pool",
       "B": "GUID (Globally Unique Identifier)",
@@ -115,6 +131,9 @@ window.STUDY_QUESTIONS = [
     "id": 3,
     "topic": 1,
     "q": "Local user account được lưu trữ trong file nào?",
+    "hl": "Local user account được lưu trữ",
+    "cue": "File lưu Local user account",
+    "anchor": "SAM",
     "opts": {
       "A": "NTDS.dit",
       "B": "SAM (Security Accounts Manager)",
@@ -129,6 +148,9 @@ window.STUDY_QUESTIONS = [
     "id": 4,
     "topic": 1,
     "q": "File SAM nằm trong thư mục nào?",
+    "hl": "File SAM nằm",
+    "cue": "Thư mục chứa file SAM",
+    "anchor": "C:\\Windows\\system32\\config",
     "opts": {
       "A": "C:\\Windows\\system32\\config",
       "B": "C:\\Windows\\SYSVOL",
@@ -143,6 +165,9 @@ window.STUDY_QUESTIONS = [
     "id": 5,
     "topic": 1,
     "q": "Công cụ quản lý Local Users and Groups được mở bằng lệnh nào trong hộp thoại Run?",
+    "hl": "Local Users and Groups",
+    "cue": "Lệnh mở Local Users & Groups",
+    "anchor": "lusrmgr.msc",
     "opts": {
       "A": "gpedit.msc",
       "B": "lusrmgr.msc",
@@ -157,6 +182,9 @@ window.STUDY_QUESTIONS = [
     "id": 6,
     "topic": 1,
     "q": "Hai built-in user account được Windows tạo sẵn là gì?",
+    "hl": "Hai built-in user",
+    "cue": "2 built-in user Windows tạo sẵn",
+    "anchor": "Administrator & Guest",
     "opts": {
       "A": "Administrator và Guest",
       "B": "Administrator và SYSTEM",
@@ -171,6 +199,9 @@ window.STUDY_QUESTIONS = [
     "id": 7,
     "topic": 1,
     "q": "Tài khoản built-in nào ít được dùng và thường bị disable?",
+    "hl": "ít được dùng và thường bị disable",
+    "cue": "Built-in ít dùng, thường bị disable",
+    "anchor": "Guest",
     "opts": {
       "A": "Guest",
       "B": "SYSTEM",
@@ -185,6 +216,9 @@ window.STUDY_QUESTIONS = [
     "id": 8,
     "topic": 1,
     "q": "Theo mặc định, khi tạo mới một local user, user đó thuộc group nào?",
+    "hl": "mặc định, khi tạo mới một local user",
+    "cue": "Local user mới mặc định thuộc group",
+    "anchor": "Users",
     "opts": {
       "A": "Guests",
       "B": "Power Users",
@@ -199,6 +233,9 @@ window.STUDY_QUESTIONS = [
     "id": 9,
     "topic": 1,
     "q": "File lsass.exe hợp lệ nằm trong thư mục nào?",
+    "hl": "lsass.exe hợp lệ",
+    "cue": "Thư mục chứa lsass.exe hợp lệ",
+    "anchor": "C:\\Windows\\System32",
     "opts": {
       "A": "C:\\Program Files",
       "B": "C:\\Windows\\Temp",
@@ -213,6 +250,9 @@ window.STUDY_QUESTIONS = [
     "id": 10,
     "topic": 1,
     "q": "Đường dẫn UNC nào sau đây có định dạng đúng?",
+    "hl": "Đường dẫn UNC",
+    "cue": "Định dạng đường dẫn UNC đúng",
+    "anchor": "\\\\TinTin-PC\\share (2 gạch ngược)",
     "opts": {
       "A": "\\TinTin-PC\\share",
       "B": "//TinTin-PC/share",
@@ -227,6 +267,9 @@ window.STUDY_QUESTIONS = [
     "id": 11,
     "topic": 1,
     "q": "Trong đường dẫn UNC \\\\192.168.1.10\\share, phần \"share\" được gọi là gì?",
+    "hl": "phần \"share\"",
+    "cue": "Phần 'share' trong \\\\IP\\share",
+    "anchor": "Share name",
     "opts": {
       "A": "Host name",
       "B": "Share name",
@@ -241,6 +284,9 @@ window.STUDY_QUESTIONS = [
     "id": 12,
     "topic": 1,
     "q": "Việc đăng nhập trực tiếp vào một máy tính, không thông qua đường truyền mạng, gọi là gì?",
+    "hl": "trực tiếp vào một máy tính",
+    "cue": "Đăng nhập trực tiếp, không qua mạng",
+    "anchor": "Log on locally",
     "opts": {
       "A": "Log on locally",
       "B": "Log on from network",
@@ -255,6 +301,9 @@ window.STUDY_QUESTIONS = [
     "id": 13,
     "topic": 1,
     "q": "Lệnh nào (trong Run) được dùng trong lab để cấu hình máy tự động đăng nhập bằng một tài khoản định sẵn?",
+    "hl": "tự động đăng nhập",
+    "cue": "Lệnh cấu hình tự động đăng nhập (lab)",
+    "anchor": "control userpasswords2",
     "opts": {
       "A": "msconfig",
       "B": "gpedit.msc",
@@ -269,6 +318,9 @@ window.STUDY_QUESTIONS = [
     "id": 14,
     "topic": 1,
     "q": "Tùy chọn \"User must change password at next logon\" có ý nghĩa gì?",
+    "hl": "User must change password at next logon",
+    "cue": "User must change password at next logon",
+    "anchor": "Bắt đổi pass lần đăng nhập kế",
     "opts": {
       "A": "User không được phép đổi mật khẩu",
       "B": "User phải đổi mật khẩu ở lần đăng nhập kế tiếp",
@@ -283,6 +335,9 @@ window.STUDY_QUESTIONS = [
     "id": 15,
     "topic": 1,
     "q": "Tùy chọn nào làm cho mật khẩu của user không bao giờ hết hạn?",
+    "hl": "không bao giờ hết hạn",
+    "cue": "Mật khẩu không bao giờ hết hạn",
+    "anchor": "Password never expires",
     "opts": {
       "A": "User must change password at next logon",
       "B": "User cannot change password",
@@ -297,6 +352,9 @@ window.STUDY_QUESTIONS = [
     "id": 16,
     "topic": 1,
     "q": "Tùy chọn \"User cannot change password\" có ý nghĩa gì?",
+    "hl": "User cannot change password",
+    "cue": "User cannot change password",
+    "anchor": "User không có quyền tự đổi pass",
     "opts": {
       "A": "Tài khoản tạm thời bị khóa",
       "B": "User không có quyền tự đổi mật khẩu",
@@ -311,6 +369,9 @@ window.STUDY_QUESTIONS = [
     "id": 17,
     "topic": 1,
     "q": "Trong menu Ctrl+Alt+Del, tùy chọn nào chuyển sang user khác mà KHÔNG đóng phiên làm việc hiện tại?",
+    "hl": "KHÔNG đóng phiên",
+    "cue": "Chuyển user KHÔNG đóng phiên hiện tại",
+    "anchor": "Switch user",
     "opts": {
       "A": "Lock this computer",
       "B": "Switch user",
@@ -325,6 +386,9 @@ window.STUDY_QUESTIONS = [
     "id": 18,
     "topic": 1,
     "q": "Trong menu Ctrl+Alt+Del, tùy chọn nào đóng phiên làm việc hiện tại?",
+    "hl": "đóng phiên làm việc",
+    "cue": "Đóng toàn bộ phiên làm việc hiện tại",
+    "anchor": "Log off",
     "opts": {
       "A": "Switch user",
       "B": "Change a password",
@@ -339,6 +403,9 @@ window.STUDY_QUESTIONS = [
     "id": 19,
     "topic": 1,
     "q": "Để enable lại tài khoản Administrator đang bị vô hiệu hóa, ta bỏ chọn tùy chọn nào trong Properties của account?",
+    "hl": "enable lại tài khoản Administrator",
+    "cue": "Enable lại Administrator đang bị tắt",
+    "anchor": "Bỏ chọn Account is disabled",
     "opts": {
       "A": "User cannot change password",
       "B": "Password never expires",
@@ -353,6 +420,9 @@ window.STUDY_QUESTIONS = [
     "id": 20,
     "topic": 1,
     "q": "Group trong Windows là gì?",
+    "hl": "Group trong Windows",
+    "cue": "Group trong Windows dùng để làm gì",
+    "anchor": "Gom user để đơn giản hóa phân quyền",
     "opts": {
       "A": "Một loại policy áp dụng cho máy tính",
       "B": "Một thư mục chứa profile của nhiều user",
@@ -367,6 +437,9 @@ window.STUDY_QUESTIONS = [
     "id": 21,
     "topic": 1,
     "q": "Vì sao khi đổi tên tài khoản từ \"tinnt\" thành \"teacher\", các quyền NTFS của tài khoản vẫn hoạt động bình thường?",
+    "hl": "đổi tên tài khoản",
+    "cue": "Đổi tên tinnt → teacher vẫn giữ quyền",
+    "anchor": "Phân quyền theo SID (SID không đổi)",
     "opts": {
       "A": "Vì Windows tự cập nhật lại toàn bộ ACL theo tên mới",
       "B": "Vì Windows phân quyền theo SID, mà SID không đổi khi đổi tên",
@@ -381,6 +454,9 @@ window.STUDY_QUESTIONS = [
     "id": 22,
     "topic": 1,
     "q": "Thứ tự đúng của quá trình xác thực khi user đăng nhập bằng local account là gì?",
+    "hl": "Thứ tự đúng của quá trình xác thực",
+    "cue": "Thứ tự xác thực Local account",
+    "anchor": "Pass → LSASS băm → So SAM → Access Token",
     "opts": {
       "A": "Nhập username/password → LSASS mã hóa password → so sánh với hash trong SAM → tạo Access Token",
       "B": "Nhập username/password → so sánh bản rõ trong SAM → LSASS tạo Access Token",
@@ -395,6 +471,9 @@ window.STUDY_QUESTIONS = [
     "id": 23,
     "topic": 1,
     "q": "Chức năng nào sau đây KHÔNG thuộc LSASS?",
+    "hl": "KHÔNG thuộc LSASS",
+    "cue": "Chức năng KHÔNG thuộc LSASS",
+    "anchor": "Chia sẻ file qua SMB",
     "opts": {
       "A": "Xác thực đăng nhập",
       "B": "Ghi nhật ký bảo mật vào Windows Security Log",
@@ -409,6 +488,9 @@ window.STUDY_QUESTIONS = [
     "id": 24,
     "topic": 1,
     "q": "Dấu hiệu nào giúp nhận biết tiến trình LSASS giả mạo?",
+    "hl": "LSASS giả mạo",
+    "cue": "Dấu hiệu LSASS giả mạo",
+    "anchor": "Ngoài System32 / ăn CPU-RAM kéo dài",
     "opts": {
       "A": "Chạy dưới quyền SYSTEM",
       "B": "Nằm ở thư mục khác System32 hoặc chiếm nhiều CPU/RAM trong thời gian dài",
@@ -423,6 +505,9 @@ window.STUDY_QUESTIONS = [
     "id": 25,
     "topic": 1,
     "q": "Điều gì xảy ra nếu tắt cưỡng bức tiến trình LSASS?",
+    "hl": "tắt cưỡng bức tiến trình LSASS",
+    "cue": "Tắt cưỡng bức tiến trình LSASS",
+    "anchor": "Khởi động lại ngay lập tức!",
     "opts": {
       "A": "Chỉ các user đang đăng nhập bị log off",
       "B": "Không có ảnh hưởng gì",
@@ -437,6 +522,9 @@ window.STUDY_QUESTIONS = [
     "id": 26,
     "topic": 1,
     "q": "Phát biểu nào đúng về built-in account?",
+    "hl": "built-in account",
+    "cue": "Đặc điểm Built-in account",
+    "anchor": "Không thể xóa, chỉ Disable",
     "opts": {
       "A": "Có thể xóa và đổi SID",
       "B": "Không thể xóa, chỉ có thể disable",
@@ -451,6 +539,9 @@ window.STUDY_QUESTIONS = [
     "id": 27,
     "topic": 1,
     "q": "Tài khoản Administrator đã bị disable vẫn có thể đăng nhập trong trường hợp nào?",
+    "hl": "Administrator đã bị disable vẫn",
+    "cue": "Admin đã disable vẫn đăng nhập được khi",
+    "anchor": "Vào Safe Mode",
     "opts": {
       "A": "Không thể đăng nhập trong mọi trường hợp",
       "B": "Khi log on from network",
@@ -465,6 +556,9 @@ window.STUDY_QUESTIONS = [
     "id": 28,
     "topic": 1,
     "q": "Tài khoản hệ thống nào trong một số trường hợp có quyền cao hơn cả Administrator?",
+    "hl": "quyền cao hơn cả Administrator",
+    "cue": "Tài khoản hệ thống quyền cao hơn cả Admin",
+    "anchor": "SYSTEM",
     "opts": {
       "A": "Guest",
       "B": "NETWORK SERVICE",
@@ -479,6 +573,9 @@ window.STUDY_QUESTIONS = [
     "id": 29,
     "topic": 1,
     "q": "Phát biểu nào đúng về việc phân biệt hoa thường khi đặt tên user và mật khẩu?",
+    "hl": "phân biệt hoa thường",
+    "cue": "Phân biệt hoa/thường tên user & pass",
+    "anchor": "Tên KHÔNG phân biệt · Pass CÓ",
     "opts": {
       "A": "Tên user phân biệt hoa thường, mật khẩu không phân biệt",
       "B": "Tên user không phân biệt hoa thường, mật khẩu có phân biệt",
@@ -493,6 +590,9 @@ window.STUDY_QUESTIONS = [
     "id": 30,
     "topic": 1,
     "q": "Local user account có giá trị trong phạm vi nào?",
+    "hl": "Local user account có giá trị",
+    "cue": "Phạm vi hiệu lực của Local user",
+    "anchor": "Chỉ trên đúng máy lưu tài khoản đó",
     "opts": {
       "A": "Trên mọi máy cùng workgroup",
       "B": "Trên toàn forest",
@@ -507,6 +607,9 @@ window.STUDY_QUESTIONS = [
     "id": 31,
     "topic": 1,
     "q": "User U1 (không phải admin) đăng nhập rồi mở C:\\Users\\Administrator. Kết quả là gì?",
+    "hl": "C:\\Users\\Administrator",
+    "cue": "U1 thường mở C:\\Users\\Administrator",
+    "anchor": "Báo lỗi không có quyền",
     "opts": {
       "A": "Windows tự chuyển sang profile của U1",
       "B": "Truy cập thành công với quyền Read",
@@ -521,6 +624,9 @@ window.STUDY_QUESTIONS = [
     "id": 32,
     "topic": 1,
     "q": "Ở chế độ Classic khi log on from network, thứ tự các bước chứng thực là gì?",
+    "hl": "chế độ Classic",
+    "cue": "Thứ tự Classic khi log on from network",
+    "anchor": "Current user → Guest → Hộp thoại",
     "opts": {
       "A": "Current user → Guest → hộp thoại hỏi username/password",
       "B": "Hộp thoại hỏi username/password → Current user → Guest",
@@ -535,6 +641,9 @@ window.STUDY_QUESTIONS = [
     "id": 33,
     "topic": 1,
     "q": "PC01 log on bằng U3/P@ssword và truy cập \\\\PC02; trên PC02 cũng có U3 với cùng password. Ở chế độ Classic, kết quả là gì?",
+    "hl": "cùng password",
+    "cue": "PC01 & PC02 trùng U3 + trùng pass (Classic)",
+    "anchor": "Vào thẳng, không hỏi pass",
     "opts": {
       "A": "Bị hỏi username và password",
       "B": "Chỉ truy cập được bằng tài khoản Guest",
@@ -549,6 +658,9 @@ window.STUDY_QUESTIONS = [
     "id": 34,
     "topic": 1,
     "q": "PC01 (Administrator/P@ss123) truy cập \\\\PC02 (Administrator/P@ss456), Guest bị disable, chế độ Classic. Điều gì xảy ra?",
+    "hl": "Guest bị disable",
+    "cue": "PC01 & PC02 lệch pass + Guest tắt (Classic)",
+    "anchor": "Hiện hộp thoại hỏi user/pass PC02",
     "opts": {
       "A": "Tự động đăng nhập bằng Guest",
       "B": "Xuất hiện hộp thoại yêu cầu nhập username và password của PC02",
@@ -563,6 +675,9 @@ window.STUDY_QUESTIONS = [
     "id": 35,
     "topic": 1,
     "q": "Ở chế độ \"Guest only\", khi log on from network thì tài khoản nào được dùng?",
+    "hl": "Guest only",
+    "cue": "Chế độ 'Guest only' qua mạng dùng ai?",
+    "anchor": "Chỉ tài khoản Guest",
     "opts": {
       "A": "Chỉ tài khoản Guest",
       "B": "Tài khoản đang đăng nhập hiện tại",
@@ -577,6 +692,9 @@ window.STUDY_QUESTIONS = [
     "id": 36,
     "topic": 2,
     "q": "Mỗi policy thường có mấy trạng thái?",
+    "hl": "mấy trạng thái",
+    "cue": "Số trạng thái của 1 Policy",
+    "anchor": "3: Enabled · Disabled · Not Configured",
     "opts": {
       "A": "3 trạng thái: Allow, Deny, Not Configured",
       "B": "2 trạng thái: Enabled, Disabled",
@@ -591,6 +709,9 @@ window.STUDY_QUESTIONS = [
     "id": 37,
     "topic": 2,
     "q": "Trạng thái \"Not Configured\" của một policy có nghĩa là gì?",
+    "hl": "Not Configured",
+    "cue": "Ý nghĩa 'Not Configured'",
+    "anchor": "Lấy theo giá trị mặc định",
     "opts": {
       "A": "Xóa policy khỏi hệ thống",
       "B": "Lấy theo giá trị mặc định",
@@ -605,6 +726,9 @@ window.STUDY_QUESTIONS = [
     "id": 38,
     "topic": 2,
     "q": "Lệnh nào mở Local Group Policy Editor?",
+    "hl": "Local Group Policy Editor",
+    "cue": "Lệnh mở Local Group Policy Editor",
+    "anchor": "gpedit.msc",
     "opts": {
       "A": "lusrmgr.msc",
       "B": "gpmc.msc",
@@ -619,6 +743,9 @@ window.STUDY_QUESTIONS = [
     "id": 39,
     "topic": 2,
     "q": "Phạm vi áp dụng của Local Policy là gì?",
+    "hl": "Phạm vi áp dụng của Local Policy",
+    "cue": "Phạm vi áp dụng Local Policy",
+    "anchor": "Trên 1 máy tính duy nhất",
     "opts": {
       "A": "Trên toàn forest",
       "B": "Trên một site",
@@ -633,6 +760,9 @@ window.STUDY_QUESTIONS = [
     "id": 40,
     "topic": 2,
     "q": "Group Policy được chia thành hai nhóm chính sách nào?",
+    "hl": "hai nhóm chính sách",
+    "cue": "2 nhóm chính sách của Group Policy",
+    "anchor": "Computer Config & User Config",
     "opts": {
       "A": "Security Settings và Administrative Templates",
       "B": "Password Policy và Lockout Policy",
@@ -647,6 +777,9 @@ window.STUDY_QUESTIONS = [
     "id": 41,
     "topic": 2,
     "q": "Lệnh nào buộc cập nhật ngay các thay đổi policy?",
+    "hl": "buộc cập nhật ngay",
+    "cue": "Lệnh ép cập nhật Policy ngay",
+    "anchor": "gpupdate /force",
     "opts": {
       "A": "net policy /update",
       "B": "secedit /refresh",
@@ -661,6 +794,9 @@ window.STUDY_QUESTIONS = [
     "id": 42,
     "topic": 2,
     "q": "Ngoài gpedit.msc, có thể mở Group Policy Object Editor bằng cách nào?",
+    "hl": "Ngoài gpedit.msc",
+    "cue": "Mở GP Object Editor ngoài gpedit.msc",
+    "anchor": "mmc → Add/Remove Snap-in",
     "opts": {
       "A": "control userpasswords2",
       "B": "mmc → File → Add/Remove Snap-in → Group Policy Object Editor",
@@ -675,6 +811,9 @@ window.STUDY_QUESTIONS = [
     "id": 43,
     "topic": 2,
     "q": "Phiên bản Windows nào KHÔNG có lệnh gpedit.msc?",
+    "hl": "KHÔNG có lệnh gpedit.msc",
+    "cue": "Bản Windows KHÔNG có gpedit.msc",
+    "anchor": "Windows 7 Home (các bản Home)",
     "opts": {
       "A": "Windows 7 Home",
       "B": "Windows Server 2012",
@@ -689,6 +828,9 @@ window.STUDY_QUESTIONS = [
     "id": 44,
     "topic": 2,
     "q": "Các settings trong Computer Configuration có tác dụng như thế nào?",
+    "hl": "Computer Configuration",
+    "cue": "Computer Configuration tác dụng lên ai?",
+    "anchor": "Lên Máy (không phụ thuộc User)",
     "opts": {
       "A": "Chỉ tác dụng khi máy ở Safe Mode",
       "B": "Tác dụng lên máy tính, không phụ thuộc user nào đang log on",
@@ -703,6 +845,9 @@ window.STUDY_QUESTIONS = [
     "id": 45,
     "topic": 2,
     "q": "Các settings trong User Configuration có tác dụng như thế nào?",
+    "hl": "User Configuration",
+    "cue": "User Configuration tác dụng lên ai?",
+    "anchor": "Lên User (không phụ thuộc Máy)",
     "opts": {
       "A": "Tác dụng lên máy, không phụ thuộc user log on",
       "B": "Chỉ tác dụng khi restart máy",
@@ -717,6 +862,9 @@ window.STUDY_QUESTIONS = [
     "id": 46,
     "topic": 2,
     "q": "Policy \"Prohibit access to the Control Panel\" nằm ở nhánh nào?",
+    "hl": "Prohibit access to the Control Panel",
+    "cue": "Nhánh 'Prohibit access to Control Panel'",
+    "anchor": "User → Admin Templates → Control Panel",
     "opts": {
       "A": "User Configuration → Windows Settings → Scripts",
       "B": "Computer Configuration → Windows Settings → Security Settings",
@@ -731,6 +879,9 @@ window.STUDY_QUESTIONS = [
     "id": 47,
     "topic": 2,
     "q": "Policy \"Display Shutdown Event Tracker\" nằm ở nhánh nào?",
+    "hl": "Display Shutdown Event Tracker",
+    "cue": "Nhánh 'Display Shutdown Event Tracker'",
+    "anchor": "Computer → Admin Templates → System",
     "opts": {
       "A": "User Configuration → Administrative Templates → Start Menu",
       "B": "Computer Configuration → Administrative Templates → System",
@@ -745,6 +896,9 @@ window.STUDY_QUESTIONS = [
     "id": 48,
     "topic": 2,
     "q": "Để tắt Autorun khi cắm USB cho mọi ổ đĩa, ta cấu hình policy nào?",
+    "hl": "tắt Autorun khi cắm USB",
+    "cue": "Tắt Autorun USB cho mọi ổ đĩa",
+    "anchor": "Turn off Autoplay = Enabled (All drives)",
     "opts": {
       "A": "Turn off Autoplay = Disabled",
       "B": "Hide and disable all items on the desktop = Enabled",
@@ -759,6 +913,9 @@ window.STUDY_QUESTIONS = [
     "id": 49,
     "topic": 2,
     "q": "Policy \"Hide and disable all items on the desktop\" khi Enabled gây ra hiệu ứng gì?",
+    "hl": "Hide and disable all items on the desktop",
+    "cue": "Hide and disable all items on desktop",
+    "anchor": "Ẩn sạch biểu tượng trên Desktop",
     "opts": {
       "A": "Ẩn toàn bộ biểu tượng trên desktop",
       "B": "Ẩn nút Shutdown",
@@ -773,6 +930,9 @@ window.STUDY_QUESTIONS = [
     "id": 50,
     "topic": 2,
     "q": "Từ Windows Vista về sau, User Configuration của Local Policy có điểm mới gì?",
+    "hl": "Từ Windows Vista về sau",
+    "cue": "Điểm mới Local Policy từ Vista trở về sau",
+    "anchor": "Chỉnh riêng từng User / Admin / Non-Admin",
     "opts": {
       "A": "Có thể thiết lập riêng cho từng user, cho nhóm Administrators hoặc Non-Administrators",
       "B": "Không còn áp dụng cho user local",
@@ -787,6 +947,9 @@ window.STUDY_QUESTIONS = [
     "id": 51,
     "topic": 2,
     "q": "Thứ tự áp dụng chính sách nhóm mặc định LSDOU là gì?",
+    "hl": "LSDOU",
+    "cue": "Thứ tự áp dụng chính sách LSDOU",
+    "anchor": "Local → Site → Domain → OU",
     "opts": {
       "A": "OU → Domain → Site → Local",
       "B": "Site → Local → Domain → OU",
@@ -801,6 +964,9 @@ window.STUDY_QUESTIONS = [
     "id": 52,
     "topic": 2,
     "q": "Nếu không dùng gpupdate, policy thuộc Computer Configuration có hiệu lực khi nào?",
+    "hl": "Computer Configuration có hiệu lực",
+    "cue": "Computer Config có hiệu lực khi nào?",
+    "anchor": "Sau khi Restart máy",
     "opts": {
       "A": "Sau khi restart máy",
       "B": "Ngay khi lưu policy",
@@ -815,6 +981,9 @@ window.STUDY_QUESTIONS = [
     "id": 53,
     "topic": 2,
     "q": "Nếu không dùng gpupdate, policy thuộc User Configuration có hiệu lực khi nào?",
+    "hl": "User Configuration có hiệu lực",
+    "cue": "User Config có hiệu lực khi nào?",
+    "anchor": "Sau khi Log off → Log on lại",
     "opts": {
       "A": "Sau khi chạy chkdsk",
       "B": "Chỉ sau khi restart máy",
@@ -829,6 +998,9 @@ window.STUDY_QUESTIONS = [
     "id": 54,
     "topic": 2,
     "q": "Policy \"Remove Change Password\" nằm ở nhánh nào?",
+    "hl": "Remove Change Password",
+    "cue": "Nhánh 'Remove Change Password'",
+    "anchor": "User → ... → System → Ctrl+Alt+Del Options",
     "opts": {
       "A": "User Configuration → Administrative Templates → Desktop",
       "B": "Computer Configuration → Administrative Templates → Network",
@@ -843,6 +1015,9 @@ window.STUDY_QUESTIONS = [
     "id": 55,
     "topic": 3,
     "q": "Lệnh nào mở Local Security Policy?",
+    "hl": "Local Security Policy",
+    "cue": "Lệnh mở Local Security Policy",
+    "anchor": "secpol.msc",
     "opts": {
       "A": "eventvwr.msc",
       "B": "lusrmgr.msc",
@@ -857,6 +1032,9 @@ window.STUDY_QUESTIONS = [
     "id": 56,
     "topic": 3,
     "q": "Account Policies gồm hai nhóm quan trọng nào?",
+    "hl": "Account Policies",
+    "cue": "2 nhóm trong Account Policies",
+    "anchor": "Password Policy & Account Lockout Policy",
     "opts": {
       "A": "Password Policy và Security Options",
       "B": "Password Policy và Account Lockout Policy",
@@ -871,6 +1049,9 @@ window.STUDY_QUESTIONS = [
     "id": 57,
     "topic": 3,
     "q": "Policy \"Enforce password history\" dùng để làm gì?",
+    "hl": "Enforce password history",
+    "cue": "Enforce password history dùng để",
+    "anchor": "Nhớ pass cũ để ngăn dùng lại",
     "opts": {
       "A": "Quy định thời gian tối đa của mật khẩu",
       "B": "Quy định số lần nhập sai trước khi khóa",
@@ -885,6 +1066,9 @@ window.STUDY_QUESTIONS = [
     "id": 58,
     "topic": 3,
     "q": "Policy \"Maximum password age\" quy định điều gì?",
+    "hl": "Maximum password age",
+    "cue": "Maximum password age quy định",
+    "anchor": "Thời gian TỐI ĐA trước khi phải đổi pass",
     "opts": {
       "A": "Thời gian tối thiểu phải dùng mật khẩu trước khi đổi",
       "B": "Thời gian tối đa một mật khẩu được dùng trước khi phải đổi",
@@ -899,6 +1083,9 @@ window.STUDY_QUESTIONS = [
     "id": 59,
     "topic": 3,
     "q": "Policy \"Minimum password length\" quy định gì?",
+    "hl": "Minimum password length",
+    "cue": "Minimum password length quy định",
+    "anchor": "Độ dài tối thiểu của mật khẩu",
     "opts": {
       "A": "Độ dài tối thiểu của mật khẩu",
       "B": "Số ký tự đặc biệt tối thiểu",
@@ -913,6 +1100,9 @@ window.STUDY_QUESTIONS = [
     "id": 60,
     "topic": 3,
     "q": "Policy \"Account lockout threshold\" quy định gì?",
+    "hl": "Account lockout threshold",
+    "cue": "Account lockout threshold quy định",
+    "anchor": "Số lần sai tối đa trước khi KHÓA",
     "opts": {
       "A": "Thời gian đặt lại bộ đếm",
       "B": "Thời gian tài khoản bị khóa",
@@ -927,6 +1117,9 @@ window.STUDY_QUESTIONS = [
     "id": 61,
     "topic": 3,
     "q": "Policy \"Account lockout duration\" quy định gì?",
+    "hl": "Account lockout duration",
+    "cue": "Account lockout duration quy định",
+    "anchor": "Thời gian (phút) bị khóa trước khi tự mở",
     "opts": {
       "A": "Thời gian mật khẩu hết hạn",
       "B": "Thời gian (phút) tài khoản bị khóa trước khi tự mở lại",
@@ -941,6 +1134,9 @@ window.STUDY_QUESTIONS = [
     "id": 62,
     "topic": 3,
     "q": "User Rights Assignment nằm ở nhánh nào trong Local Security Policy?",
+    "hl": "User Rights Assignment",
+    "cue": "User Rights Assignment nằm ở nhánh nào?",
+    "anchor": "Local Policies",
     "opts": {
       "A": "Account Policies",
       "B": "Local Policies",
@@ -955,6 +1151,9 @@ window.STUDY_QUESTIONS = [
     "id": 63,
     "topic": 3,
     "q": "Quyền \"Change the system time\" cho phép user làm gì?",
+    "hl": "Change the system time",
+    "cue": "Quyền 'Change the system time'",
+    "anchor": "Thay đổi thời gian hệ thống",
     "opts": {
       "A": "Sao lưu dữ liệu",
       "B": "Tắt máy",
@@ -969,6 +1168,9 @@ window.STUDY_QUESTIONS = [
     "id": 64,
     "topic": 3,
     "q": "Quyền nào cho phép user tắt máy?",
+    "hl": "cho phép user tắt máy",
+    "cue": "Quyền cho phép user tắt máy",
+    "anchor": "Shut down the system",
     "opts": {
       "A": "Back up files and directories",
       "B": "Shut down the system",
@@ -983,6 +1185,9 @@ window.STUDY_QUESTIONS = [
     "id": 65,
     "topic": 3,
     "q": "Quyền nào cho phép user/group đăng nhập thông qua Remote Desktop?",
+    "hl": "Remote Desktop",
+    "cue": "Quyền đăng nhập Remote Desktop",
+    "anchor": "Allow log on through Remote Desktop Services",
     "opts": {
       "A": "Back up files and directories",
       "B": "Allow log on through Remote Desktop Services",
@@ -997,6 +1202,9 @@ window.STUDY_QUESTIONS = [
     "id": 66,
     "topic": 3,
     "q": "Enforce password history = 5, user đang dùng \"Password01\". Muốn dùng lại \"Password01\" thì user phải làm gì?",
+    "hl": "Enforce password history = 5",
+    "cue": "History = 5 muốn dùng lại Password01",
+    "anchor": "Đổi qua 5 pass khác rồi mới đặt lại",
     "opts": {
       "A": "Không bao giờ được dùng lại",
       "B": "Chờ 5 ngày",
@@ -1011,6 +1219,9 @@ window.STUDY_QUESTIONS = [
     "id": 67,
     "topic": 3,
     "q": "Maximum password age = 0 nghĩa là gì?",
+    "hl": "Maximum password age = 0",
+    "cue": "Maximum password age = 0",
+    "anchor": "Mật khẩu KHÔNG bao giờ hết hạn",
     "opts": {
       "A": "Không cho phép đổi mật khẩu",
       "B": "User phải đổi mật khẩu mỗi ngày",
@@ -1025,6 +1236,9 @@ window.STUDY_QUESTIONS = [
     "id": 68,
     "topic": 3,
     "q": "Minimum password age = 0 nghĩa là gì?",
+    "hl": "Minimum password age = 0",
+    "cue": "Minimum password age = 0",
+    "anchor": "Đổi mật khẩu bất kỳ lúc nào",
     "opts": {
       "A": "Mật khẩu không bao giờ hết hạn",
       "B": "Cho phép đổi mật khẩu bất kỳ lúc nào",
@@ -1039,6 +1253,9 @@ window.STUDY_QUESTIONS = [
     "id": 69,
     "topic": 3,
     "q": "Enforce password history = 0 nghĩa là gì?",
+    "hl": "Enforce password history = 0",
+    "cue": "Enforce password history = 0",
+    "anchor": "Không ghi nhớ mật khẩu cũ",
     "opts": {
       "A": "Không ghi nhớ mật khẩu cũ",
       "B": "Không cho đổi mật khẩu",
@@ -1053,6 +1270,9 @@ window.STUDY_QUESTIONS = [
     "id": 70,
     "topic": 3,
     "q": "Mục đích bảo mật chính của \"Minimum password age\" là gì?",
+    "hl": "Minimum password age",
+    "cue": "Mục đích bảo mật của Minimum password age",
+    "anchor": "Chặn đổi liên tục để lách Password history",
     "opts": {
       "A": "Ngăn user đổi liên tục nhiều lần để lách Enforce password history",
       "B": "Tăng độ dài mật khẩu",
@@ -1067,6 +1287,9 @@ window.STUDY_QUESTIONS = [
     "id": 71,
     "topic": 3,
     "q": "Minimum password length = 12. Mật khẩu nào hợp lệ về độ dài?",
+    "hl": "Minimum password length = 12",
+    "cue": "Minimum password length = 12 → hợp lệ?",
+    "anchor": "MyServer@2026 (13 ký tự ≥ 12)",
     "opts": {
       "A": "abc123",
       "B": "MyServer@2026",
@@ -1081,6 +1304,9 @@ window.STUDY_QUESTIONS = [
     "id": 72,
     "topic": 3,
     "q": "Theo yêu cầu complexity, mật khẩu phải chứa ký tự từ ít nhất bao nhiêu nhóm trong 4 nhóm (hoa, thường, số, ký tự đặc biệt)?",
+    "hl": "bao nhiêu nhóm trong 4",
+    "cue": "Complexity cần mấy nhóm trên 4 nhóm?",
+    "anchor": "Ít nhất 3 / 4 nhóm ký tự",
     "opts": {
       "A": "3",
       "B": "2",
@@ -1095,6 +1321,9 @@ window.STUDY_QUESTIONS = [
     "id": 73,
     "topic": 3,
     "q": "Theo yêu cầu complexity, mật khẩu không được chứa một phần tên tài khoản hoặc tên hiển thị quá bao nhiêu ký tự liên tiếp?",
+    "hl": "quá bao nhiêu ký tự liên tiếp",
+    "cue": "Complexity cấm trùng tên quá mấy ký tự?",
+    "anchor": "Quá 2 ký tự liên tiếp (≥ 3 bị chặn)",
     "opts": {
       "A": "6 ký tự",
       "B": "2 ký tự",
@@ -1109,6 +1338,9 @@ window.STUDY_QUESTIONS = [
     "id": 74,
     "topic": 3,
     "q": "Account lockout threshold = 0 có nghĩa là gì?",
+    "hl": "Account lockout threshold = 0",
+    "cue": "Account lockout threshold = 0",
+    "anchor": "TẮT tính năng khóa tài khoản",
     "opts": {
       "A": "Khóa tài khoản vĩnh viễn",
       "B": "Không cho đăng nhập",
@@ -1123,6 +1355,9 @@ window.STUDY_QUESTIONS = [
     "id": 75,
     "topic": 3,
     "q": "Account lockout duration = 0 có nghĩa là gì?",
+    "hl": "Account lockout duration = 0",
+    "cue": "Account lockout duration = 0",
+    "anchor": "KHÓA MÃI tới khi Admin mở tay!",
     "opts": {
       "A": "Tài khoản không bao giờ bị khóa",
       "B": "Tài khoản bị xóa",
@@ -1137,6 +1372,9 @@ window.STUDY_QUESTIONS = [
     "id": 76,
     "topic": 3,
     "q": "Giá trị hợp lệ của Account lockout duration nằm trong khoảng nào?",
+    "hl": "Giá trị hợp lệ của Account lockout duration",
+    "cue": "Khoảng hợp lệ Account lockout duration",
+    "anchor": "0 đến 99.999 phút",
     "opts": {
       "A": "0 đến 999 phút",
       "B": "0 đến 99.999 phút",
@@ -1151,6 +1389,9 @@ window.STUDY_QUESTIONS = [
     "id": 77,
     "topic": 3,
     "q": "Ràng buộc giữa \"Reset account lockout counter after\" và \"Account lockout duration\" là gì?",
+    "hl": "Reset account lockout counter after",
+    "cue": "Ràng buộc Reset counter & Lockout duration",
+    "anchor": "Reset counter ≤ Lockout duration",
     "opts": {
       "A": "Cả hai phải bằng 0",
       "B": "Reset counter phải lớn hơn Lockout duration",
@@ -1165,6 +1406,9 @@ window.STUDY_QUESTIONS = [
     "id": 78,
     "topic": 3,
     "q": "Mục đích chính của Account Lockout Policy là gì?",
+    "hl": "Account Lockout Policy",
+    "cue": "Mục đích chính Account Lockout Policy",
+    "anchor": "Chống Brute force / tấn công từ điển",
     "opts": {
       "A": "Ngăn dò mật khẩu bằng brute force hoặc tấn công từ điển",
       "B": "Ghi log truy cập file",
@@ -1179,6 +1423,9 @@ window.STUDY_QUESTIONS = [
     "id": 79,
     "topic": 3,
     "q": "Giá trị khuyến dùng cho Enforce password history trong bài lab là bao nhiêu?",
+    "hl": "Enforce password history trong bài lab",
+    "cue": "Giá trị khuyến dùng Password history (lab)",
+    "anchor": "24 mật khẩu",
     "opts": {
       "A": "0",
       "B": "42",
@@ -1193,6 +1440,9 @@ window.STUDY_QUESTIONS = [
     "id": 80,
     "topic": 3,
     "q": "Giá trị khuyến dùng cho Maximum password age trong bài lab là bao nhiêu ngày?",
+    "hl": "Maximum password age trong bài lab",
+    "cue": "Giá trị khuyến dùng Max password age (lab)",
+    "anchor": "42 ngày",
     "opts": {
       "A": "90",
       "B": "24",
@@ -1207,6 +1457,9 @@ window.STUDY_QUESTIONS = [
     "id": 81,
     "topic": 3,
     "q": "Trên Windows Server mặc định, tạo user với mật khẩu \"123\" thì kết quả là gì?",
+    "hl": "mật khẩu \"123\"",
+    "cue": "Windows Server mặc định tạo pass '123'",
+    "anchor": "Báo lỗi (vi phạm Complexity)",
     "opts": {
       "A": "Tạo thành công nhưng bắt đổi mật khẩu",
       "B": "Tạo thành công nhưng account bị disable",
@@ -1221,6 +1474,9 @@ window.STUDY_QUESTIONS = [
     "id": 82,
     "topic": 3,
     "q": "Policy \"Do not require CTRL+ALT+DEL\" nằm ở mục nào?",
+    "hl": "Do not require CTRL+ALT+DEL",
+    "cue": "Nhánh 'Do not require CTRL+ALT+DEL'",
+    "anchor": "Local Policies → Security Options",
     "opts": {
       "A": "Local Policies → Security Options",
       "B": "Local Policies → Audit Policy",
@@ -1235,6 +1491,9 @@ window.STUDY_QUESTIONS = [
     "id": 83,
     "topic": 3,
     "q": "Để hiển thị một thông báo khi user đăng nhập, ta cấu hình policy nào?",
+    "hl": "hiển thị một thông báo",
+    "cue": "Hiện thông báo khi user đăng nhập",
+    "anchor": "Message text/title for users attempting to log on",
     "opts": {
       "A": "Do not require CTRL+ALT+DEL",
       "B": "Message text/title for users attempting to log on",
@@ -1249,6 +1508,9 @@ window.STUDY_QUESTIONS = [
     "id": 84,
     "topic": 4,
     "q": "Share permission có tác dụng với loại đăng nhập nào?",
+    "hl": "Share permission có tác dụng",
+    "cue": "Share permission tác dụng với đăng nhập nào?",
+    "anchor": "CHỈ user Log on from network",
     "opts": {
       "A": "Cả local và network",
       "B": "Chỉ user log on locally",
@@ -1263,6 +1525,9 @@ window.STUDY_QUESTIONS = [
     "id": 85,
     "topic": 4,
     "q": "Share permission có mấy loại quyền?",
+    "hl": "có mấy loại quyền",
+    "cue": "Share permission có mấy loại quyền?",
+    "anchor": "3 loại: Read · Change · Full Control",
     "opts": {
       "A": "6 loại như quyền NTFS chuẩn",
       "B": "4 loại: Read, Write, Modify, Full Control",
@@ -1277,6 +1542,9 @@ window.STUDY_QUESTIONS = [
     "id": 86,
     "topic": 4,
     "q": "Share permission áp dụng được trên hệ thống tập tin nào?",
+    "hl": "hệ thống tập tin nào",
+    "cue": "Share permission chạy trên hệ thống tệp nào?",
+    "anchor": "NTFS, ReFS và FAT32",
     "opts": {
       "A": "Chỉ NTFS",
       "B": "Chỉ FAT32",
@@ -1291,6 +1559,9 @@ window.STUDY_QUESTIONS = [
     "id": 87,
     "topic": 4,
     "q": "Chia sẻ ẩn (hidden share) có đặc điểm gì về tên?",
+    "hl": "Chia sẻ ẩn",
+    "cue": "Đặc điểm tên Chia sẻ ẩn (Hidden share)",
+    "anchor": "Có dấu $ ở cuối tên",
     "opts": {
       "A": "Có dấu @ ở cuối tên",
       "B": "Tên viết hoa toàn bộ",
@@ -1305,6 +1576,9 @@ window.STUDY_QUESTIONS = [
     "id": 88,
     "topic": 4,
     "q": "Lệnh nào liệt kê các thư mục đang được chia sẻ trên máy?",
+    "hl": "liệt kê các thư mục đang được chia sẻ",
+    "cue": "Lệnh liệt kê thư mục đang chia sẻ",
+    "anchor": "net share",
     "opts": {
       "A": "net use",
       "B": "net share",
@@ -1319,6 +1593,9 @@ window.STUDY_QUESTIONS = [
     "id": 89,
     "topic": 4,
     "q": "Administrative share nào tương ứng với thư mục %Systemroot% (thư mục Windows)?",
+    "hl": "%Systemroot%",
+    "cue": "Admin share của %Systemroot% (Windows)",
+    "anchor": "ADMIN$",
     "opts": {
       "A": "IPC$",
       "B": "PRINT$",
@@ -1333,6 +1610,9 @@ window.STUDY_QUESTIONS = [
     "id": 90,
     "topic": 4,
     "q": "Administrative share cho thư mục gốc ổ D là gì?",
+    "hl": "thư mục gốc ổ D",
+    "cue": "Admin share thư mục gốc ổ D",
+    "anchor": "D$",
     "opts": {
       "A": "D$",
       "B": "DRIVE_D",
@@ -1347,6 +1627,9 @@ window.STUDY_QUESTIONS = [
     "id": 91,
     "topic": 4,
     "q": "Map Network Drive là gì?",
+    "hl": "Map Network Drive",
+    "cue": "Map Network Drive là gì?",
+    "anchor": "Gán ký tự ổ đĩa cho share ở máy xa",
     "opts": {
       "A": "Tạo phân vùng mới trên ổ cứng",
       "B": "Sao chép toàn bộ share folder về máy local",
@@ -1361,6 +1644,9 @@ window.STUDY_QUESTIONS = [
     "id": 92,
     "topic": 4,
     "q": "Lệnh nào map share \\\\PC01\\BiMat$ thành ổ Y:?",
+    "hl": "thành ổ Y:",
+    "cue": "Lệnh map \\\\PC01\\BiMat$ thành ổ Y:",
+    "anchor": "net use Y: \\\\PC01\\BiMat$",
     "opts": {
       "A": "net use Y: \\\\PC01\\BiMat$",
       "B": "map Y: \\\\PC01\\BiMat$",
@@ -1375,6 +1661,9 @@ window.STUDY_QUESTIONS = [
     "id": 93,
     "topic": 4,
     "q": "Windows dùng giao thức nào để chia sẻ file và máy in qua mạng?",
+    "hl": "giao thức nào để chia sẻ file",
+    "cue": "Giao thức chia sẻ file/máy in Windows",
+    "anchor": "SMB (Server Message Block)",
     "opts": {
       "A": "HTTP",
       "B": "SNMP",
@@ -1389,6 +1678,9 @@ window.STUDY_QUESTIONS = [
     "id": 94,
     "topic": 4,
     "q": "Công cụ Computer Management được mở bằng lệnh nào?",
+    "hl": "Computer Management",
+    "cue": "Lệnh mở Computer Management",
+    "anchor": "compmgmt.msc",
     "opts": {
       "A": "devmgmt.msc",
       "B": "compmgmt.msc",
@@ -1403,6 +1695,9 @@ window.STUDY_QUESTIONS = [
     "id": 95,
     "topic": 4,
     "q": "Để thấy hộp thoại Advanced Sharing, lab yêu cầu bỏ chọn tùy chọn nào trong Folder Options?",
+    "hl": "Advanced Sharing",
+    "cue": "Muốn thấy Advanced Sharing thì bỏ chọn gì?",
+    "anchor": "Use Sharing Wizard (Recommended)",
     "opts": {
       "A": "Hide extensions for known file types",
       "B": "Hide protected operating system files",
@@ -1417,6 +1712,9 @@ window.STUDY_QUESTIONS = [
     "id": 96,
     "topic": 4,
     "q": "Quyền Change trong share permission bao gồm những gì?",
+    "hl": "Quyền Change",
+    "cue": "Quyền Change trong Share gồm gì?",
+    "anchor": "Read + Thêm/xóa file-folder, sửa dữ liệu",
     "opts": {
       "A": "Đọc, ghi và thay đổi phân quyền",
       "B": "Chiếm quyền sở hữu file",
@@ -1431,6 +1729,9 @@ window.STUDY_QUESTIONS = [
     "id": 97,
     "topic": 4,
     "q": "Quyền nào trong share permission cho phép thay đổi phân quyền và chiếm quyền sở hữu?",
+    "hl": "thay đổi phân quyền và chiếm quyền sở hữu",
+    "cue": "Quyền Share cho đổi quyền & chiếm sở hữu",
+    "anchor": "Full Control",
     "opts": {
       "A": "Full Control",
       "B": "Read",
@@ -1445,6 +1746,9 @@ window.STUDY_QUESTIONS = [
     "id": 98,
     "topic": 4,
     "q": "Với quyền Read trên share, user có thể làm gì?",
+    "hl": "quyền Read trên share",
+    "cue": "Quyền Read trên Share làm được gì?",
+    "anchor": "Xem tên, thuộc tính, dữ liệu & chạy app",
     "opts": {
       "A": "Thay đổi phân quyền",
       "B": "Tạo file mới trong share",
@@ -1459,6 +1763,9 @@ window.STUDY_QUESTIONS = [
     "id": 99,
     "topic": 4,
     "q": "Trong Computer Management → Shared Folders, mục nào cho biết máy nào đang kết nối?",
+    "hl": "máy nào đang kết nối",
+    "cue": "Biết máy nào đang kết nối (Shared Folders)",
+    "anchor": "Sessions",
     "opts": {
       "A": "Services",
       "B": "Shares",
@@ -1473,6 +1780,9 @@ window.STUDY_QUESTIONS = [
     "id": 100,
     "topic": 4,
     "q": "Trong Computer Management → Shared Folders, mục nào cho biết file nào đang được người dùng mạng mở?",
+    "hl": "file nào đang được người dùng mạng mở",
+    "cue": "Biết file nào đang bị mở (Shared Folders)",
+    "anchor": "Open Files",
     "opts": {
       "A": "Open Files",
       "B": "Event Viewer",
@@ -1487,6 +1797,9 @@ window.STUDY_QUESTIONS = [
     "id": 101,
     "topic": 4,
     "q": "Thư mục được share với tên BiMat$. Khi PC02 truy cập \\\\PC01 thì sao?",
+    "hl": "BiMat$",
+    "cue": "Share ẩn BiMat$, truy cập \\\\PC01 thì sao?",
+    "anchor": "Không thấy trong list, gõ \\\\PC01\\BiMat$ vẫn vào",
     "opts": {
       "A": "Không thể truy cập bằng bất kỳ cách nào",
       "B": "Chỉ truy cập được bằng lệnh net share",
@@ -1501,6 +1814,9 @@ window.STUDY_QUESTIONS = [
     "id": 102,
     "topic": 4,
     "q": "Một folder có thể được chia sẻ với nhiều tên khác nhau không?",
+    "hl": "nhiều tên khác nhau",
+    "cue": "1 folder có share được nhiều tên không?",
+    "anchor": "Có — bấm Add trong Advanced Sharing",
     "opts": {
       "A": "Có, thêm share name mới bằng nút Add trong Advanced Sharing",
       "B": "Chỉ khi folder nằm trên FAT32",
@@ -1515,6 +1831,9 @@ window.STUDY_QUESTIONS = [
     "id": 103,
     "topic": 4,
     "q": "Các administrative share như C$, ADMIN$ được tạo ra để làm gì?",
+    "hl": "administrative share",
+    "cue": "C$, ADMIN$ sinh ra để làm gì?",
+    "anchor": "Cho Admin, chương trình & dịch vụ quản lý từ xa",
     "opts": {
       "A": "Cho Administrator, chương trình và dịch vụ quản lý máy tính qua mạng",
       "B": "Lưu trữ profile người dùng",
@@ -1529,6 +1848,9 @@ window.STUDY_QUESTIONS = [
     "id": 104,
     "topic": 4,
     "q": "Tính năng Access-based Enumeration (ABE) có tác dụng gì?",
+    "hl": "Access-based Enumeration",
+    "cue": "Access-based Enumeration (ABE) làm gì?",
+    "anchor": "Ẩn thư mục mà user không có quyền xem",
     "opts": {
       "A": "Ẩn các thư mục mà user không có quyền truy cập khỏi danh sách hiển thị",
       "B": "Mã hóa dữ liệu trên share",
@@ -1543,6 +1865,9 @@ window.STUDY_QUESTIONS = [
     "id": 105,
     "topic": 4,
     "q": "Khi tạo Map Network Drive, ký tự ổ đĩa cần thỏa điều kiện gì?",
+    "hl": "ký tự ổ đĩa",
+    "cue": "Điều kiện ký tự ổ đĩa Map Network Drive",
+    "anchor": "Không trùng ký tự đang dùng trên local",
     "opts": {
       "A": "Phải là ký tự C",
       "B": "Không trùng với ký tự đã dùng cho ổ đĩa trên máy local",
@@ -1557,6 +1882,9 @@ window.STUDY_QUESTIONS = [
     "id": 106,
     "topic": 5,
     "q": "CIFS (Common Internet File System) là tên gọi cũ của phiên bản SMB nào?",
+    "hl": "CIFS",
+    "cue": "CIFS là tên gọi cũ của SMB nào?",
+    "anchor": "SMB 1.0",
     "opts": {
       "A": "SMB 3.0",
       "B": "SMB 2.0",
@@ -1571,6 +1899,9 @@ window.STUDY_QUESTIONS = [
     "id": 107,
     "topic": 5,
     "q": "Samba là gì?",
+    "hl": "Samba",
+    "cue": "Samba là gì?",
+    "anchor": "SMB mã nguồn mở trên Linux/Unix",
     "opts": {
       "A": "Công cụ quản lý share trên Windows",
       "B": "Giao thức thay thế SMB",
@@ -1585,6 +1916,9 @@ window.STUDY_QUESTIONS = [
     "id": 108,
     "topic": 5,
     "q": "SMB là giao thức tầng nào, hoạt động theo mô hình gì?",
+    "hl": "tầng nào, hoạt động theo mô hình",
+    "cue": "SMB ở tầng nào, mô hình gì?",
+    "anchor": "Tầng ứng dụng · Client/Server",
     "opts": {
       "A": "Tầng liên kết dữ liệu, mô hình token ring",
       "B": "Tầng ứng dụng, mô hình client/server (yêu cầu – phản hồi)",
@@ -1599,6 +1933,9 @@ window.STUDY_QUESTIONS = [
     "id": 109,
     "topic": 5,
     "q": "Cổng mặc định khi SMB chạy trực tiếp qua TCP là gì?",
+    "hl": "trực tiếp qua TCP",
+    "cue": "Cổng SMB chạy trực tiếp qua TCP",
+    "anchor": "TCP 445",
     "opts": {
       "A": "UDP 53",
       "B": "TCP 80",
@@ -1613,6 +1950,9 @@ window.STUDY_QUESTIONS = [
     "id": 110,
     "topic": 5,
     "q": "SMB over QUIC sử dụng cổng nào?",
+    "hl": "SMB over QUIC",
+    "cue": "Cổng SMB over QUIC",
+    "anchor": "UDP 443",
     "opts": {
       "A": "TCP 445",
       "B": "UDP 443",
@@ -1627,6 +1967,9 @@ window.STUDY_QUESTIONS = [
     "id": 111,
     "topic": 5,
     "q": "SMB qua NetBIOS (NBT) sử dụng các cổng nào?",
+    "hl": "NetBIOS (NBT)",
+    "cue": "Cổng SMB qua NetBIOS (NBT)",
+    "anchor": "UDP 137, 138 & TCP 139",
     "opts": {
       "A": "UDP 137, 138 và TCP 139",
       "B": "TCP 445 và UDP 443",
@@ -1641,6 +1984,9 @@ window.STUDY_QUESTIONS = [
     "id": 112,
     "topic": 5,
     "q": "Windows 7 / Server 2008 R2 hỗ trợ dialect SMB cao nhất là gì?",
+    "hl": "Windows 7 / Server 2008 R2",
+    "cue": "Win 7 / Server 2008 R2 hỗ trợ SMB tối đa",
+    "anchor": "SMB 2.1",
     "opts": {
       "A": "SMB 2.1",
       "B": "SMB 3.1.1",
@@ -1655,6 +2001,9 @@ window.STUDY_QUESTIONS = [
     "id": 113,
     "topic": 5,
     "q": "Windows 8 / Server 2012 đi kèm dialect SMB nào?",
+    "hl": "Windows 8 / Server 2012",
+    "cue": "Win 8 / Server 2012 đi kèm SMB nào?",
+    "anchor": "SMB 3.0",
     "opts": {
       "A": "SMB 2.1",
       "B": "SMB 1.0",
@@ -1669,6 +2018,9 @@ window.STUDY_QUESTIONS = [
     "id": 114,
     "topic": 5,
     "q": "Dialect SMB 3.1.1 có từ hệ điều hành nào?",
+    "hl": "SMB 3.1.1",
+    "cue": "SMB 3.1.1 có từ hệ điều hành nào?",
+    "anchor": "Windows 10 / Server 2016 trở lên",
     "opts": {
       "A": "Windows 7 / Server 2008 R2",
       "B": "Windows 10 / Server 2016 trở lên",
@@ -1683,6 +2035,9 @@ window.STUDY_QUESTIONS = [
     "id": 115,
     "topic": 5,
     "q": "Windows 11 kết nối tới Windows Server 2008 R2 sẽ dùng dialect SMB nào?",
+    "hl": "Windows 11 kết nối tới Windows Server 2008 R2",
+    "cue": "Win 11 kết nối Server 2008 R2 dùng SMB gì?",
+    "anchor": "SMB 2.1 (theo bên thấp hơn)",
     "opts": {
       "A": "SMB 2.1",
       "B": "SMB 3.0",
@@ -1697,6 +2052,9 @@ window.STUDY_QUESTIONS = [
     "id": 116,
     "topic": 5,
     "q": "SMB 2.0.2 (Vista / Server 2008) có điểm mới nào?",
+    "hl": "SMB 2.0.2",
+    "cue": "Điểm mới SMB 2.0.2 (Vista/2008)",
+    "anchor": "Giảm còn 19 lệnh · Durable handle · HMAC-SHA256",
     "opts": {
       "A": "Thiết kế lại, giảm còn 19 lệnh, durable handle, signing HMAC-SHA256",
       "B": "Nén LZ4",
@@ -1711,6 +2069,9 @@ window.STUDY_QUESTIONS = [
     "id": 117,
     "topic": 5,
     "q": "Leasing, large MTU và BranchCache xuất hiện ở dialect nào?",
+    "hl": "Leasing, large MTU và BranchCache",
+    "cue": "Leasing + Large MTU + BranchCache ở đâu?",
+    "anchor": "SMB 2.1",
     "opts": {
       "A": "SMB 3.0",
       "B": "SMB 2.0.2",
@@ -1725,6 +2086,9 @@ window.STUDY_QUESTIONS = [
     "id": 118,
     "topic": 5,
     "q": "Mã hóa AES-128-CCM, Multichannel và SMB Direct xuất hiện ở dialect nào?",
+    "hl": "AES-128-CCM, Multichannel và SMB Direct",
+    "cue": "AES-128-CCM + Multichannel + SMB Direct",
+    "anchor": "SMB 3.0",
     "opts": {
       "A": "SMB 3.0",
       "B": "SMB 2.1",
@@ -1739,6 +2103,9 @@ window.STUDY_QUESTIONS = [
     "id": 119,
     "topic": 5,
     "q": "Pre-authentication integrity (SHA-512) là tính năng của dialect nào?",
+    "hl": "Pre-authentication integrity",
+    "cue": "Pre-authentication integrity (SHA-512)",
+    "anchor": "SMB 3.1.1",
     "opts": {
       "A": "SMB 3.0",
       "B": "SMB 2.0.2",
@@ -1753,6 +2120,9 @@ window.STUDY_QUESTIONS = [
     "id": 120,
     "topic": 5,
     "q": "SMB 3.0.2 (Windows 8.1 / Server 2012 R2) có điểm đáng chú ý nào?",
+    "hl": "SMB 3.0.2",
+    "cue": "Điểm nổi bật SMB 3.0.2 (8.1 / 2012 R2)",
+    "anchor": "Gỡ bỏ SMB1 · Cải tiến Scale-Out File Server",
     "opts": {
       "A": "Cho phép gỡ bỏ SMB1, cải tiến Scale-Out File Server",
       "B": "Thêm nén LZ4",
@@ -1767,6 +2137,9 @@ window.STUDY_QUESTIONS = [
     "id": 121,
     "topic": 5,
     "q": "Ở bước SESSION_SETUP, SMB xác thực qua cơ chế nào?",
+    "hl": "SESSION_SETUP",
+    "cue": "Bước SESSION_SETUP xác thực qua gì?",
+    "anchor": "SPNEGO (Kerberos trước, NTLM sau)",
     "opts": {
       "A": "Chỉ Basic Authentication",
       "B": "Chứng chỉ TLS bắt buộc",
@@ -1781,6 +2154,9 @@ window.STUDY_QUESTIONS = [
     "id": 122,
     "topic": 5,
     "q": "Ở bước nào của phiên SMB, share permission được kiểm tra?",
+    "hl": "share permission được kiểm tra",
+    "cue": "Bước SMB kiểm tra Share Permission",
+    "anchor": "TREE_CONNECT",
     "opts": {
       "A": "TREE_CONNECT",
       "B": "NEGOTIATE",
@@ -1795,6 +2171,9 @@ window.STUDY_QUESTIONS = [
     "id": 123,
     "topic": 5,
     "q": "Ở bước nào của phiên SMB, NTFS ACL được kiểm tra và Oplock/Lease được cấp?",
+    "hl": "NTFS ACL được kiểm tra",
+    "cue": "Bước SMB kiểm tra NTFS ACL & cấp Oplock",
+    "anchor": "CREATE",
     "opts": {
       "A": "TREE_CONNECT",
       "B": "CREATE",
@@ -1809,6 +2188,9 @@ window.STUDY_QUESTIONS = [
     "id": 124,
     "topic": 5,
     "q": "Thứ tự kết thúc một phiên SMB là gì?",
+    "hl": "Thứ tự kết thúc một phiên SMB",
+    "cue": "Thứ tự kết thúc phiên SMB",
+    "anchor": "CLOSE → TREE_DISCONNECT → LOGOFF",
     "opts": {
       "A": "CLOSE → TREE_DISCONNECT → LOGOFF",
       "B": "CLOSE → LOGOFF → TREE_DISCONNECT",
@@ -1823,6 +2205,9 @@ window.STUDY_QUESTIONS = [
     "id": 125,
     "topic": 5,
     "q": "Ở bước NEGOTIATE, client và server thỏa thuận những gì?",
+    "hl": "NEGOTIATE",
+    "cue": "Bước NEGOTIATE thỏa thuận gì?",
+    "anchor": "Dialect, capabilities, thuật toán mã hóa & nén",
     "opts": {
       "A": "Dialect, khả năng hỗ trợ (signing, encryption, multichannel…), thuật toán mã hóa và nén",
       "B": "Tên share cần kết nối",
@@ -1837,6 +2222,9 @@ window.STUDY_QUESTIONS = [
     "id": 126,
     "topic": 5,
     "q": "Cơ chế \"Credits\" trong SMB có tác dụng gì?",
+    "hl": "Credits",
+    "cue": "Cơ chế 'Credits' trong SMB",
+    "anchor": "Gửi nhiều yêu cầu song song không quá tải server",
     "opts": {
       "A": "Xác thực người dùng",
       "B": "Tính phí sử dụng share",
@@ -1851,6 +2239,9 @@ window.STUDY_QUESTIONS = [
     "id": 127,
     "topic": 5,
     "q": "Cơ chế \"Compounding\" trong SMB là gì?",
+    "hl": "Compounding",
+    "cue": "Cơ chế 'Compounding' trong SMB",
+    "anchor": "Gộp nhiều lệnh vào 1 gói giảm vòng truyền",
     "opts": {
       "A": "Gộp nhiều share thành một namespace",
       "B": "Nén file trước khi gửi",
@@ -1865,6 +2256,9 @@ window.STUDY_QUESTIONS = [
     "id": 128,
     "topic": 5,
     "q": "SMB Multichannel mang lại lợi ích gì?",
+    "hl": "SMB Multichannel",
+    "cue": "Lợi ích SMB Multichannel",
+    "anchor": "Dùng nhiều NIC/RSS: cộng băng thông + chịu lỗi",
     "opts": {
       "A": "Giảm số lệnh SMB còn 19",
       "B": "Truy cập qua Internet không cần VPN",
@@ -1879,6 +2273,9 @@ window.STUDY_QUESTIONS = [
     "id": 129,
     "topic": 6,
     "q": "NTFS permission chỉ có trên ổ đĩa định dạng gì?",
+    "hl": "định dạng gì",
+    "cue": "NTFS permission chỉ có trên ổ đĩa nào?",
+    "anchor": "NTFS",
     "opts": {
       "A": "FAT32",
       "B": "NTFS",
@@ -1893,6 +2290,9 @@ window.STUDY_QUESTIONS = [
     "id": 130,
     "topic": 6,
     "q": "Để cấu hình NTFS permission, ta vào tab nào trong Properties của file/folder?",
+    "hl": "vào tab nào",
+    "cue": "Tab cấu hình NTFS permission",
+    "anchor": "Tab Security",
     "opts": {
       "A": "Sharing",
       "B": "Security",
@@ -1907,6 +2307,9 @@ window.STUDY_QUESTIONS = [
     "id": 131,
     "topic": 6,
     "q": "NTFS permission được lưu ở đâu?",
+    "hl": "được lưu ở đâu",
+    "cue": "NTFS permission được lưu ở đâu?",
+    "anchor": "Security Descriptor của từng file/thư mục",
     "opts": {
       "A": "Trong file Registry.pol",
       "B": "Trong Security Descriptor của từng file/thư mục",
@@ -1921,6 +2324,9 @@ window.STUDY_QUESTIONS = [
     "id": 132,
     "topic": 6,
     "q": "Thành phần nào trong Security Descriptor chứa danh sách ACE cấp/chặn quyền?",
+    "hl": "chứa danh sách ACE cấp/chặn quyền",
+    "cue": "Thành phần chứa ACE cấp/chặn quyền",
+    "anchor": "DACL",
     "opts": {
       "A": "SID",
       "B": "SACL",
@@ -1935,6 +2341,9 @@ window.STUDY_QUESTIONS = [
     "id": 133,
     "topic": 6,
     "q": "SACL dùng cho mục đích gì?",
+    "hl": "SACL",
+    "cue": "SACL dùng để làm gì?",
+    "anchor": "Cấu hình kiểm tra truy cập (Audit)",
     "opts": {
       "A": "Cấp quyền truy cập",
       "B": "Cấu hình kiểm tra truy cập (Audit)",
@@ -1949,6 +2358,9 @@ window.STUDY_QUESTIONS = [
     "id": 134,
     "topic": 6,
     "q": "NTFS permission chia thành hai nhóm nào?",
+    "hl": "chia thành hai nhóm nào",
+    "cue": "2 nhóm của NTFS permission",
+    "anchor": "Basic (Standard) & Advanced (Special)",
     "opts": {
       "A": "Read và Write",
       "B": "Basic (Standard) permission và Advanced (Special) permission",
@@ -1963,6 +2375,9 @@ window.STUDY_QUESTIONS = [
     "id": 135,
     "topic": 6,
     "q": "Quyền NTFS cơ bản nào cao nhất?",
+    "hl": "cao nhất",
+    "cue": "Quyền NTFS cơ bản cao nhất",
+    "anchor": "Full Control",
     "opts": {
       "A": "Read & Execute",
       "B": "Modify",
@@ -1977,6 +2392,9 @@ window.STUDY_QUESTIONS = [
     "id": 136,
     "topic": 6,
     "q": "Bảng phân quyền NTFS có hai cột nào?",
+    "hl": "có hai cột nào",
+    "cue": "2 cột của bảng phân quyền NTFS",
+    "anchor": "Allow và Deny",
     "opts": {
       "A": "Read và Write",
       "B": "Grant và Revoke",
@@ -1991,6 +2409,9 @@ window.STUDY_QUESTIONS = [
     "id": 137,
     "topic": 6,
     "q": "Hai special permission đặc biệt quan trọng là gì?",
+    "hl": "Hai special permission",
+    "cue": "2 special permission đặc biệt quan trọng",
+    "anchor": "Change permissions & Take ownership",
     "opts": {
       "A": "List Folder và Traverse Folder",
       "B": "Read Data và Write Data",
@@ -2005,6 +2426,9 @@ window.STUDY_QUESTIONS = [
     "id": 138,
     "topic": 6,
     "q": "Owner mặc định của một đối tượng NTFS là ai?",
+    "hl": "Owner mặc định",
+    "cue": "Owner mặc định của đối tượng NTFS",
+    "anchor": "Người tạo ra đối tượng",
     "opts": {
       "A": "Người tạo ra đối tượng (nếu là thành viên Administrators có thể là nhóm Administrators)",
       "B": "Luôn là group Everyone",
@@ -2019,6 +2443,9 @@ window.STUDY_QUESTIONS = [
     "id": 139,
     "topic": 6,
     "q": "Quyền Modify trên thư mục tương đương tổ hợp nào?",
+    "hl": "Quyền Modify",
+    "cue": "Modify trên thư mục = tổ hợp nào?",
+    "anchor": "Read & Execute + Write + Delete",
     "opts": {
       "A": "Read + Write",
       "B": "Read & Execute + Write + Delete",
@@ -2033,6 +2460,9 @@ window.STUDY_QUESTIONS = [
     "id": 140,
     "topic": 6,
     "q": "Điểm khác nhau giữa \"List Folder Contents\" và \"Read & Execute\" là gì?",
+    "hl": "List Folder Contents",
+    "cue": "Khác biệt List Folder vs Read & Execute",
+    "anchor": "List chỉ kế thừa thư mục · R&E cả file + thư mục",
     "opts": {
       "A": "List Folder Contents cho phép xóa file",
       "B": "List Folder Contents chỉ kế thừa cho thư mục, Read & Execute kế thừa xuống cả file và thư mục con",
@@ -2047,6 +2477,9 @@ window.STUDY_QUESTIONS = [
     "id": 141,
     "topic": 6,
     "q": "Quyền Read cơ bản gồm những special permission nào?",
+    "hl": "Quyền Read cơ bản",
+    "cue": "Quyền Read cơ bản gồm 4 special nào?",
+    "anchor": "Read Data · Attributes · Ext. Attributes · Permissions",
     "opts": {
       "A": "Read Data, Read Attributes, Read Extended Attributes, Read Permissions",
       "B": "Read Data và Write Data",
@@ -2061,6 +2494,9 @@ window.STUDY_QUESTIONS = [
     "id": 142,
     "topic": 6,
     "q": "\"Cấm tường minh\" (Deny Explicitly) là gì?",
+    "hl": "Deny Explicitly",
+    "cue": "Cấm tường minh (Deny Explicitly)",
+    "anchor": "Đánh dấu tích vào cột Deny",
     "opts": {
       "A": "Quyền bị kế thừa từ thư mục cha",
       "B": "Đánh dấu chọn vào cột Deny cho user/group",
@@ -2075,6 +2511,9 @@ window.STUDY_QUESTIONS = [
     "id": 143,
     "topic": 6,
     "q": "\"Cấm ngầm định\" (Deny Implicitly) xảy ra khi nào?",
+    "hl": "Deny Implicitly",
+    "cue": "Cấm ngầm định (Deny Implicitly)",
+    "anchor": "Không được gán bất kỳ quyền nào",
     "opts": {
       "A": "User bị khóa tài khoản",
       "B": "User thuộc group Guests",
@@ -2089,6 +2528,9 @@ window.STUDY_QUESTIONS = [
     "id": 144,
     "topic": 6,
     "q": "Tính kế thừa (inheritance) trong NTFS là gì?",
+    "hl": "Tính kế thừa",
+    "cue": "Tính kế thừa (Inheritance) trong NTFS",
+    "anchor": "Tự chép ACL từ thư mục cha xuống con",
     "opts": {
       "A": "Sao chép quyền share sang NTFS",
       "B": "Tự động sao chép ACL từ thư mục cha xuống đối tượng con",
@@ -2103,6 +2545,9 @@ window.STUDY_QUESTIONS = [
     "id": 145,
     "topic": 6,
     "q": "Khi Disable inheritance, Windows đưa ra hai lựa chọn nào?",
+    "hl": "Disable inheritance",
+    "cue": "2 lựa chọn khi Disable inheritance",
+    "anchor": "Convert thành explicit HOẶC Remove hết",
     "opts": {
       "A": "Copy hoặc Move",
       "B": "Allow hoặc Deny",
@@ -2117,6 +2562,9 @@ window.STUDY_QUESTIONS = [
     "id": 146,
     "topic": 6,
     "q": "Tùy chọn \"Replace all child object permission entries with inheritable permission entries from this object\" có tác dụng gì?",
+    "hl": "Replace all child object",
+    "cue": "Replace all child object permission entries...",
+    "anchor": "Ép toàn bộ cây con lấy lại quyền từ cha",
     "opts": {
       "A": "Ép toàn bộ cây con lấy lại quyền từ thư mục hiện tại",
       "B": "Chuyển owner cho Administrator",
@@ -2131,6 +2579,9 @@ window.STUDY_QUESTIONS = [
     "id": 147,
     "topic": 6,
     "q": "U1 thuộc G1 (Allow Read) và G2 (Allow Write) trên folder DATA. Quyền hiệu lực của U1 là gì?",
+    "hl": "Allow Read) và G2 (Allow Write",
+    "cue": "U1: G1 (Allow Read) + G2 (Allow Write)",
+    "anchor": "Read + Write (Allow cộng dồn)",
     "opts": {
       "A": "Không có quyền",
       "B": "Chỉ Write",
@@ -2145,6 +2596,9 @@ window.STUDY_QUESTIONS = [
     "id": 148,
     "topic": 6,
     "q": "U1 thuộc G1 (Allow Read) và G2 (Deny Read) trên folder DATA. Quyền hiệu lực của U1 là gì?",
+    "hl": "Deny Read",
+    "cue": "U1: G1 (Allow Read) + G2 (Deny Read)",
+    "anchor": "Deny Read (Deny thắng tuyệt đối!)",
     "opts": {
       "A": "Deny Read",
       "B": "Allow Read",
@@ -2159,6 +2613,9 @@ window.STUDY_QUESTIONS = [
     "id": 149,
     "topic": 6,
     "q": "Để xem quyền tổng hợp (effective permission) của một user, ta vào đâu?",
+    "hl": "effective permission",
+    "cue": "Xem quyền tổng hợp (Effective Permissions)",
+    "anchor": "Security → Advanced → Effective Permissions",
     "opts": {
       "A": "Properties → Sharing → Permissions",
       "B": "lusrmgr.msc → Properties của user",
@@ -2173,6 +2630,9 @@ window.STUDY_QUESTIONS = [
     "id": 150,
     "topic": 6,
     "q": "Trường \"Applies to\" trong Advanced Security Settings quyết định điều gì?",
+    "hl": "Applies to",
+    "cue": "Trường 'Applies to' quyết định gì?",
+    "anchor": "Phạm vi áp dụng (thư mục, thư mục con, file)",
     "opts": {
       "A": "Thời gian quyền có hiệu lực",
       "B": "User nào là owner",
@@ -2187,6 +2647,9 @@ window.STUDY_QUESTIONS = [
     "id": 151,
     "topic": 6,
     "q": "Copy một folder sang vị trí khác (cùng hoặc khác volume), quyền NTFS của bản copy thế nào?",
+    "hl": "Copy một folder",
+    "cue": "Copy folder sang vị trí khác (NTFS)",
+    "anchor": "Kế thừa quyền đích · Người copy là Owner",
     "opts": {
       "A": "Chuyển thành Everyone Full Control",
       "B": "Kế thừa quyền thư mục đích, người copy thành Owner",
@@ -2201,6 +2664,9 @@ window.STUDY_QUESTIONS = [
     "id": 152,
     "topic": 6,
     "q": "Move folder trong cùng một volume thì quyền NTFS gán trực tiếp (explicit) thế nào?",
+    "hl": "trong cùng một volume",
+    "cue": "Move folder TRONG CÙNG 1 volume NTFS",
+    "anchor": "GIỮ NGUYÊN quyền explicit!",
     "opts": {
       "A": "Chuyển owner sang Administrator",
       "B": "Bị thay bằng quyền thư mục đích",
@@ -2215,6 +2681,9 @@ window.STUDY_QUESTIONS = [
     "id": 153,
     "topic": 6,
     "q": "Move folder sang volume khác thì quyền NTFS thế nào?",
+    "hl": "sang volume khác",
+    "cue": "Move folder SANG VOLUME KHÁC",
+    "anchor": "Kế thừa quyền đích (Copy + Delete)",
     "opts": {
       "A": "Chỉ giữ quyền Deny",
       "B": "Kế thừa quyền thư mục đích (thực chất là copy + delete)",
@@ -2229,6 +2698,9 @@ window.STUDY_QUESTIONS = [
     "id": 154,
     "topic": 6,
     "q": "Copy file từ ổ NTFS sang ổ FAT32 thì quyền NTFS thế nào?",
+    "hl": "sang ổ FAT32",
+    "cue": "Copy file từ NTFS sang FAT32",
+    "anchor": "MẤT toàn bộ quyền NTFS",
     "opts": {
       "A": "Chỉ giữ quyền của Owner",
       "B": "Mất toàn bộ quyền",
@@ -2243,6 +2715,9 @@ window.STUDY_QUESTIONS = [
     "id": 155,
     "topic": 6,
     "q": "Ai luôn có quyền thay đổi permission trên một đối tượng NTFS?",
+    "hl": "luôn có quyền thay đổi permission",
+    "cue": "Ai LUÔN có quyền sửa permission NTFS?",
+    "anchor": "Owner (chủ sở hữu)",
     "opts": {
       "A": "Guest",
       "B": "Group Users",
@@ -2257,6 +2732,9 @@ window.STUDY_QUESTIONS = [
     "id": 156,
     "topic": 7,
     "q": "FSRM là viết tắt của gì?",
+    "hl": "FSRM là viết tắt",
+    "cue": "FSRM viết tắt của gì?",
+    "anchor": "File Server Resource Manager",
     "opts": {
       "A": "File Security Rights Manager",
       "B": "File Share Remote Monitor",
@@ -2271,6 +2749,9 @@ window.STUDY_QUESTIONS = [
     "id": 157,
     "topic": 7,
     "q": "FSRM quản lý dữ liệu chủ yếu ở mức nào?",
+    "hl": "chủ yếu ở mức nào",
+    "cue": "FSRM quản lý dữ liệu chủ yếu ở mức nào?",
+    "anchor": "Thư mục (Folder)",
     "opts": {
       "A": "Từng user trên toàn forest",
       "B": "Từng gói tin mạng",
@@ -2285,6 +2766,9 @@ window.STUDY_QUESTIONS = [
     "id": 158,
     "topic": 7,
     "q": "Chức năng nào của FSRM chặn loại file được lưu theo phần mở rộng?",
+    "hl": "chặn loại file được lưu theo phần mở rộng",
+    "cue": "Chức năng FSRM chặn file theo đuôi",
+    "anchor": "File Screening",
     "opts": {
       "A": "Storage Reports",
       "B": "File Screening",
@@ -2299,6 +2783,9 @@ window.STUDY_QUESTIONS = [
     "id": 159,
     "topic": 7,
     "q": "Hard quota trong FSRM có đặc điểm gì?",
+    "hl": "Hard quota",
+    "cue": "Đặc điểm Hard quota (FSRM)",
+    "anchor": "CHẶN cứng không cho ghi vượt giới hạn",
     "opts": {
       "A": "Chỉ tạo báo cáo",
       "B": "Chặn không cho ghi vượt giới hạn",
@@ -2313,6 +2800,9 @@ window.STUDY_QUESTIONS = [
     "id": 160,
     "topic": 7,
     "q": "Soft quota trong FSRM có đặc điểm gì?",
+    "hl": "Soft quota",
+    "cue": "Đặc điểm Soft quota (FSRM)",
+    "anchor": "CHO VƯỢT, chỉ cảnh báo để giám sát",
     "opts": {
       "A": "Xóa file vượt giới hạn",
       "B": "Chặn ghi khi vượt giới hạn",
@@ -2327,6 +2817,9 @@ window.STUDY_QUESTIONS = [
     "id": 161,
     "topic": 7,
     "q": "Disk Quota là tính năng của hệ thống tập tin nào?",
+    "hl": "Disk Quota là tính năng",
+    "cue": "Disk Quota thuộc hệ thống tập tin nào?",
+    "anchor": "NTFS",
     "opts": {
       "A": "exFAT",
       "B": "FAT32",
@@ -2341,6 +2834,9 @@ window.STUDY_QUESTIONS = [
     "id": 162,
     "topic": 7,
     "q": "Disk Quota được cấu hình ở đâu?",
+    "hl": "Disk Quota được cấu hình ở đâu",
+    "cue": "Nơi cấu hình NTFS Disk Quota",
+    "anchor": "Volume Properties → tab Quota",
     "opts": {
       "A": "Volume Properties → tab Quota",
       "B": "Server Manager → Features",
@@ -2355,6 +2851,9 @@ window.STUDY_QUESTIONS = [
     "id": 163,
     "topic": 7,
     "q": "File Screening trong FSRM có hai chế độ nào?",
+    "hl": "hai chế độ nào",
+    "cue": "2 chế độ File Screening (FSRM)",
+    "anchor": "Active Screening & Passive Screening",
     "opts": {
       "A": "Include và Exclude",
       "B": "Active Screening và Passive Screening",
@@ -2369,6 +2868,9 @@ window.STUDY_QUESTIONS = [
     "id": 164,
     "topic": 7,
     "q": "Báo cáo \"Duplicate Files\" trong FSRM liệt kê gì?",
+    "hl": "Duplicate Files",
+    "cue": "Báo cáo 'Duplicate Files' liệt kê gì?",
+    "anchor": "Các tập tin có dấu hiệu trùng lặp",
     "opts": {
       "A": "Các tập tin theo owner",
       "B": "Các quota vượt ngưỡng",
@@ -2383,6 +2885,9 @@ window.STUDY_QUESTIONS = [
     "id": 165,
     "topic": 7,
     "q": "Trên Windows Server 2008 R2, FSRM được cài dưới dạng Role Service của role nào?",
+    "hl": "Role Service của role nào",
+    "cue": "Server 2008 R2: FSRM thuộc Role nào?",
+    "anchor": "File Services",
     "opts": {
       "A": "Print and Document Services",
       "B": "Active Directory Domain Services",
@@ -2397,6 +2902,9 @@ window.STUDY_QUESTIONS = [
     "id": 166,
     "topic": 7,
     "q": "Active Screening khác Passive Screening ở điểm nào?",
+    "hl": "Active Screening khác Passive Screening",
+    "cue": "Active vs Passive Screening",
+    "anchor": "Active = NGĂN lưu · Passive = CHO lưu + báo",
     "opts": {
       "A": "Active chỉ ghi log; Passive chặn file",
       "B": "Active ngăn lưu file bị cấm; Passive cho lưu nhưng giám sát/thông báo",
@@ -2411,6 +2919,9 @@ window.STUDY_QUESTIONS = [
     "id": 167,
     "topic": 7,
     "q": "File Group trong FSRM gồm hai thành phần nào?",
+    "hl": "File Group trong FSRM",
+    "cue": "2 thành phần của File Group (FSRM)",
+    "anchor": "Files to include & Files to exclude",
     "opts": {
       "A": "Hard và Soft",
       "B": "Files to include và Files to exclude",
@@ -2425,6 +2936,9 @@ window.STUDY_QUESTIONS = [
     "id": 168,
     "topic": 7,
     "q": "Tính năng Auto apply quota trong FSRM dùng để làm gì?",
+    "hl": "Auto apply quota",
+    "cue": "Auto apply quota (FSRM) dùng để làm gì?",
+    "anchor": "Mỗi thư mục con tự có quota riêng (Home Folder)",
     "opts": {
       "A": "Tự động xóa file khi đầy",
       "B": "Tự động gửi email cho mọi user",
@@ -2439,6 +2953,9 @@ window.STUDY_QUESTIONS = [
     "id": 169,
     "topic": 7,
     "q": "Biến [Source Io Owner] trong thông báo FSRM có ý nghĩa gì?",
+    "hl": "[Source Io Owner]",
+    "cue": "Biến [Source Io Owner] nghĩa là gì?",
+    "anchor": "Tên user thực hiện thao tác I/O gây vượt",
     "opts": {
       "A": "Tỷ lệ quota đã dùng",
       "B": "Đường dẫn đang áp dụng quota",
@@ -2453,6 +2970,9 @@ window.STUDY_QUESTIONS = [
     "id": 170,
     "topic": 7,
     "q": "Biến [Quota Used Percent] có ý nghĩa gì?",
+    "hl": "[Quota Used Percent]",
+    "cue": "Biến [Quota Used Percent] nghĩa là gì?",
+    "anchor": "Tỷ lệ % dung lượng quota đã dùng",
     "opts": {
       "A": "Ngưỡng phát sinh thông báo",
       "B": "Dung lượng còn trống",
@@ -2467,6 +2987,9 @@ window.STUDY_QUESTIONS = [
     "id": 171,
     "topic": 7,
     "q": "Để FSRM gửi email cảnh báo, cấu hình SMTP ở đâu?",
+    "hl": "cấu hình SMTP ở đâu",
+    "cue": "Cấu hình SMTP gửi email trong FSRM",
+    "anchor": "Configure Options → tab E-mail Notifications",
     "opts": {
       "A": "FSRM → Configure Options → tab E-mail Notifications",
       "B": "Event Viewer → Subscriptions",
@@ -2481,6 +3004,9 @@ window.STUDY_QUESTIONS = [
     "id": 172,
     "topic": 7,
     "q": "Với mỗi ngưỡng thông báo quota (ví dụ 85%), FSRM có thể thực hiện những hành động nào?",
+    "hl": "những hành động nào",
+    "cue": "4 hành động tại ngưỡng quota FSRM",
+    "anchor": "Email · Event log · Command/Script · Report",
     "opts": {
       "A": "Chỉ xóa file",
       "B": "Chỉ ghi Event log",
@@ -2495,6 +3021,9 @@ window.STUDY_QUESTIONS = [
     "id": 173,
     "topic": 7,
     "q": "Báo cáo \"Least Recently Accessed\" liệt kê gì?",
+    "hl": "Least Recently Accessed",
+    "cue": "Báo cáo 'Least Recently Accessed'",
+    "anchor": "File lâu ngày không được truy cập",
     "opts": {
       "A": "Các tập tin không được truy cập trong khoảng thời gian đã cấu hình",
       "B": "Các tập tin bị trùng",
@@ -2509,6 +3038,9 @@ window.STUDY_QUESTIONS = [
     "id": 174,
     "topic": 7,
     "q": "Disk Quota tính dung lượng của user dựa trên yếu tố nào?",
+    "hl": "tính dung lượng của user dựa trên",
+    "cue": "Disk Quota tính dung lượng theo yếu tố nào?",
+    "anchor": "Quyền sở hữu (Ownership) của file",
     "opts": {
       "A": "Share permission",
       "B": "Vị trí folder chứa file",
@@ -2523,6 +3055,9 @@ window.STUDY_QUESTIONS = [
     "id": 175,
     "topic": 7,
     "q": "Phạm vi và đối tượng áp dụng của NTFS Disk Quota là gì?",
+    "hl": "Phạm vi và đối tượng áp dụng",
+    "cue": "Phạm vi & đối tượng NTFS Disk Quota",
+    "anchor": "Toàn volume · Theo từng user",
     "opts": {
       "A": "Toàn domain",
       "B": "Từng file",
@@ -2537,6 +3072,9 @@ window.STUDY_QUESTIONS = [
     "id": 176,
     "topic": 7,
     "q": "NTFS Disk Quota thông báo khi vượt ngưỡng bằng cách nào?",
+    "hl": "thông báo khi vượt ngưỡng",
+    "cue": "NTFS Disk Quota thông báo vượt ngưỡng bằng",
+    "anchor": "Chỉ ghi Event log",
     "opts": {
       "A": "Gửi email",
       "B": "Chạy script",
@@ -2551,6 +3089,9 @@ window.STUDY_QUESTIONS = [
     "id": 177,
     "topic": 7,
     "q": "Mục \"Quota Entries\" trong Disk Quota dùng để làm gì?",
+    "hl": "Quota Entries",
+    "cue": "Mục 'Quota Entries' dùng để làm gì?",
+    "anchor": "Đặt mức riêng từng user · Export/Import",
     "opts": {
       "A": "Bật Shadow Copy",
       "B": "Tạo File Group",
@@ -2565,6 +3106,9 @@ window.STUDY_QUESTIONS = [
     "id": 178,
     "topic": 8,
     "q": "Domain là gì?",
+    "hl": "Domain là gì",
+    "cue": "Domain là gì?",
+    "anchor": "Nhóm máy tính quản lý tập trung",
     "opts": {
       "A": "Một ổ đĩa mạng dùng chung",
       "B": "Một nhóm máy được quản lý riêng lẻ trên từng máy",
@@ -2579,6 +3123,9 @@ window.STUDY_QUESTIONS = [
     "id": 179,
     "topic": 8,
     "q": "Môi trường mà việc quản lý được thực hiện trên từng máy được gọi là gì?",
+    "hl": "trên từng máy",
+    "cue": "Môi trường quản lý riêng từng máy",
+    "anchor": "Workgroup",
     "opts": {
       "A": "Workgroup",
       "B": "Tree",
@@ -2593,6 +3140,9 @@ window.STUDY_QUESTIONS = [
     "id": 180,
     "topic": 8,
     "q": "Thành phần nào bắt buộc phải có ít nhất một máy để tạo nên domain?",
+    "hl": "bắt buộc phải có ít nhất một máy",
+    "cue": "Thành phần bắt buộc ít nhất 1 máy tạo Domain",
+    "anchor": "Domain Controller (DC)",
     "opts": {
       "A": "Domain Controller",
       "B": "Workstation",
@@ -2607,6 +3157,9 @@ window.STUDY_QUESTIONS = [
     "id": 181,
     "topic": 8,
     "q": "Microsoft sử dụng cơ chế quản lý danh bạ có tên thương mại là gì?",
+    "hl": "tên thương mại là gì",
+    "cue": "Tên thương mại dịch vụ danh bạ Microsoft",
+    "anchor": "Active Directory Service",
     "opts": {
       "A": "Novell Directory Service",
       "B": "Directory Manager",
@@ -2621,6 +3174,9 @@ window.STUDY_QUESTIONS = [
     "id": 182,
     "topic": 8,
     "q": "User được tạo và quản lý trong Active Directory gọi là gì?",
+    "hl": "trong Active Directory gọi là gì",
+    "cue": "User tạo và quản lý trong AD gọi là gì?",
+    "anchor": "Domain User",
     "opts": {
       "A": "Domain User",
       "B": "Local User",
@@ -2635,6 +3191,9 @@ window.STUDY_QUESTIONS = [
     "id": 183,
     "topic": 8,
     "q": "Lệnh nào mở trình cài đặt Active Directory trên Windows Server 2008 R2?",
+    "hl": "trình cài đặt Active Directory",
+    "cue": "Lệnh cài Active Directory trên Server 2008 R2",
+    "anchor": "dcpromo",
     "opts": {
       "A": "dsa.msc",
       "B": "adprep",
@@ -2649,6 +3208,9 @@ window.STUDY_QUESTIONS = [
     "id": 184,
     "topic": 8,
     "q": "Để tạo Domain Controller cần phải có dịch vụ nào?",
+    "hl": "cần phải có dịch vụ nào",
+    "cue": "Dịch vụ bắt buộc phải có khi tạo DC",
+    "anchor": "DNS server",
     "opts": {
       "A": "IIS",
       "B": "DHCP server",
@@ -2663,6 +3225,9 @@ window.STUDY_QUESTIONS = [
     "id": 185,
     "topic": 8,
     "q": "Trong mô hình single domain, domain, tree và forest có quan hệ gì?",
+    "hl": "single domain",
+    "cue": "Single domain: Domain, Tree & Forest ra sao?",
+    "anchor": "Trùng nhau (là một)",
     "opts": {
       "A": "Trùng nhau",
       "B": "Tree nằm trong domain",
@@ -2677,6 +3242,9 @@ window.STUDY_QUESTIONS = [
     "id": 186,
     "topic": 8,
     "q": "Có tổng cộng bao nhiêu vai trò FSMO?",
+    "hl": "bao nhiêu vai trò FSMO",
+    "cue": "Tổng cộng có mấy vai trò FSMO?",
+    "anchor": "5 vai trò (2 Forest + 3 Domain)",
     "opts": {
       "A": "3",
       "B": "7",
@@ -2691,6 +3259,9 @@ window.STUDY_QUESTIONS = [
     "id": 187,
     "topic": 8,
     "q": "Vai trò FSMO nào là DC duy nhất được sửa Schema?",
+    "hl": "duy nhất được sửa Schema",
+    "cue": "FSMO duy nhất được phép sửa Schema",
+    "anchor": "Schema Master",
     "opts": {
       "A": "RID Master",
       "B": "Domain Naming Master",
@@ -2705,6 +3276,9 @@ window.STUDY_QUESTIONS = [
     "id": 188,
     "topic": 8,
     "q": "Trên máy muốn join domain, Preferred DNS cần trỏ về đâu?",
+    "hl": "Preferred DNS",
+    "cue": "Join domain: Preferred DNS trỏ về đâu?",
+    "anchor": "Máy làm DNS của domain",
     "opts": {
       "A": "Default gateway",
       "B": "Máy làm DNS của domain",
@@ -2719,6 +3293,9 @@ window.STUDY_QUESTIONS = [
     "id": 189,
     "topic": 8,
     "q": "Sau khi join domain thành công, máy client yêu cầu làm gì?",
+    "hl": "Sau khi join domain thành công",
+    "cue": "Sau khi join domain thành công phải làm gì?",
+    "anchor": "Restart máy",
     "opts": {
       "A": "Đổi tên máy",
       "B": "Restart",
@@ -2733,6 +3310,9 @@ window.STUDY_QUESTIONS = [
     "id": 190,
     "topic": 8,
     "q": "Các domain trong cùng forest thuộc cùng một tree khi nào?",
+    "hl": "thuộc cùng một tree khi nào",
+    "cue": "Các domain cùng Forest thuộc cùng 1 Tree khi",
+    "anchor": "Có kế thừa về cách đặt tên",
     "opts": {
       "A": "Khi dùng chung một DC",
       "B": "Khi có kế thừa về cách đặt tên",
@@ -2747,6 +3327,9 @@ window.STUDY_QUESTIONS = [
     "id": 191,
     "topic": 8,
     "q": "Hai vai trò FSMO có phạm vi toàn forest là gì?",
+    "hl": "Hai vai trò FSMO có phạm vi toàn forest",
+    "cue": "2 vai trò FSMO phạm vi toàn Forest",
+    "anchor": "Schema Master & Domain Naming Master",
     "opts": {
       "A": "RID Master và PDC Emulator",
       "B": "Schema Master và RID Master",
@@ -2761,6 +3344,9 @@ window.STUDY_QUESTIONS = [
     "id": 192,
     "topic": 8,
     "q": "Ba vai trò FSMO có phạm vi domain là gì?",
+    "hl": "Ba vai trò FSMO có phạm vi domain",
+    "cue": "3 vai trò FSMO phạm vi Domain",
+    "anchor": "RID Master · PDC Emulator · Infrastructure Master",
     "opts": {
       "A": "Schema Master, Domain Naming Master, PDC Emulator",
       "B": "Domain Naming Master, RID Master, Infrastructure Master",
@@ -2775,6 +3361,9 @@ window.STUDY_QUESTIONS = [
     "id": 193,
     "topic": 8,
     "q": "FSMO là viết tắt của gì?",
+    "hl": "FSMO là viết tắt",
+    "cue": "FSMO viết tắt của gì?",
+    "anchor": "Flexible Single Master Operations",
     "opts": {
       "A": "Forest Schema Master Operations",
       "B": "Flexible Server Management Options",
@@ -2789,6 +3378,9 @@ window.STUDY_QUESTIONS = [
     "id": 194,
     "topic": 8,
     "q": "Vai trò FSMO nào cấp khối RID cho các DC để tạo SID?",
+    "hl": "cấp khối RID",
+    "cue": "FSMO cấp khối RID cho các DC tạo SID",
+    "anchor": "RID Master",
     "opts": {
       "A": "PDC Emulator",
       "B": "Schema Master",
@@ -2803,6 +3395,9 @@ window.STUDY_QUESTIONS = [
     "id": 195,
     "topic": 8,
     "q": "Vai trò FSMO nào là nguồn thời gian chuẩn của domain?",
+    "hl": "nguồn thời gian chuẩn",
+    "cue": "FSMO là nguồn thời gian chuẩn của Domain",
+    "anchor": "PDC Emulator",
     "opts": {
       "A": "Infrastructure Master",
       "B": "RID Master",
@@ -2817,6 +3412,9 @@ window.STUDY_QUESTIONS = [
     "id": 196,
     "topic": 8,
     "q": "Vai trò FSMO nào điều phối việc thêm/xóa domain trong forest?",
+    "hl": "thêm/xóa domain trong forest",
+    "cue": "FSMO điều phối thêm/xóa Domain trong Forest",
+    "anchor": "Domain Naming Master",
     "opts": {
       "A": "Schema Master",
       "B": "PDC Emulator",
@@ -2831,6 +3429,9 @@ window.STUDY_QUESTIONS = [
     "id": 197,
     "topic": 8,
     "q": "Vai trò FSMO nào cập nhật tham chiếu đối tượng liên domain (DN, SID)?",
+    "hl": "tham chiếu đối tượng liên domain",
+    "cue": "FSMO cập nhật tham chiếu liên domain (DN, SID)",
+    "anchor": "Infrastructure Master",
     "opts": {
       "A": "RID Master",
       "B": "Domain Naming Master",
@@ -2845,6 +3446,9 @@ window.STUDY_QUESTIONS = [
     "id": 198,
     "topic": 8,
     "q": "Theo tài liệu, mặc định một domain user có thể join tối đa bao nhiêu máy vào domain?",
+    "hl": "join tối đa bao nhiêu máy",
+    "cue": "Mặc định 1 Domain User join tối đa mấy máy?",
+    "anchor": "10 máy",
     "opts": {
       "A": "5",
       "B": "Không giới hạn",
@@ -2859,6 +3463,9 @@ window.STUDY_QUESTIONS = [
     "id": 199,
     "topic": 8,
     "q": "Sau khi máy join domain, group nào tự động được thêm vào group Administrators local của máy trạm?",
+    "hl": "tự động được thêm vào group Administrators local",
+    "cue": "Join domain: Group nào tự vào local Admin?",
+    "anchor": "Domain Admins",
     "opts": {
       "A": "Domain Users",
       "B": "Domain Admins",
@@ -2873,6 +3480,9 @@ window.STUDY_QUESTIONS = [
     "id": 200,
     "topic": 8,
     "q": "Sau khi nâng cấp lên DC, điều gì xảy ra với Local Users and Groups trên máy DC?",
+    "hl": "Local Users and Groups trên máy DC",
+    "cue": "Nâng cấp lên DC → Local Users and Groups?",
+    "anchor": "Không còn xuất hiện trong Server Manager",
     "opts": {
       "A": "Tự động sao chép sang client",
       "B": "Không còn xuất hiện trong Server Manager",
@@ -2887,6 +3497,9 @@ window.STUDY_QUESTIONS = [
     "id": 201,
     "topic": 8,
     "q": "Mặc định Domain User có quyền log on locally trên máy DC không?",
+    "hl": "log on locally trên máy DC",
+    "cue": "Domain User mặc định được log on locally DC?",
+    "anchor": "KHÔNG",
     "opts": {
       "A": "Không",
       "B": "Có nhưng chỉ trong giờ hành chính",
@@ -2901,6 +3514,9 @@ window.STUDY_QUESTIONS = [
     "id": 202,
     "topic": 8,
     "q": "Schema định nghĩa gì trong Active Directory?",
+    "hl": "Schema định nghĩa gì",
+    "cue": "Schema định nghĩa gì trong AD?",
+    "anchor": "Các lớp đối tượng & thuộc tính được phép tồn tại",
     "opts": {
       "A": "Các lớp đối tượng và thuộc tính được phép tồn tại",
       "B": "Thứ tự áp dụng GPO",
@@ -2915,6 +3531,9 @@ window.STUDY_QUESTIONS = [
     "id": 203,
     "topic": 8,
     "q": "Khi tạo domain đầu tiên fit.local trong lab, ta chọn tùy chọn triển khai nào?",
+    "hl": "domain đầu tiên fit.local",
+    "cue": "Tạo domain đầu tiên fit.local chọn gì?",
+    "anchor": "Create a new domain in a new forest",
     "opts": {
       "A": "Join to a workgroup",
       "B": "Existing forest - Add a domain controller to an existing domain",
@@ -2929,6 +3548,9 @@ window.STUDY_QUESTIONS = [
     "id": 204,
     "topic": 9,
     "q": "Công cụ dùng để tạo domain user và domain group là gì?",
+    "hl": "tạo domain user và domain group",
+    "cue": "Công cụ tạo Domain User & Domain Group",
+    "anchor": "Active Directory Users and Computers (ADUC)",
     "opts": {
       "A": "DFS Management",
       "B": "Active Directory Users and Computers",
@@ -2943,6 +3565,9 @@ window.STUDY_QUESTIONS = [
     "id": 205,
     "topic": 9,
     "q": "OU là viết tắt của gì?",
+    "hl": "OU là viết tắt",
+    "cue": "OU viết tắt của gì?",
+    "anchor": "Organizational Unit",
     "opts": {
       "A": "Operational Unit",
       "B": "Organizational Unit",
@@ -2957,6 +3582,9 @@ window.STUDY_QUESTIONS = [
     "id": 206,
     "topic": 9,
     "q": "Để tạo OU, ta chuột phải vào domain và chọn gì?",
+    "hl": "Để tạo OU",
+    "cue": "Thao tác tạo OU trong ADUC",
+    "anchor": "Chuột phải domain → New → Organizational Unit",
     "opts": {
       "A": "New → Organizational Unit",
       "B": "New → Site",
@@ -2971,6 +3599,9 @@ window.STUDY_QUESTIONS = [
     "id": 207,
     "topic": 9,
     "q": "Để xóa OU, trước tiên cần tắt tùy chọn nào?",
+    "hl": "Để xóa OU",
+    "cue": "Trước khi xóa OU phải tắt tùy chọn nào?",
+    "anchor": "Protect object from accidental deletion",
     "opts": {
       "A": "Enforced",
       "B": "Account is disabled",
@@ -2985,6 +3616,9 @@ window.STUDY_QUESTIONS = [
     "id": 208,
     "topic": 9,
     "q": "Tùy chọn \"Protect object from accidental deletion\" nằm ở tab nào (sau khi bật Advanced Features)?",
+    "hl": "nằm ở tab nào",
+    "cue": "Tab chứa 'Protect object from accidental deletion'",
+    "anchor": "Tab Object (sau khi bật Advanced Features)",
     "opts": {
       "A": "Security",
       "B": "General",
@@ -2999,6 +3633,9 @@ window.STUDY_QUESTIONS = [
     "id": 209,
     "topic": 9,
     "q": "Để thấy tab Attribute Editor, cần bật tùy chọn nào trong ADUC?",
+    "hl": "Attribute Editor",
+    "cue": "Bật gì trong ADUC để thấy Attribute Editor?",
+    "anchor": "View → Advanced Features",
     "opts": {
       "A": "Action → Find",
       "B": "View → Advanced Features",
@@ -3013,6 +3650,9 @@ window.STUDY_QUESTIONS = [
     "id": 210,
     "topic": 9,
     "q": "Home Folder và Roaming Profile của user được cấu hình ở tab nào?",
+    "hl": "Home Folder và Roaming Profile",
+    "cue": "Tab cấu hình Home Folder & Roaming Profile",
+    "anchor": "Tab Profile",
     "opts": {
       "A": "General",
       "B": "Account",
@@ -3027,6 +3667,9 @@ window.STUDY_QUESTIONS = [
     "id": 211,
     "topic": 9,
     "q": "Roaming Profile có đặc điểm gì?",
+    "hl": "Roaming Profile",
+    "cue": "Đặc điểm Roaming Profile",
+    "anchor": "Lưu trên Server · Đi theo user qua mọi máy",
     "opts": {
       "A": "Profile chỉ tồn tại trên máy user log on",
       "B": "Profile chỉ dùng cho Administrator",
@@ -3041,6 +3684,9 @@ window.STUDY_QUESTIONS = [
     "id": 212,
     "topic": 9,
     "q": "Local Profile có đặc điểm gì?",
+    "hl": "Local Profile",
+    "cue": "Đặc điểm Local Profile",
+    "anchor": "Chỉ tồn tại trên đúng máy user log on",
     "opts": {
       "A": "Chỉ tồn tại trên máy mà user log on",
       "B": "Được lưu trong SYSVOL",
@@ -3055,6 +3701,9 @@ window.STUDY_QUESTIONS = [
     "id": 213,
     "topic": 9,
     "q": "RSAT là gì?",
+    "hl": "RSAT là gì",
+    "cue": "RSAT là gì?",
+    "anchor": "Remote Server Administration Tools (cài trên Client)",
     "opts": {
       "A": "Công cụ quét virus",
       "B": "Dịch vụ Remote Desktop",
@@ -3069,6 +3718,9 @@ window.STUDY_QUESTIONS = [
     "id": 214,
     "topic": 9,
     "q": "Trong lab tạo group NhanSu, Group Scope được chọn là gì?",
+    "hl": "group NhanSu, Group Scope",
+    "cue": "Lab tạo group NhanSu chọn Group Scope nào?",
+    "anchor": "Global",
     "opts": {
       "A": "Universal",
       "B": "Global",
@@ -3083,6 +3735,9 @@ window.STUDY_QUESTIONS = [
     "id": 215,
     "topic": 9,
     "q": "Để giới hạn khung giờ user được đăng nhập, ta dùng nút nào trong tab Account?",
+    "hl": "giới hạn khung giờ",
+    "cue": "Nút giới hạn khung giờ đăng nhập (tab Account)",
+    "anchor": "Logon Hours",
     "opts": {
       "A": "Log On To",
       "B": "Unlock account",
@@ -3097,6 +3752,9 @@ window.STUDY_QUESTIONS = [
     "id": 216,
     "topic": 9,
     "q": "Biến %username% trong đường dẫn \\\\PC01\\Homes\\%username% được thay bằng gì?",
+    "hl": "%username%",
+    "cue": "Biến %username% được thay bằng gì?",
+    "anchor": "Tên đăng nhập của user (VD: u1)",
     "opts": {
       "A": "Tên máy tính",
       "B": "Tên đăng nhập của user (ví dụ u1)",
@@ -3111,6 +3769,9 @@ window.STUDY_QUESTIONS = [
     "id": 217,
     "topic": 9,
     "q": "User Template trong AD được sử dụng như thế nào?",
+    "hl": "User Template",
+    "cue": "Cách dùng User Template trong AD",
+    "anchor": "Tạo user mẫu (Disable) rồi Copy ra user mới",
     "opts": {
       "A": "Dùng lệnh dcpromo",
       "B": "Export user ra file CSV",
@@ -3125,6 +3786,9 @@ window.STUDY_QUESTIONS = [
     "id": 218,
     "topic": 9,
     "q": "Khi Copy user template NS1 thành NS2, thuộc tính nào được giữ lại?",
+    "hl": "Copy user template NS1",
+    "cue": "Copy user template NS1 → NS2 giữ lại gì?",
+    "anchor": "Group membership · Roaming Profile · Home Folder",
     "opts": {
       "A": "Password của NS1",
       "B": "SID của NS1",
@@ -3139,6 +3803,9 @@ window.STUDY_QUESTIONS = [
     "id": 219,
     "topic": 9,
     "q": "Vì sao user template thường được đặt trạng thái \"Account is disabled\"?",
+    "hl": "Account is disabled",
+    "cue": "Vì sao User Template đặt 'Account is disabled'?",
+    "anchor": "Để không ai đăng nhập được bằng tài khoản mẫu",
     "opts": {
       "A": "Để tăng tốc nhân bản",
       "B": "Để không ai đăng nhập được bằng tài khoản mẫu",
@@ -3153,6 +3820,9 @@ window.STUDY_QUESTIONS = [
     "id": 220,
     "topic": 9,
     "q": "Có thể chỉnh Logon Hours cho nhiều user cùng lúc không?",
+    "hl": "nhiều user cùng lúc",
+    "cue": "Chỉnh Logon Hours cho nhiều user cùng lúc?",
+    "anchor": "Có — giữ Ctrl chọn nhiều user → Properties → Account",
     "opts": {
       "A": "Không, phải chỉnh từng user",
       "B": "Chỉ chỉnh được qua GPO",
@@ -3167,6 +3837,9 @@ window.STUDY_QUESTIONS = [
     "id": 221,
     "topic": 9,
     "q": "Tab \"Managed By\" của group với tùy chọn \"Manager can update membership list\" cho phép gì?",
+    "hl": "Manager can update membership list",
+    "cue": "Tab Managed By + 'Manager can update membership'",
+    "anchor": "User quản lý được thêm/bớt thành viên group",
     "opts": {
       "A": "User quản lý được thêm/bớt thành viên của group",
       "B": "User được xóa group",
@@ -3181,6 +3854,9 @@ window.STUDY_QUESTIONS = [
     "id": 222,
     "topic": 9,
     "q": "Tính năng Delegate Control trên OU dùng để làm gì?",
+    "hl": "Delegate Control",
+    "cue": "Delegate Control trên OU dùng để làm gì?",
+    "anchor": "Ủy quyền tác vụ quản trị trên OU đó",
     "opts": {
       "A": "Sao lưu OU",
       "B": "Áp đặt GPO cho OU",
@@ -3195,6 +3871,9 @@ window.STUDY_QUESTIONS = [
     "id": 223,
     "topic": 9,
     "q": "Sau khi ủy quyền \"Create, delete and manage user accounts\" cho U1 trên OU saigon, U1 có tạo được user trong container Users không?",
+    "hl": "OU saigon",
+    "cue": "Ủy quyền U1 trên OU saigon → tạo ở Users được?",
+    "anchor": "KHÔNG — chỉ quản lý trong OU saigon",
     "opts": {
       "A": "Có, nếu là thành viên Domain Users",
       "B": "Không, U1 chỉ quản lý được user trong OU saigon",
@@ -3209,6 +3888,9 @@ window.STUDY_QUESTIONS = [
     "id": 224,
     "topic": 9,
     "q": "Để tước quyền đã ủy quyền của U1 trên OU saigon, ta làm thế nào?",
+    "hl": "tước quyền đã ủy quyền",
+    "cue": "Tước quyền đã ủy quyền trên OU saigon",
+    "anchor": "Properties OU → tab Security → Remove U1",
     "opts": {
       "A": "Xóa user U1",
       "B": "Properties của OU → tab Security → Remove U1",
@@ -3223,6 +3905,9 @@ window.STUDY_QUESTIONS = [
     "id": 225,
     "topic": 9,
     "q": "Thuộc tính nào trong Attribute Editor lưu đường dẫn Home Folder?",
+    "hl": "đường dẫn Home Folder",
+    "cue": "Attribute Editor: thuộc tính Home Folder",
+    "anchor": "homeDirectory",
     "opts": {
       "A": "profilePath",
       "B": "userPrincipalName",
@@ -3237,6 +3922,9 @@ window.STUDY_QUESTIONS = [
     "id": 226,
     "topic": 9,
     "q": "Thuộc tính nào trong Attribute Editor lưu đường dẫn Roaming Profile?",
+    "hl": "đường dẫn Roaming Profile",
+    "cue": "Attribute Editor: thuộc tính Roaming Profile",
+    "anchor": "profilePath",
     "opts": {
       "A": "homeDrive",
       "B": "homeDirectory",
@@ -3251,6 +3939,9 @@ window.STUDY_QUESTIONS = [
     "id": 227,
     "topic": 9,
     "q": "Sau khi cấu hình Connect Z: tới \\\\PC01\\Homes\\%username%, user U1 log on tại PC02 sẽ thấy gì?",
+    "hl": "Connect Z:",
+    "cue": "Connect Z: \\\\PC01\\Homes\\%username% → U1 thấy gì?",
+    "anchor": "Ổ đĩa mạng Z: trỏ tới thư mục riêng U1",
     "opts": {
       "A": "Thư mục Homes trên desktop",
       "B": "Không có thay đổi gì",
@@ -3265,6 +3956,9 @@ window.STUDY_QUESTIONS = [
     "id": 228,
     "topic": 9,
     "q": "Thư mục Profiles dùng cho Roaming Profile trong lab được cấp share permission gì?",
+    "hl": "Thư mục Profiles",
+    "cue": "Lab: Share permission thư mục Profiles",
+    "anchor": "Everyone - Full Control",
     "opts": {
       "A": "Users - Change",
       "B": "Everyone - Full Control",
@@ -3279,6 +3973,9 @@ window.STUDY_QUESTIONS = [
     "id": 229,
     "topic": 9,
     "q": "Sau khi chạy gói RSAT trên Windows 7, cần làm thêm bước gì để dùng các công cụ quản trị?",
+    "hl": "gói RSAT trên Windows 7",
+    "cue": "Sau khi chạy gói RSAT trên Win 7 cần làm gì?",
+    "anchor": "Vào Turn Windows features on or off tích chọn công cụ",
     "opts": {
       "A": "Vào Turn Windows features on or off và chọn các công cụ cần dùng",
       "B": "Join lại domain",
@@ -3293,6 +3990,9 @@ window.STUDY_QUESTIONS = [
     "id": 230,
     "topic": 9,
     "q": "Trên PC02 đã cài RSAT, đăng nhập fit\\Administrator và tạo user U2. Kết quả trên DC?",
+    "hl": "tạo user U2",
+    "cue": "PC02 cài RSAT tạo user U2 → Kết quả trên DC?",
+    "anchor": "U2 xuất hiện ngay trong ADUC trên DC",
     "opts": {
       "A": "U2 xuất hiện trong ADUC trên DC",
       "B": "U2 bị disable",
@@ -3307,6 +4007,9 @@ window.STUDY_QUESTIONS = [
     "id": 231,
     "topic": 10,
     "q": "Công cụ quản lý Group Policy trên domain là gì?",
+    "hl": "quản lý Group Policy trên domain",
+    "cue": "Công cụ quản lý Group Policy trên Domain",
+    "anchor": "Group Policy Management (gpmc.msc)",
     "opts": {
       "A": "Group Policy Management (gpmc.msc)",
       "B": "Local Security Policy",
@@ -3321,6 +4024,9 @@ window.STUDY_QUESTIONS = [
     "id": 232,
     "topic": 10,
     "q": "GPO là viết tắt của gì?",
+    "hl": "GPO là viết tắt",
+    "cue": "GPO viết tắt của gì?",
+    "anchor": "Group Policy Object",
     "opts": {
       "A": "Global Policy Option",
       "B": "Group Policy Object",
@@ -3335,6 +4041,9 @@ window.STUDY_QUESTIONS = [
     "id": 233,
     "topic": 10,
     "q": "Để một GPO đã tạo có tác dụng lên OU, ta thực hiện thao tác gì?",
+    "hl": "có tác dụng lên OU",
+    "cue": "Để GPO đã tạo có tác dụng lên OU",
+    "anchor": "Link an Existing GPO vào OU",
     "opts": {
       "A": "Copy GPO vào OU",
       "B": "Link an Existing GPO vào OU",
@@ -3349,6 +4058,9 @@ window.STUDY_QUESTIONS = [
     "id": 234,
     "topic": 10,
     "q": "Tính năng Block Inheritance trên OU có tác dụng gì?",
+    "hl": "Block Inheritance",
+    "cue": "Tác dụng Block Inheritance trên OU",
+    "anchor": "Chặn OU nhận GPO kế thừa từ cấp trên",
     "opts": {
       "A": "Ngăn xóa OU",
       "B": "Ngăn user đăng nhập",
@@ -3363,6 +4075,9 @@ window.STUDY_QUESTIONS = [
     "id": 235,
     "topic": 10,
     "q": "Tính năng Enforced trên GPO link có tác dụng gì?",
+    "hl": "Enforced",
+    "cue": "Tác dụng Enforced trên GPO link",
+    "anchor": "Bắt buộc GPO áp dụng, vượt qua Block Inheritance",
     "opts": {
       "A": "Tạm tắt GPO",
       "B": "Xóa GPO",
@@ -3377,6 +4092,9 @@ window.STUDY_QUESTIONS = [
     "id": 236,
     "topic": 10,
     "q": "Trong GPMC, OU đã bật Block Inheritance được nhận biết bằng biểu tượng gì?",
+    "hl": "biểu tượng gì",
+    "cue": "Biểu tượng OU đã bật Block Inheritance",
+    "anchor": "Dấu chấm than (!)",
     "opts": {
       "A": "Dấu ổ khóa",
       "B": "Dấu chấm than",
@@ -3391,6 +4109,9 @@ window.STUDY_QUESTIONS = [
     "id": 237,
     "topic": 10,
     "q": "GPO mặc định link vào toàn domain là gì?",
+    "hl": "mặc định link vào toàn domain",
+    "cue": "GPO mặc định link vào toàn Domain",
+    "anchor": "Default Domain Policy",
     "opts": {
       "A": "Default Site Policy",
       "B": "Default Domain Controllers Policy",
@@ -3405,6 +4126,9 @@ window.STUDY_QUESTIONS = [
     "id": 238,
     "topic": 10,
     "q": "Trong lab, Password Policy của domain được chỉnh trong GPO nào?",
+    "hl": "Password Policy của domain",
+    "cue": "Password Policy của Domain chỉnh trong GPO nào?",
+    "anchor": "Default Domain Policy",
     "opts": {
       "A": "Default Domain Controllers Policy",
       "B": "Local Computer Policy của client",
@@ -3419,6 +4143,9 @@ window.STUDY_QUESTIONS = [
     "id": 239,
     "topic": 10,
     "q": "Các file của GPO được lưu tại thư mục nào trên DC?",
+    "hl": "file của GPO được lưu",
+    "cue": "Thư mục lưu các file GPO trên DC",
+    "anchor": "C:\\Windows\\SYSVOL\\sysvol\\<domain>\\Policies",
     "opts": {
       "A": "C:\\Windows\\System32\\config",
       "B": "C:\\Windows\\INF",
@@ -3433,6 +4160,9 @@ window.STUDY_QUESTIONS = [
     "id": 240,
     "topic": 10,
     "q": "Các setting Administrative Templates của User Configuration được lưu trong file nào trong thư mục GPO?",
+    "hl": "Administrative Templates",
+    "cue": "File lưu Administrative Templates trong GPO",
+    "anchor": "Registry.pol",
     "opts": {
       "A": "Policy.xml",
       "B": "SAM",
@@ -3447,6 +4177,9 @@ window.STUDY_QUESTIONS = [
     "id": 241,
     "topic": 10,
     "q": "Mục Security Filtering của GPO mới mặc định chứa group nào?",
+    "hl": "Security Filtering",
+    "cue": "Security Filtering mặc định của GPO mới",
+    "anchor": "Authenticated Users",
     "opts": {
       "A": "Authenticated Users",
       "B": "Domain Admins",
@@ -3461,6 +4194,9 @@ window.STUDY_QUESTIONS = [
     "id": 242,
     "topic": 10,
     "q": "Trong cùng một OU có nhiều GPO (không Enforce), GPO nào có độ ưu tiên cao nhất?",
+    "hl": "độ ưu tiên cao nhất",
+    "cue": "Nhiều GPO trong 1 OU (không Enforce): ai ưu tiên nhất?",
+    "anchor": "Link Order NHỎ nhất (số 1)",
     "opts": {
       "A": "GPO được tạo trước",
       "B": "GPO có Link Order lớn nhất",
@@ -3475,6 +4211,9 @@ window.STUDY_QUESTIONS = [
     "id": 243,
     "topic": 10,
     "q": "Trong tab Group Policy Inheritance, cột Precedence có ý nghĩa gì?",
+    "hl": "cột Precedence",
+    "cue": "Cột Precedence trong Group Policy Inheritance",
+    "anchor": "Giá trị càng NHỎ → ưu tiên càng CAO",
     "opts": {
       "A": "Giá trị càng nhỏ thì độ ưu tiên càng cao",
       "B": "Số lượng setting trong GPO",
@@ -3489,6 +4228,9 @@ window.STUDY_QUESTIONS = [
     "id": 244,
     "topic": 10,
     "q": "Group Policy Modeling Wizard dùng để làm gì?",
+    "hl": "Group Policy Modeling Wizard",
+    "cue": "Group Policy Modeling Wizard dùng để làm gì?",
+    "anchor": "Mô phỏng policy sẽ áp lên user/computer tại vị trí AD",
     "opts": {
       "A": "Tạo GPO mới",
       "B": "Mô phỏng các policy sẽ được áp lên user/computer tại một vị trí trong AD",
@@ -3503,6 +4245,9 @@ window.STUDY_QUESTIONS = [
     "id": 245,
     "topic": 10,
     "q": "Item-level targeting là tính năng của thành phần nào trong GPO?",
+    "hl": "Item-level targeting",
+    "cue": "Item-level targeting thuộc thành phần nào GPO?",
+    "anchor": "Preferences",
     "opts": {
       "A": "Security Settings",
       "B": "Software Installation",
@@ -3517,6 +4262,9 @@ window.STUDY_QUESTIONS = [
     "id": 246,
     "topic": 10,
     "q": "GPO chỉ dùng phần User Configuration. Để tăng tốc xử lý, ta làm gì?",
+    "hl": "tăng tốc xử lý",
+    "cue": "GPO chỉ dùng User Config → tối ưu tốc độ?",
+    "anchor": "Đặt GPO Status: Computer Config settings disabled",
     "opts": {
       "A": "Enforce GPO",
       "B": "Đặt GPO Status: Computer Configuration settings disabled",
@@ -3531,6 +4279,9 @@ window.STUDY_QUESTIONS = [
     "id": 247,
     "topic": 10,
     "q": "Tab Settings của GPO trong GPMC dùng để làm gì?",
+    "hl": "Tab Settings",
+    "cue": "Tab Settings của GPO trong GPMC dùng để",
+    "anchor": "Xem báo cáo các setting đã cấu hình trong GPO",
     "opts": {
       "A": "Xóa GPO",
       "B": "Chỉnh Security Filtering",
@@ -3545,6 +4296,9 @@ window.STUDY_QUESTIONS = [
     "id": 248,
     "topic": 10,
     "q": "Unique ID của GPO xem ở đâu?",
+    "hl": "Unique ID của GPO",
+    "cue": "Xem Unique ID (GUID) của GPO ở đâu?",
+    "anchor": "Tab Details của GPO",
     "opts": {
       "A": "Tab Settings",
       "B": "Tab Delegation",
@@ -3559,6 +4313,9 @@ window.STUDY_QUESTIONS = [
     "id": 249,
     "topic": 10,
     "q": "Thư mục của GPO trong SYSVOL được đặt tên theo gì?",
+    "hl": "được đặt tên theo gì",
+    "cue": "Thư mục GPO trong SYSVOL đặt tên theo gì?",
+    "anchor": "Unique ID (GUID) của GPO",
     "opts": {
       "A": "Ngày tạo GPO",
       "B": "Unique ID (GUID) của GPO",
@@ -3573,6 +4330,9 @@ window.STUDY_QUESTIONS = [
     "id": 250,
     "topic": 10,
     "q": "Để vừa tạo GPO vừa link ngay vào OU, ta chọn thao tác nào?",
+    "hl": "vừa tạo GPO vừa link ngay",
+    "cue": "Vừa tạo GPO vừa link ngay vào OU",
+    "anchor": "Create a GPO in this domain, and Link it here...",
     "opts": {
       "A": "Create a GPO in this domain, and Link it here...",
       "B": "Link an Existing GPO...",
