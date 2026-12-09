@@ -1,9 +1,10 @@
-const CACHE_NAME = "btht-ad250-v1";
+const CACHE_NAME = "btht-ad250-v3";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./data.js",
+  "./knowledge.js",
   "./app.js",
   "./icon.svg",
   "./manifest.webmanifest"
