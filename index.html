@@ -3,216 +3,329 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <meta name="theme-color" content="#faf7f0" id="metaThemeColor" />
+  <meta name="theme-color" content="#faf6ee" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="Ôn AD 250" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <title>Ôn Tập 250 Câu Windows Server & Active Directory</title>
+  <title>Nhớ Sâu 250 Câu Windows Server & Active Directory</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Top Header -->
+    <!-- Sticky Compact Header -->
     <header class="topbar">
       <div class="topbar-inner">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">AD</span>
           <div class="brand-text">
-            <h1>Ôn Tập Windows Server &amp; AD</h1>
-            <p class="brand-sub">250 câu · 10 chủ đề · Giải thích &amp; mẹo nhớ nhanh</p>
+            <h1>Nhớ Sâu 250 Câu AD</h1>
+            <p class="brand-sub">Hiểu bản chất ➔ Nạp khóa nhớ ➔ Luyện 10 câu tự nhồi sai</p>
           </div>
         </div>
 
-        <nav class="mode-tabs" role="tablist" aria-label="Chế độ học">
-          <button class="mode-tab is-active" data-mode="quiz" role="tab" aria-selected="true">Trắc nghiệm</button>
-          <button class="mode-tab" data-mode="flashcard" role="tab" aria-selected="false">Lật thẻ nhớ</button>
-          <button class="mode-tab" data-mode="list" role="tab" aria-selected="false">Đọc nhanh</button>
+        <!-- 5 Modes Ordered by Natural Memory Cycle -->
+        <nav class="mode-tabs" role="tablist" aria-label="Chu trình ghi nhớ">
+          <button class="mode-tab" data-mode="guide" role="tab" aria-selected="false">
+            <span class="tab-ic" aria-hidden="true">🗺️</span><span>Sổ tay &amp; Bẫy</span>
+          </button>
+          <button class="mode-tab" data-mode="pairs" role="tab" aria-selected="false">
+            <span class="tab-ic" aria-hidden="true">🧠</span><span>Khóa nhớ</span>
+          </button>
+          <button class="mode-tab is-active" data-mode="sprint" role="tab" aria-selected="true">
+            <span class="tab-ic" aria-hidden="true">⚡</span><span>Luyện 10 câu</span>
+          </button>
+          <button class="mode-tab" data-mode="flashcard" role="tab" aria-selected="false">
+            <span class="tab-ic" aria-hidden="true">🃏</span><span>Lật thẻ</span>
+          </button>
+          <button class="mode-tab" data-mode="list" role="tab" aria-selected="false">
+            <span class="tab-ic" aria-hidden="true">📖</span><span>Tra cứu</span>
+          </button>
         </nav>
 
         <div class="topbar-actions">
+          <button class="icon-btn is-on" id="btnToggleSound" title="Bật/Tắt âm thanh phản hồi đúng/sai" aria-label="Bật hoặc tắt âm thanh">
+            <span id="soundIcon">🔔</span>
+          </button>
           <button class="icon-btn" id="btnToggleTheme" title="Đổi giao diện Sáng / Tối dịu mắt" aria-label="Đổi giao diện Sáng hoặc Tối">
             <span id="themeIcon">🌙</span>
           </button>
-          <button class="icon-btn" id="btnOpenMap" title="Bảng chọn nhanh 250 câu" aria-label="Mở bản đồ câu hỏi">
-            <span>☰</span>
-            <span class="btn-label">Bản đồ</span>
+          <button class="icon-btn" id="btnOpenMap" title="Bản đồ 250 câu" aria-label="Mở bản đồ 250 câu">
+            <span aria-hidden="true">☰</span>
+            <span class="btn-label">250 câu</span>
           </button>
         </div>
       </div>
+
+      <!-- Tri-segment Mastery Progress Bar (Solid Green = Mastered 2x, Soft Green = Learning 1x, Red = Wrong) -->
+      <div class="master-bar" role="progressbar" aria-valuemin="0" aria-valuemax="250" aria-valuenow="0" id="progressTrack" title="Tiến độ ghi nhớ 250 câu">
+        <div class="master-seg seg-solid" id="progressSolid"></div>
+        <div class="master-seg seg-learning" id="progressLearning"></div>
+        <div class="master-seg seg-wrong" id="progressWrong"></div>
+      </div>
     </header>
 
-    <!-- Progress & Stats Strip -->
-    <section class="progress-strip" aria-label="Tiến độ học tập">
-      <div class="progress-strip-inner">
-        <div class="stats-row">
-          <div class="stat-pill stat-mastered">
-            <span class="stat-dot"></span>
-            <span>Đã thuộc: <strong id="statMastered">0</strong> / 250</span>
-          </div>
-          <div class="stat-pill stat-wrong">
-            <span class="stat-dot"></span>
-            <span>Cần ôn lại: <strong id="statWrong">0</strong></span>
-          </div>
-          <div class="stat-pill stat-star">
-            <span class="stat-dot"></span>
-            <span>Đánh dấu sao: <strong id="statStar">0</strong></span>
-          </div>
-          <div class="stat-pill stat-streak" id="streakPill">
-            <span>🔥 Chuỗi đúng: <strong id="statStreak">0</strong></span>
-          </div>
-        </div>
-        <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="250" aria-valuenow="0" id="progressTrack">
-          <div class="progress-fill" id="progressFill"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Main Layout: Sidebar Topics + Study Stage -->
+    <!-- Main Study Workbench -->
     <main class="workspace">
-      <!-- Topic Rail -->
+      <!-- Topic Rail (Sticky sidebar on Desktop, Compact horizontal scroller on Mobile) -->
       <aside class="topic-rail" aria-label="Chọn chủ đề">
+        <div class="rail-stats">
+          <div class="mini-stat mini-solid" title="Đúng ít nhất 2 lần liên tiếp">
+            <strong id="statSolid">0</strong><span>Thuộc chắc</span>
+          </div>
+          <div class="mini-stat mini-learn" title="Đúng 1 lần — cần ôn thêm 1 lần nữa">
+            <strong id="statLearn">0</strong><span>Đang nhớ</span>
+          </div>
+          <div class="mini-stat mini-err" title="Các câu làm sai cần nhồi lại">
+            <strong id="statWrong">0</strong><span>Cần nhồi</span>
+          </div>
+          <div class="mini-stat mini-fire" title="Chuỗi trả lời đúng liên tiếp">
+            <strong id="statStreak">0</strong><span>Chuỗi 🔥</span>
+          </div>
+        </div>
+
         <div class="rail-head">
-          <h2>10 Chủ đề ôn tập</h2>
-          <button class="text-btn" id="btnResetProgress" title="Xóa tiến độ học để làm lại từ đầu">Làm lại</button>
+          <h2>10 Chủ đề · <span id="statStarInline">0 ★</span></h2>
+          <button class="text-btn" id="btnResetProgress" title="Xóa tiến độ để học lại từ đầu">Làm lại</button>
         </div>
         <div class="topic-list" id="topicList"></div>
       </aside>
 
-      <!-- Study Stage -->
+      <!-- Focused Learning Stage -->
       <section class="stage" aria-live="polite">
-        <!-- Toolbar: Filter, Search, Shuffle -->
-        <div class="stage-toolbar">
-          <div class="filter-group" role="group" aria-label="Bộ lọc trạng thái">
+        <!-- Smart Filter & Search Toolbar (hidden in Guide mode) -->
+        <div class="stage-toolbar" id="stageToolbar">
+          <div class="filter-group" role="group" aria-label="Lọc câu hỏi">
             <button class="chip is-active" data-filter="all">Tất cả</button>
-            <button class="chip" data-filter="unseen">Chưa làm</button>
-            <button class="chip" data-filter="wrong">Câu sai</button>
-            <button class="chip" data-filter="starred">★ Đã lưu</button>
+            <button class="chip" data-filter="unseen">Chưa học</button>
+            <button class="chip chip-learn" data-filter="learning">🌱 Đang nhớ</button>
+            <button class="chip chip-err" data-filter="wrong">🔁 Cần nhồi</button>
+            <button class="chip chip-star" data-filter="starred">★ Đã lưu</button>
           </div>
 
           <div class="toolbar-right">
             <label class="search-box">
               <span class="search-icon" aria-hidden="true">⌕</span>
-              <input type="search" id="searchInput" placeholder="Tìm nhanh: 445, FSMO, SID..." autocomplete="off" />
+              <input type="search" id="searchInput" placeholder="Tìm: 445, FSMO, SAM..." autocomplete="off" />
             </label>
-            <button class="chip chip-toggle" id="btnShuffle" title="Trộn ngẫu nhiên thứ tự câu hỏi">⇄ Trộn câu</button>
+            <button class="chip chip-toggle" id="btnShuffle" title="Trộn ngẫu nhiên thứ tự câu">⇄ Trộn</button>
           </div>
         </div>
 
-        <!-- Topic 30s Memory Prime Banner -->
-        <div class="prime-banner" id="primeBanner" hidden>
-          <div class="prime-badge" id="primeBadge">Chủ đề</div>
+        <!-- Topic 30s Core Anchor (Collapsible quick reminder shown in quiz/pairs/flash/list when a topic is picked) -->
+        <details class="prime-banner" id="primeBanner" hidden>
+          <summary class="prime-summary">
+            <span class="prime-badge" id="primeBadge">Neo 30s</span>
+            <span class="prime-title" id="primeTitle"></span>
+            <span class="prime-chevron" aria-hidden="true">▾</span>
+          </summary>
           <div class="prime-body">
-            <div class="prime-title" id="primeTitle"></div>
             <p class="prime-text" id="primeText"></p>
+            <button class="text-link-btn" id="btnOpenTopicGuide">🗺️ Xem sơ đồ &amp; bẫy hay sai của chủ đề này →</button>
           </div>
-        </div>
+        </details>
 
         <!-- Empty State -->
         <div class="empty-state" id="emptyState" hidden>
           <div class="empty-icon" aria-hidden="true">✓</div>
-          <h3 id="emptyTitle">Không có câu nào trong bộ lọc này</h3>
-          <p id="emptyDesc">Bạn có thể chuyển sang bộ lọc "Tất cả" hoặc chọn chủ đề khác để tiếp tục ôn.</p>
+          <h3 id="emptyTitle">Không có câu nào trong mục này</h3>
+          <p id="emptyDesc">Chuyển sang bộ lọc "Tất cả" hoặc chọn chủ đề khác để tiếp tục.</p>
           <button class="primary-btn" id="btnClearFilter">Xem tất cả câu</button>
         </div>
 
-        <!-- MODE 1: QUIZ VIEW -->
-        <div class="quiz-stage" id="quizStage">
-          <article class="study-card" id="quizCard">
-            <div class="card-meta">
-              <div class="meta-left">
-                <span class="q-counter" id="quizCounter">Câu 1 / 250</span>
-                <span class="topic-tag" id="quizTopicTag">Chủ đề 1</span>
-              </div>
-              <div class="meta-right">
-                <button class="star-btn" id="quizStarBtn" title="Đánh dấu câu hay nhầm (Phím S)" aria-label="Đánh dấu sao">☆ Lưu</button>
-              </div>
+        <!-- =======================================================
+             MODE 0: SỔ TAY & BẪY HAY SAI (UNDERSTAND BEFORE DRILL)
+             ======================================================= -->
+        <div class="guide-stage" id="guideStage" hidden></div>
+
+        <!-- =======================================================
+             MODE 1: KHÓA NHỚ SIÊU TỐC (CUE ➔ ANCHOR · ZERO NOISE)
+             ======================================================= -->
+        <div class="pairs-stage" id="pairsStage" hidden>
+          <div class="pairs-bar">
+            <div class="pairs-info">
+              <strong id="pairsSummary">250 khóa nhớ</strong>
+              <span>Không nhiễu 3 đáp án sai — não chỉ nạp đúng cặp <strong>Hỏi gì ➔ Chốt ngay</strong></span>
             </div>
+            <div class="pairs-actions">
+              <button class="primary-btn" id="btnToggleMaskPairs">🙈 Che vế phải để tự nhẩm</button>
+            </div>
+          </div>
+          <div class="pairs-grid" id="pairsGrid"></div>
+        </div>
 
-            <h2 class="question-text" id="quizQuestion"></h2>
+        <!-- =======================================================
+             MODE 2: LUYỆN 10 CÂU (CHUNKED ACTIVE RECALL + AUTO RE-QUEUE)
+             ======================================================= -->
+        <div class="sprint-stage" id="sprintStage">
+          <!-- Sprint HUD: Round Selector + 10 Progress Dots -->
+          <div class="sprint-hud">
+            <div class="sprint-picker">
+              <button class="hud-arrow" id="btnPrevRound" title="Chặng trước" aria-label="Chặng trước">‹</button>
+              <span class="hud-label" id="sprintRoundLabel">Chặng 1 / 25</span>
+              <button class="hud-arrow" id="btnNextRound" title="Chặng sau" aria-label="Chặng sau">›</button>
+            </div>
+            <div class="sprint-dots" id="sprintDots" aria-label="Tiến độ 10 câu trong chặng"></div>
+          </div>
 
-            <div class="options-grid" id="quizOptions"></div>
-
-            <!-- Instant Explanation + Yellow Highlighter Memory Tip -->
-            <div class="feedback-panel" id="quizFeedback" hidden>
-              <div class="feedback-status" id="feedbackStatus"></div>
-              <div class="tip-callout">
-                <div class="tip-label">⚡ MẸO NHỚ CỰC NHANH</div>
-                <div class="tip-content" id="quizTip"></div>
+          <!-- Active Recall Question Card -->
+          <article class="memory-card" id="quizCard">
+            <div class="card-accent-strip" id="quizAccentStrip"></div>
+            <div class="card-inner">
+              <div class="card-meta">
+                <div class="meta-left">
+                  <span class="q-num" id="quizCounter">#1</span>
+                  <span class="topic-pill" id="quizTopicTag">🪪 Users &amp; LSASS</span>
+                  <span class="mastery-pill" id="quizMasteryBadge">Mới</span>
+                  <span class="requeue-pill" id="quizRequeueBadge" hidden>🔁 Ôn lại câu vừa sai</span>
+                </div>
+                <div class="meta-right">
+                  <button class="mini-action" id="btnSpeakQuiz" title="Đọc to câu hỏi & khóa nhớ (Phím V)" aria-label="Đọc to">🔊</button>
+                  <button class="star-btn" id="quizStarBtn" title="Lưu câu hay nhầm (Phím S)" aria-label="Lưu sao">☆</button>
+                </div>
               </div>
-              <div class="explain-box">
-                <div class="explain-label">💡 Giải thích dễ hiểu</div>
-                <p class="explain-content" id="quizExplain"></p>
+
+              <!-- Question Stem with Trigger Keyword Highlight -->
+              <div class="question-block">
+                <span class="q-hint-tag">Đọc cụm gạch vàng để bắt từ khóa đề thi</span>
+                <h2 class="question-text" id="quizQuestion"></h2>
+              </div>
+
+              <!-- 4 Clean Answer Options -->
+              <div class="options-grid" id="quizOptions"></div>
+
+              <!-- 3-SECOND VISUAL MEMORY STAMP (Reveals immediately on answer/peek) -->
+              <div class="memory-stamp" id="quizFeedback" hidden>
+                <div class="stamp-status" id="feedbackStatus"></div>
+
+                <!-- Visual Equation: [ CUE ] ➔ [ ANCHOR ] -->
+                <div class="formula-box">
+                  <div class="formula-eyebrow">🔑 CHỐT KHÓA NHỚ — NHÌN 3 GIÂY ĐỂ NÃO CHỤP ẢNH</div>
+                  <div class="formula-row">
+                    <div class="formula-cue" id="quizFormulaCue"></div>
+                    <div class="formula-arrow" aria-hidden="true">➔</div>
+                    <div class="formula-anchor" id="quizFormulaAnchor"></div>
+                  </div>
+                </div>
+
+                <div class="tip-strip">
+                  <span class="tip-tag">⚡ MẸO NHỚ</span>
+                  <span class="tip-text" id="quizTip"></span>
+                </div>
+
+                <div class="explain-box">
+                  <span class="explain-tag">💡 BẢN CHẤT</span>
+                  <p class="explain-line" id="quizExplain"></p>
+                </div>
               </div>
             </div>
 
             <div class="card-footer">
-              <button class="secondary-btn" id="btnPrevQuiz">← Câu trước</button>
-              <button class="ghost-btn" id="btnPeekAnswer" title="Xem đáp án ngay nếu chưa nhớ">Xem đáp án</button>
+              <button class="secondary-btn" id="btnPrevQuiz">← Trước</button>
+              <button class="ghost-btn" id="btnPeekAnswer">👁 Xem đáp án</button>
               <button class="primary-btn" id="btnNextQuiz">Câu tiếp →</button>
             </div>
           </article>
 
+          <!-- End-of-Sprint Summary Card -->
+          <article class="sprint-summary" id="sprintSummary" hidden>
+            <div class="summary-trophy" aria-hidden="true">🏆</div>
+            <h2 id="summaryTitle">Hoàn thành Chặng 1!</h2>
+            <p class="summary-sub" id="summarySub"></p>
+            <div class="summary-numbers">
+              <div class="sum-box sum-ok"><strong id="sumRight">0</strong><span>Đúng ngay lần đầu</span></div>
+              <div class="sum-box sum-err"><strong id="sumRetry">0</strong><span>Đã nhồi lại trong chặng</span></div>
+            </div>
+            <div class="summary-recap" id="summaryRecap" hidden>
+              <h3>🔁 Khóa nhớ các câu bạn vừa nhầm (nhìn lướt 5 giây để chốt chặt)</h3>
+              <div class="recap-list" id="summaryRecapList"></div>
+            </div>
+            <div class="summary-actions">
+              <button class="secondary-btn" id="btnRetryRound">↺ Làm lại chặng này</button>
+              <button class="primary-btn" id="btnGoNextRound">Sang chặng tiếp theo →</button>
+            </div>
+          </article>
+
           <p class="shortcut-hint">
-            Phím tắt: <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> hoặc <kbd>1</kbd>–<kbd>4</kbd> chọn đáp án · <kbd>←</kbd><kbd>→</kbd> chuyển câu · <kbd>S</kbd> đánh dấu sao
+            Phím tắt: <kbd>A</kbd><kbd>B</kbd><kbd>C</kbd><kbd>D</kbd> hoặc <kbd>1</kbd>–<kbd>4</kbd> chọn · <kbd>Enter</kbd>/<kbd>→</kbd> câu tiếp · <kbd>V</kbd> nghe đọc · <kbd>S</kbd> lưu sao
           </p>
-          <p class="touch-hint">👆 Mẹo điện thoại: Vuốt trái / phải trên thẻ để chuyển câu nhanh</p>
+          <p class="touch-hint">👆 Vuốt trái / phải để chuyển câu · Câu sai sẽ tự hiện lại sau 3 câu để khóa trí nhớ</p>
         </div>
 
-        <!-- MODE 2: FLASHCARD VIEW -->
+        <!-- =======================================================
+             MODE 3: LẬT THẺ FLASHCARD (3-TIER ACTIVE RECALL)
+             ======================================================= -->
         <div class="flash-stage" id="flashStage" hidden>
           <div class="flash-header">
-            <span class="q-counter" id="flashCounter">Thẻ 1 / 250</span>
-            <span class="topic-tag" id="flashTopicTag">Chủ đề 1</span>
-            <button class="star-btn" id="flashStarBtn">☆ Lưu</button>
+            <div class="meta-left">
+              <span class="q-num" id="flashCounter">#1</span>
+              <span class="topic-pill" id="flashTopicTag">Chủ đề 1</span>
+              <span class="mastery-pill" id="flashMasteryBadge">Mới</span>
+            </div>
+            <div class="meta-right">
+              <label class="toggle-inline">
+                <input type="checkbox" id="chkFlashShowOpts" />
+                <span>Gợi ý A–D</span>
+              </label>
+              <button class="mini-action" id="btnSpeakFlash" title="Đọc to (Phím V)" aria-label="Đọc to">🔊</button>
+              <button class="star-btn" id="flashStarBtn" title="Lưu sao (Phím S)" aria-label="Lưu sao">☆</button>
+            </div>
           </div>
 
-          <div class="flashcard" id="flashCard" tabindex="0" role="button" aria-label="Bấm để lật thẻ">
-            <div class="flashcard-inner">
-              <div class="flash-face flash-front">
-                <span class="face-tag">CÂU HỎI · BẤM HOẶC PHÍM SPACE ĐỂ LẬT</span>
-                <h2 class="flash-question" id="flashQuestion"></h2>
-                <ul class="flash-choices" id="flashChoices"></ul>
+          <div class="flashcard" id="flashCard" tabindex="0" role="button" aria-label="Chạm để lật thẻ">
+            <div class="flash-face flash-front">
+              <span class="face-tag">TỰ NHẨM TRONG ĐẦU · CHẠM HOẶC SPACE ĐỂ LẬT</span>
+              <h2 class="flash-question" id="flashQuestion"></h2>
+              <ul class="flash-choices" id="flashChoices" hidden></ul>
+            </div>
+            <div class="flash-face flash-back">
+              <span class="face-tag face-tag-ok">✓ CHỐT ĐÁP ÁN &amp; KHÓA NHỚ</span>
+              <div class="formula-box">
+                <div class="formula-row">
+                  <div class="formula-cue" id="flashFormulaCue"></div>
+                  <div class="formula-arrow" aria-hidden="true">➔</div>
+                  <div class="formula-anchor" id="flashFormulaAnchor"></div>
+                </div>
               </div>
-              <div class="flash-face flash-back">
-                <span class="face-tag face-tag-ok">ĐÁP ÁN ĐÚNG &amp; MẸO NHỚ</span>
-                <div class="flash-answer" id="flashAnswer"></div>
-                <div class="tip-callout">
-                  <div class="tip-label">⚡ MẸO NHỚ CỰC NHANH</div>
-                  <div class="tip-content" id="flashTip"></div>
-                </div>
-                <div class="explain-box">
-                  <div class="explain-label">💡 Giải thích dễ hiểu</div>
-                  <p class="explain-content" id="flashExplain"></p>
-                </div>
+              <div class="flash-full-ans" id="flashAnswer"></div>
+              <div class="tip-strip">
+                <span class="tip-tag">⚡ MẸO NHỚ</span>
+                <span class="tip-text" id="flashTip"></span>
+              </div>
+              <div class="explain-box">
+                <span class="explain-tag">💡 BẢN CHẤT</span>
+                <p class="explain-line" id="flashExplain"></p>
               </div>
             </div>
           </div>
 
           <div class="flash-actions">
-            <button class="secondary-btn" id="btnPrevFlash">← Thẻ trước</button>
+            <button class="secondary-btn" id="btnPrevFlash">← Trước</button>
             <div class="rate-group">
-              <button class="rate-btn rate-again" id="btnFlashAgain">✗ Chưa nhớ (Ôn lại)</button>
-              <button class="rate-btn rate-good" id="btnFlashGood">✓ Đã thuộc</button>
+              <button class="rate-btn rate-again" id="btnFlashAgain">✗ Chưa nhớ</button>
+              <button class="rate-btn rate-hard" id="btnFlashHard">🌱 Hơi mơ</button>
+              <button class="rate-btn rate-good" id="btnFlashGood">✓ Thuộc chắc</button>
             </div>
-            <button class="secondary-btn" id="btnNextFlash">Thẻ sau →</button>
+            <button class="secondary-btn" id="btnNextFlash">Sau →</button>
           </div>
           <p class="shortcut-hint">
-            Phím tắt: <kbd>Space</kbd> lật thẻ · <kbd>1</kbd> Chưa nhớ · <kbd>2</kbd> Đã thuộc · <kbd>←</kbd><kbd>→</kbd> chuyển thẻ
+            Phím tắt: <kbd>Space</kbd> lật thẻ · <kbd>1</kbd> Chưa nhớ · <kbd>2</kbd> Hơi mơ · <kbd>3</kbd> Thuộc chắc · <kbd>V</kbd> đọc to · <kbd>←</kbd><kbd>→</kbd> chuyển
           </p>
-          <p class="touch-hint">👆 Chạm vào thẻ để lật · Vuốt trái / phải để chuyển thẻ</p>
+          <p class="touch-hint">👆 Chạm thẻ để lật · Vuốt trái / phải để chuyển thẻ</p>
         </div>
 
-        <!-- MODE 3: STUDY LIST / QUICK READ VIEW -->
+        <!-- =======================================================
+             MODE 4: TRA CỨU NHANH (SCANNABLE FULL LIST)
+             ======================================================= -->
         <div class="list-stage" id="listStage" hidden>
           <div class="list-controls">
             <span class="list-summary" id="listSummary">Hiển thị 250 câu</span>
-            <button class="secondary-btn" id="btnToggleRevealAll">👁 Ẩn đáp án để tự dò</button>
+            <button class="secondary-btn" id="btnToggleRevealAll">🙈 Ẩn đáp án để tự dò</button>
           </div>
           <div class="study-list" id="studyList"></div>
         </div>
@@ -220,13 +333,18 @@
     </main>
   </div>
 
-  <!-- Question Navigator Modal / Drawer -->
+  <!-- 250-Question Visual Map Drawer -->
   <div class="drawer-backdrop" id="mapBackdrop" hidden>
     <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
       <div class="drawer-head">
         <div>
-          <h2 id="mapTitle">Bản đồ câu hỏi</h2>
-          <p class="drawer-sub">Xanh = Đã thuộc · Đỏ = Cần ôn lại · Vàng = Đã lưu sao</p>
+          <h2 id="mapTitle">Bản đồ 250 câu hỏi</h2>
+          <p class="drawer-sub">
+            <span class="legend-dot dot-solid"></span>Thuộc chắc ·
+            <span class="legend-dot dot-learn"></span>Đang nhớ ·
+            <span class="legend-dot dot-err"></span>Cần nhồi ·
+            ★ Đã lưu
+          </p>
         </div>
         <button class="icon-btn" id="btnCloseMap" aria-label="Đóng bản đồ">✕</button>
       </div>
@@ -235,6 +353,7 @@
   </div>
 
   <script src="data.js"></script>
+  <script src="knowledge.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
