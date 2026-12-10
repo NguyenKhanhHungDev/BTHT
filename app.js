@@ -47,6 +47,7 @@
     mastery: {},
     starred: {},
     examHistory: [],
+    lastSavedAt: 0,
 
     // Mock Exam (50 questions / 60 min closed-book paper)
     exam: {
@@ -175,11 +176,25 @@
     studyList: document.getElementById("studyList"),
 
     // Exam
-    examStage: document.getElementById("examStage")
+    examStage: document.getElementById("examStage"),
+
+    // Progress & Backup Modal
+    btnOpenProgress: document.getElementById("btnOpenProgress"),
+    progressBackdrop: document.getElementById("progressBackdrop"),
+    btnCloseProgress: document.getElementById("btnCloseProgress"),
+    savedStatusText: document.getElementById("savedStatusText"),
+    pmSolid: document.getElementById("pmSolid"),
+    pmLearn: document.getElementById("pmLearn"),
+    pmWrong: document.getElementById("pmWrong"),
+    pmStar: document.getElementById("pmStar"),
+    pmResumeNote: document.getElementById("pmResumeNote"),
+    btnExportProgress: document.getElementById("btnExportProgress"),
+    btnImportProgress: document.getElementById("btnImportProgress"),
+    pmSyncMsg: document.getElementById("pmSyncMsg")
   };
 
   // ==========================================
-  // PERSISTENCE
+  // PERSISTENCE (MASTERY + EXACT RESUME POSITION)
   // ==========================================
   function loadState() {
     try {
@@ -192,6 +207,21 @@
         if (typeof saved.streak === "number") state.streak = saved.streak;
         if (typeof saved.soundOn === "boolean") state.soundOn = saved.soundOn;
         if (Array.isArray(saved.examHistory)) state.examHistory = saved.examHistory.slice(0, 10);
+        if (typeof saved.lastSavedAt === "number") state.lastSavedAt = saved.lastSavedAt;
+
+        // Restore exact study position so reloading lands right where you stopped
+        if (["sprint", "memory", "guide", "exam"].includes(saved.mode)) state.mode = saved.mode;
+        if (saved.memorySub === "pairs" || saved.memorySub === "flashcard") state.memorySub = saved.memorySub;
+        if (saved.guideSub === "cheatsheet" || saved.guideSub === "list") state.guideSub = saved.guideSub;
+        if (typeof saved.topicId === "number" && saved.topicId >= 0 && saved.topicId <= 10) state.topicId = saved.topicId;
+        if (["all", "unseen", "learning", "wrong", "starred"].includes(saved.filter)) state.filter = saved.filter;
+        if (typeof saved.shuffle === "boolean") state.shuffle = saved.shuffle;
+        if (Array.isArray(saved.shuffledOrder) && saved.shuffledOrder.length === ALL_QUESTIONS.length) {
+          state.shuffledOrder = saved.shuffledOrder;
+        }
+        if (typeof saved.roundIdx === "number" && saved.roundIdx >= 0) state.roundIdx = saved.roundIdx;
+        if (typeof saved.sprintPos === "number" && saved.sprintPos >= 0) state.sprintPos = saved.sprintPos;
+        if (typeof saved.flashIdx === "number" && saved.flashIdx >= 0) state.flashIdx = saved.flashIdx;
         return;
       }
       for (const k of LEGACY_KEYS) {
@@ -208,6 +238,7 @@
         if (old.theme === "dark" || old.theme === "light") state.theme = old.theme;
         if (typeof old.streak === "number") state.streak = old.streak;
         if (typeof old.soundOn === "boolean") state.soundOn = old.soundOn;
+        saveState();
         break;
       }
     } catch (_) {}
@@ -215,13 +246,25 @@
 
   function saveState() {
     try {
+      state.lastSavedAt = Date.now();
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         mastery: state.mastery,
         starred: state.starred,
         theme: state.theme,
         streak: state.streak,
         soundOn: state.soundOn,
-        examHistory: state.examHistory.slice(0, 10)
+        examHistory: state.examHistory.slice(0, 10),
+        lastSavedAt: state.lastSavedAt,
+        mode: state.mode,
+        memorySub: state.memorySub,
+        guideSub: state.guideSub,
+        topicId: state.topicId,
+        filter: state.filter,
+        shuffle: state.shuffle,
+        shuffledOrder: state.shuffle ? state.shuffledOrder : null,
+        roundIdx: state.roundIdx,
+        sprintPos: state.sprintPos,
+        flashIdx: state.flashIdx
       }));
     } catch (_) {}
   }
@@ -761,6 +804,7 @@
       return;
     }
     state.sprintPos = next;
+    saveState();
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
@@ -859,6 +903,7 @@
     if (delta > 0 && state.flashIdx >= deck.length - 1) state.flashIdx = 0;
     else state.flashIdx = Math.max(0, Math.min(deck.length - 1, state.flashIdx + delta));
     state.flipped = false;
+    saveState();
     render();
   }
 
@@ -1795,6 +1840,7 @@
           state.flipped = false;
         }
         closeMap();
+        saveState();
         render();
       });
       frag.appendChild(cell);
@@ -1807,6 +1853,130 @@
 
   function closeMap() {
     el.mapBackdrop.hidden = true;
+  }
+
+  // ==========================================
+  // PROGRESS MODAL & CROSS-DEVICE BACKUP CODE
+  // ==========================================
+  function formatTimeHHMM(ts) {
+    if (!ts) return "vừa xong";
+    const d = new Date(ts);
+    return `${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+  }
+
+  function openProgressModal() {
+    let solid = 0, learn = 0, wrong = 0, star = 0;
+    for (const q of ALL_QUESTIONS) {
+      const lv = getMastery(q.id);
+      if (lv >= 2) solid++;
+      else if (lv === 1) learn++;
+      else if (lv === -1) wrong++;
+      if (state.starred[q.id]) star++;
+    }
+    el.pmSolid.textContent = String(solid);
+    el.pmLearn.textContent = String(learn);
+    el.pmWrong.textContent = String(wrong);
+    el.pmStar.textContent = String(star);
+
+    el.savedStatusText.textContent = state.lastSavedAt
+      ? `✓ Đã tự động lưu trên máy này lúc ${formatTimeHHMM(state.lastSavedAt)}`
+      : "✓ Tự động lưu trực tiếp trên trình duyệt này";
+
+    const topicName = state.topicId === 0
+      ? "Tất cả 10 chủ đề"
+      : `CĐ ${state.topicId}: ${TOPIC_MAP.get(state.topicId)?.short || ""}`;
+    const curQ = state.sprintQueue[state.sprintPos]?.q?.id;
+    el.pmResumeNote.textContent = curQ
+      ? `Vị trí đang học: ${topicName} · Chặng ${state.roundIdx + 1} · Câu #${curQ} (tự mở lại đúng chỗ này khi vào lại web).`
+      : `Đang chọn: ${topicName}. Mọi câu bạn làm đều được tự động ghi nhớ.`;
+
+    el.pmSyncMsg.hidden = true;
+    el.progressBackdrop.hidden = false;
+  }
+
+  function closeProgressModal() {
+    el.progressBackdrop.hidden = true;
+  }
+
+  function encodeProgressCode() {
+    const payload = {
+      v: 3,
+      mastery: state.mastery,
+      starred: state.starred,
+      streak: state.streak,
+      examHistory: state.examHistory.slice(0, 10),
+      topicId: state.topicId,
+      roundIdx: state.roundIdx,
+      sprintPos: state.sprintPos,
+      flashIdx: state.flashIdx
+    };
+    const json = JSON.stringify(payload);
+    const bytes = new TextEncoder().encode(json);
+    let bin = "";
+    bytes.forEach(b => { bin += String.fromCharCode(b); });
+    return "BTHT3:" + btoa(bin);
+  }
+
+  function decodeProgressCode(rawInput) {
+    const clean = String(rawInput || "").trim();
+    if (!clean) throw new Error("Empty");
+    let jsonStr = clean;
+    if (clean.startsWith("BTHT3:")) {
+      const bin = atob(clean.slice(6));
+      const bytes = Uint8Array.from(bin, c => c.charCodeAt(0));
+      jsonStr = new TextDecoder().decode(bytes);
+    }
+    const obj = JSON.parse(jsonStr);
+    if (!obj || typeof obj !== "object" || !obj.mastery || typeof obj.mastery !== "object") {
+      throw new Error("Invalid");
+    }
+    return obj;
+  }
+
+  function exportProgress() {
+    const code = encodeProgressCode();
+    const showDone = msg => {
+      el.pmSyncMsg.hidden = false;
+      el.pmSyncMsg.textContent = msg;
+    };
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+      navigator.clipboard.writeText(code)
+        .then(() => showDone("✓ Đã sao chép mã tiến độ! Hãy dán gửi sang thiết bị khác."))
+        .catch(() => {
+          window.prompt("Sao chép đoạn mã tiến độ bên dưới:", code);
+          showDone("✓ Đã tạo mã tiến độ.");
+        });
+    } else {
+      window.prompt("Sao chép đoạn mã tiến độ bên dưới:", code);
+      showDone("✓ Đã tạo mã tiến độ.");
+    }
+  }
+
+  function importProgress() {
+    const raw = window.prompt("Dán mã tiến độ (bắt đầu bằng BTHT3:...) vào đây:");
+    if (!raw) return;
+    try {
+      const data = decodeProgressCode(raw);
+      state.mastery = data.mastery;
+      state.starred = data.starred && typeof data.starred === "object" ? data.starred : {};
+      state.streak = typeof data.streak === "number" ? data.streak : 0;
+      state.examHistory = Array.isArray(data.examHistory) ? data.examHistory.slice(0, 10) : [];
+      if (typeof data.topicId === "number") state.topicId = data.topicId;
+      if (typeof data.roundIdx === "number") state.roundIdx = data.roundIdx;
+      if (typeof data.sprintPos === "number") state.sprintPos = data.sprintPos;
+      if (typeof data.flashIdx === "number") state.flashIdx = data.flashIdx;
+      saveState();
+      const deck = getFilteredQuestions();
+      const savedPos = state.sprintPos;
+      buildSprintRound(deck, state.roundIdx);
+      state.sprintPos = Math.min(savedPos, Math.max(0, state.sprintQueue.length - 1));
+      render();
+      openProgressModal();
+      el.pmSyncMsg.hidden = false;
+      el.pmSyncMsg.textContent = "✓ Đã khôi phục toàn bộ tiến độ thành công!";
+    } catch (_) {
+      alert("Mã tiến độ không hợp lệ. Vui lòng sao chép đủ toàn bộ chuỗi bắt đầu bằng BTHT3:...");
+    }
   }
 
   // ==========================================
@@ -1831,6 +2001,7 @@
     state.flashIdx = 0;
     state.flipped = false;
     buildSprintRound(deck, 0);
+    saveState();
     render();
   }
 
@@ -1869,6 +2040,7 @@
       if (state.mode === "sprint" && !state.sprintQueue.length) {
         buildSprintRound(getFilteredQuestions(), state.roundIdx);
       }
+      saveState();
       render();
     });
   });
@@ -1911,11 +2083,17 @@
   el.btnCloseMap.addEventListener("click", closeMap);
   el.mapBackdrop.addEventListener("click", e => { if (e.target === el.mapBackdrop) closeMap(); });
 
+  el.btnOpenProgress.addEventListener("click", openProgressModal);
+  el.btnCloseProgress.addEventListener("click", closeProgressModal);
+  el.progressBackdrop.addEventListener("click", e => { if (e.target === el.progressBackdrop) closeProgressModal(); });
+  el.btnExportProgress.addEventListener("click", exportProgress);
+  el.btnImportProgress.addEventListener("click", importProgress);
+
   el.btnResetProgress.addEventListener("click", () => {
     if (!confirm("Xóa toàn bộ tiến độ học để ôn lại từ đầu?")) return;
     state.mastery = {};
     state.streak = 0;
-    saveState();
+    closeProgressModal();
     resetDeckPosition();
   });
 
@@ -1933,8 +2111,8 @@
   });
 
   // Sprint Controls
-  el.btnPrevRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx - 1); render(); });
-  el.btnNextRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx + 1); render(); });
+  el.btnPrevRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx - 1); saveState(); render(); });
+  el.btnNextRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx + 1); saveState(); render(); });
   el.btnPrevQuiz.addEventListener("click", () => stepSprint(-1));
   el.btnNextQuiz.addEventListener("click", () => stepSprint(1));
   el.btnPeekAnswer.addEventListener("click", peekSprintAnswer);
@@ -1946,8 +2124,8 @@
     const entry = state.sprintQueue[state.sprintPos];
     if (entry) toggleStar(entry.q.id);
   });
-  el.btnRetryRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx); render(); });
-  el.btnGoNextRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx + 1); render(); });
+  el.btnRetryRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx); saveState(); render(); });
+  el.btnGoNextRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx + 1); saveState(); render(); });
 
   // Flashcard Controls
   el.flashCard.addEventListener("click", () => { state.flipped = !state.flipped; render(); });
@@ -1973,6 +2151,7 @@
   document.addEventListener("keydown", e => {
     if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
     if (!el.mapBackdrop.hidden) { if (e.key === "Escape") closeMap(); return; }
+    if (!el.progressBackdrop.hidden) { if (e.key === "Escape") closeProgressModal(); return; }
 
     const key = e.key.toLowerCase();
     if (state.mode === "sprint" && !state.sprintDone) {
@@ -2021,11 +2200,15 @@
     });
   }
 
-  // Init
+  // Init (auto-restore exact study position + any active closed-book exam)
   loadState();
   applyTheme();
   applySoundUI();
-  buildSprintRound(getFilteredQuestions(), 0);
+  const initialSavedPos = state.sprintPos;
+  buildSprintRound(getFilteredQuestions(), state.roundIdx);
+  if (state.sprintQueue.length) {
+    state.sprintPos = Math.min(initialSavedPos, state.sprintQueue.length - 1);
+  }
   restoreActiveExam();
   render();
 })();

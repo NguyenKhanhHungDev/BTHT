@@ -424,11 +424,31 @@ button:disabled {
   width: 195px;
 }
 
-.progress-summary {
+.progress-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
   font-family: var(--font-mono);
   font-size: 12.5px;
-  font-weight: 600;
-  color: var(--color-ink-muted);
+  font-weight: 700;
+  color: var(--color-ink);
+}
+
+.progress-btn:hover {
+  border-color: var(--color-border-strong);
+  background: var(--color-paper-2);
+}
+
+.saved-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-ok);
+  flex-shrink: 0;
 }
 
 .quiet-btn {
@@ -2194,6 +2214,123 @@ button:disabled {
 .map-cell.is-wrong { background: var(--color-err-bg); border-color: var(--color-err-border); color: var(--color-err); }
 .map-cell.is-current { box-shadow: 0 0 0 2px var(--color-ink); color: var(--color-ink); }
 .map-cell.is-starred::after { content: "★"; position: absolute; top: 1px; right: 3px; font-size: 8px; color: var(--color-warn); }
+
+/* Progress & Sync Modal */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  background: var(--color-backdrop);
+  display: grid;
+  place-items: center;
+  padding: 16px;
+}
+
+.modal-card {
+  width: min(460px, 100%);
+  max-height: 90dvh;
+  overflow-y: auto;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-float);
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-body {
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.prog-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 8px;
+}
+
+.prog-stat {
+  background: var(--color-paper);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  padding: 10px 6px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.prog-stat strong {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.prog-stat span {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+}
+
+.ps-ok    { color: var(--color-ok); }
+.ps-learn { color: var(--color-learn); }
+.ps-err   { color: var(--color-err); }
+.ps-warn  { color: var(--color-warn); }
+
+.prog-resume-note {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+  background: var(--color-paper);
+  border-radius: var(--radius-sm);
+  padding: 9px 12px;
+}
+
+.prog-sync-box {
+  border-top: 1px solid var(--color-border);
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.prog-sync-box h3 {
+  font-size: 13.5px;
+  font-weight: 700;
+}
+
+.prog-sync-box p {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
+.prog-sync-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 2px;
+}
+
+.prog-sync-actions button {
+  flex: 1;
+}
+
+.prog-sync-msg {
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--color-ok);
+}
+
+.prog-danger-row {
+  border-top: 1px solid var(--color-border);
+  padding-top: 12px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+.danger-link {
+  color: var(--color-err);
+}
 
 /* Mobile Exam HUD & Drawer Chrome (Hidden on Desktop) */
 .mobile-exam-hud,

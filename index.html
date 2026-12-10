@@ -81,8 +81,10 @@
           <label class="search-wrap" id="searchWrap">
             <input type="search" id="searchInput" placeholder="Tìm nhanh..." autocomplete="off" />
           </label>
-          <span class="progress-summary" id="progressSummary" title="Thuộc chắc / Đang nhớ / Cần nhồi">0/250</span>
-          <button class="quiet-link" id="btnResetProgress" title="Xóa tiến độ để học lại từ đầu">Đặt lại</button>
+          <button type="button" class="progress-btn" id="btnOpenProgress" title="Xem chi tiết tiến trình & sao lưu giữa các máy">
+            <span class="saved-dot" aria-hidden="true"></span>
+            <span id="progressSummary">0/250</span>
+          </button>
         </div>
       </div>
 
@@ -281,6 +283,44 @@
         <button class="icon-btn" id="btnCloseMap" aria-label="Đóng bản đồ">✕</button>
       </div>
       <div class="map-grid" id="mapGrid"></div>
+    </div>
+  </div>
+
+  <!-- Progress & Cross-Device Backup Modal -->
+  <div class="modal-backdrop" id="progressBackdrop" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="progressModalTitle">
+      <div class="drawer-head">
+        <div>
+          <h2 id="progressModalTitle">Tiến trình học tập</h2>
+          <p class="drawer-sub" id="savedStatusText">Tự động lưu trên trình duyệt này</p>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseProgress" aria-label="Đóng">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="prog-stats-grid">
+          <div class="prog-stat"><strong class="ps-ok" id="pmSolid">0</strong><span>Thuộc chắc</span></div>
+          <div class="prog-stat"><strong class="ps-learn" id="pmLearn">0</strong><span>Đang nhớ 1/2</span></div>
+          <div class="prog-stat"><strong class="ps-err" id="pmWrong">0</strong><span>Cần nhồi</span></div>
+          <div class="prog-stat"><strong class="ps-warn" id="pmStar">0</strong><span>Đã lưu ★</span></div>
+        </div>
+
+        <p class="prog-resume-note" id="pmResumeNote"></p>
+
+        <div class="prog-sync-box">
+          <h3>Chuyển tiến trình giữa Điện thoại ⇄ Máy tính</h3>
+          <p>Tiến trình tự lưu riêng trên từng thiết bị. Bấm <strong>Sao chép mã</strong> rồi gửi qua Zalo/Messenger để dán sang máy khác.</p>
+          <div class="prog-sync-actions">
+            <button type="button" class="secondary-btn" id="btnExportProgress">Sao chép mã tiến độ</button>
+            <button type="button" class="secondary-btn" id="btnImportProgress">Nhập mã tiến độ</button>
+          </div>
+          <p class="prog-sync-msg" id="pmSyncMsg" hidden></p>
+        </div>
+
+        <div class="prog-danger-row">
+          <button type="button" class="quiet-link danger-link" id="btnResetProgress">Xóa tiến độ để học lại từ đầu</button>
+        </div>
+      </div>
     </div>
   </div>
 
