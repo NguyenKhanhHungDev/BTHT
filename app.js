@@ -442,7 +442,7 @@
     document.documentElement.setAttribute("data-theme", state.theme);
     el.themeIcon.textContent = state.theme === "dark" ? "☀" : "☾";
     const metaTheme = document.getElementById("metaThemeColor");
-    if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#1d2026" : "#f9f7f2");
+    if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#0f172a" : "#f1f5fb");
   }
 
   function applySoundUI() {
