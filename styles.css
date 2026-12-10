@@ -47,14 +47,17 @@
   --color-code-ink: oklch(0.32 0.075 252);
 
   /* Exam Paper & Pencil */
-  --color-exam-rule: oklch(0.32 0.012 250);
-  --color-exam-pencil: oklch(0.24 0.016 252);
-  --color-exam-pencil-ink: oklch(0.992 0.003 90);
+  --color-a4-sheet: oklch(1 0 0);
+  --color-a4-border: oklch(0.84 0.008 85);
+  --color-exam-rule: oklch(0.18 0.008 250);
+  --color-exam-pencil: oklch(0.18 0.012 252);
+  --color-exam-pencil-ink: oklch(0.995 0.002 90);
   --color-backdrop: oklch(0.18 0.012 255 / 0.42);
 
   /* Typography */
   --font-sans: "Be Vietnam Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --font-exam: "Times New Roman", "Noto Serif", "Liberation Serif", Georgia, serif;
 
   /* Geometry & Subtle Elevation */
   --radius-sm: 8px;
@@ -62,6 +65,7 @@
   --radius-lg: 16px;
   --radius-pill: 999px;
   --shadow-card: 0 1px 3px oklch(0.2 0.015 250 / 0.04), 0 6px 20px oklch(0.2 0.015 250 / 0.03);
+  --shadow-a4: 0 1px 2px oklch(0.18 0.01 250 / 0.08), 0 10px 28px oklch(0.18 0.01 250 / 0.07);
   --shadow-pill: 0 1px 2px oklch(0.2 0.015 250 / 0.08);
   --shadow-float: 0 10px 30px oklch(0.2 0.015 250 / 0.12);
   --focus-ring: 0 0 0 3px oklch(0.44 0.12 252 / 0.24);
@@ -105,12 +109,15 @@
   --color-code-bg: oklch(0.285 0.025 252);
   --color-code-ink: oklch(0.84 0.065 245);
 
-  --color-exam-rule: oklch(0.55 0.012 250);
-  --color-exam-pencil: oklch(0.88 0.010 85);
+  --color-a4-sheet: oklch(0.215 0.011 255);
+  --color-a4-border: oklch(0.35 0.013 255);
+  --color-exam-rule: oklch(0.68 0.010 85);
+  --color-exam-pencil: oklch(0.90 0.008 85);
   --color-exam-pencil-ink: oklch(0.16 0.012 255);
   --color-backdrop: oklch(0.06 0.01 255 / 0.65);
 
   --shadow-card: 0 2px 12px oklch(0.05 0.01 255 / 0.30);
+  --shadow-a4: 0 4px 20px oklch(0.04 0.01 255 / 0.42);
   --shadow-pill: 0 1px 3px oklch(0.05 0.01 255 / 0.36);
   --shadow-float: 0 12px 32px oklch(0.05 0.01 255 / 0.48);
   --focus-ring: 0 0 0 3px oklch(0.70 0.12 252 / 0.30);
@@ -1576,39 +1583,125 @@ button:disabled {
 .history-score.is-pass { color: var(--color-ok); }
 .history-score.is-fail { color: var(--color-err); }
 
-/* Active Exam Desk */
+/* Active Exam Desk — Authentic A4 Printed Paper Sheet */
 .exam-desk {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 280px;
-  gap: 20px;
+  grid-template-columns: minmax(0, 794px) 272px;
+  justify-content: center;
+  gap: 22px;
   align-items: start;
 }
 
 .exam-paper {
-  background: var(--color-surface);
-  border: 1px solid var(--color-border-strong);
-  border-radius: var(--radius-sm);
-  box-shadow: var(--shadow-card);
-  padding: 26px 30px;
+  background: var(--color-a4-sheet);
+  border: 1px solid var(--color-a4-border);
+  border-radius: 2px;
+  box-shadow: var(--shadow-a4);
+  padding: 36px 46px 44px;
   display: flex;
   flex-direction: column;
+  gap: 0;
+  font-family: var(--font-exam);
+  color: var(--color-ink);
+}
+
+.exam-paper .paper-masthead {
+  display: grid;
+  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
   gap: 18px;
+  padding-bottom: 12px;
+  border-bottom: none;
+  text-align: center;
+}
+
+.masthead-rule {
+  width: 68px;
+  height: 1px;
+  background: var(--color-exam-rule);
+  margin: 4px auto;
+}
+
+.exam-paper .masthead-org {
+  font-size: 12.5px;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  color: var(--color-ink);
+}
+
+.exam-paper .masthead-title {
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  color: var(--color-ink);
+}
+
+.exam-paper .masthead-sub {
+  font-size: 12.5px;
+  color: var(--color-ink);
+}
+
+.exam-paper .exam-code-box {
+  margin-top: 6px;
+  padding: 2px 12px;
+  border: 1.5px solid var(--color-exam-rule);
+  font-family: var(--font-exam);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.a4-candidate-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  padding: 10px 0 12px;
+  margin-bottom: 14px;
+  border-top: 1px solid var(--color-exam-rule);
+  border-bottom: 3px double var(--color-exam-rule);
+  font-size: 14px;
+}
+
+.a4-field {
+  flex: 1 1 220px;
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+}
+
+.a4-field-short {
+  flex: 0.65 1 160px;
+}
+
+.a4-dots {
+  flex: 1;
+  border-bottom: 1px dotted var(--color-exam-rule);
+  min-width: 60px;
+  height: 14px;
 }
 
 .exam-paper-bar {
+  font-family: var(--font-sans);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
   flex-wrap: wrap;
   padding-bottom: 12px;
-  border-bottom: 1px solid var(--color-border);
+  margin-bottom: 6px;
+  border-bottom: 1px dashed var(--color-border);
 }
 
 .closed-book-tag {
   font-size: 12px;
   font-weight: 700;
-  color: var(--color-err);
+  color: var(--color-ink-muted);
+}
+
+.paper-bar-right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
 }
 
 .paper-questions {
@@ -1617,16 +1710,11 @@ button:disabled {
 }
 
 .paper-q-item {
-  padding: 18px 0;
-  border-bottom: 1px solid var(--color-border);
+  padding: 12px 0;
   display: flex;
   flex-direction: column;
-  gap: 11px;
+  gap: 7px;
   scroll-margin-top: 84px;
-}
-
-.paper-q-item:last-child {
-  border-bottom: none;
 }
 
 .paper-q-head {
@@ -1637,25 +1725,32 @@ button:disabled {
 }
 
 .paper-q-stem {
-  font-size: 15.5px;
-  font-weight: 600;
-  line-height: 1.56;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.55;
+  color: var(--color-ink);
 }
 
 .paper-q-num {
-  font-weight: 800;
+  font-weight: 700;
   margin-right: 4px;
 }
 
 .flag-btn {
-  border: 1px solid var(--color-border);
+  font-family: var(--font-sans);
+  border: 1px solid transparent;
   background: transparent;
   color: var(--color-ink-soft);
-  padding: 4px 9px;
+  padding: 3px 8px;
   border-radius: var(--radius-pill);
-  font-size: 11.5px;
+  font-size: 11px;
   font-weight: 600;
   flex-shrink: 0;
+}
+
+.flag-btn:hover {
+  border-color: var(--color-border);
+  color: var(--color-ink);
 }
 
 .flag-btn.is-flagged {
@@ -1664,10 +1759,12 @@ button:disabled {
   color: var(--color-warn);
 }
 
+/* Borderless Printed A4 Options (2-Col Paper Flow + Tactile Pencil Circle) */
 .paper-opts {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 8px 14px;
+  gap: 4px 20px;
+  padding-left: 8px;
 }
 
 .paper-opt {
@@ -1676,13 +1773,16 @@ button:disabled {
   white-space: normal;
   display: flex;
   align-items: flex-start;
-  gap: 10px;
-  padding: 9px 11px;
-  border-radius: var(--radius-sm);
-  border: 1px solid var(--color-border);
+  gap: 8px;
+  padding: 5px 8px;
+  border-radius: 6px;
+  border: 1px solid transparent;
   background: transparent;
-  font-size: 14.5px;
+  font-family: var(--font-exam);
+  font-size: 15.5px;
   line-height: 1.48;
+  color: var(--color-ink);
+  transition: background 100ms ease, border-color 100ms ease;
 }
 
 .paper-opt:hover {
@@ -1690,21 +1790,23 @@ button:disabled {
 }
 
 .omr-bubble {
-  width: 24px;
-  height: 24px;
+  width: 22px;
+  height: 22px;
   border-radius: 50%;
-  border: 1.6px solid var(--color-exam-rule);
-  font-family: var(--font-mono);
-  font-size: 12px;
+  border: 1.25px solid var(--color-exam-rule);
+  font-family: var(--font-exam);
+  font-size: 13px;
   font-weight: 700;
   display: grid;
   place-items: center;
   flex-shrink: 0;
+  margin-top: 2px;
+  color: var(--color-ink);
 }
 
 .paper-opt.is-picked {
-  background: var(--color-paper-2);
-  border-color: var(--color-exam-pencil);
+  background: var(--color-paper);
+  border-color: var(--color-border-strong);
 }
 
 .paper-opt.is-picked .omr-bubble {
@@ -1713,11 +1815,50 @@ button:disabled {
   color: var(--color-exam-pencil-ink);
 }
 
+/* Authentic A4 Page Footer Divider & End-of-Exam Signoff */
+.a4-page-break {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin: 18px -12px 14px;
+  padding: 7px 12px;
+  border-top: 1px dashed var(--color-border-strong);
+  border-bottom: 1px dashed var(--color-border-strong);
+  background: var(--color-paper);
+  font-family: var(--font-exam);
+  font-size: 12.5px;
+  color: var(--color-ink-muted);
+}
+
+.a4-exam-end {
+  margin-top: 24px;
+  padding-top: 16px;
+  border-top: 1px solid var(--color-exam-rule);
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-family: var(--font-exam);
+}
+
+.a4-end-mark {
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+.a4-end-note {
+  font-size: 13px;
+  color: var(--color-ink-muted);
+}
+
 .exam-single-nav {
+  font-family: var(--font-sans);
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 10px;
+  margin-top: 14px;
   padding-top: 14px;
   border-top: 1px solid var(--color-border);
 }
@@ -2299,6 +2440,11 @@ button:disabled {
 }
 
 @media print {
+  @page {
+    size: A4;
+    margin: 15mm 16mm;
+  }
+
   .topbar,
   .context-bar,
   .subview-bar,
@@ -2323,5 +2469,16 @@ button:disabled {
     border: none !important;
     box-shadow: none !important;
     padding: 0 !important;
+  }
+
+  .paper-q-item {
+    break-inside: avoid;
+  }
+
+  .a4-page-break {
+    page-break-after: always;
+    break-after: page;
+    background: transparent !important;
+    border-bottom: none !important;
   }
 }

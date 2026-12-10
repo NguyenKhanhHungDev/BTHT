@@ -1401,13 +1401,20 @@
     if (btn) btn.addEventListener("click", startNewExam);
   }
 
-  function renderPaperQuestionBlock(it, idx) {
+  function renderPaperQuestionBlock(it, idx, showPageBreaks) {
     const picked = state.exam.answers[idx] || null;
     const isFlagged = !!state.exam.flagged[idx];
+    const totalPages = Math.ceil(state.exam.items.length / 10);
+    const pageNum = Math.floor(idx / 10) + 1;
+    const isPageEnd = showPageBreaks && (idx + 1) % 10 === 0 && idx < state.exam.items.length - 1;
+    const pageBreakHtml = isPageEnd
+      ? `<div class="a4-page-break"><span>Mã đề thi: ${state.exam.code}</span><span>Trang ${pageNum}/${totalPages}</span></div>`
+      : "";
+
     return `
       <article class="paper-q-item" id="examQ_${idx}" data-exam-q="${idx}">
         <div class="paper-q-head">
-          <div class="paper-q-stem"><span class="paper-q-num">Câu ${it.num}.</span> ${escapeHtml(it.q.q)}</div>
+          <div class="paper-q-stem"><span class="paper-q-num">Câu ${it.num}:</span> ${escapeHtml(it.q.q)}</div>
           <button type="button" class="flag-btn${isFlagged ? " is-flagged" : ""}" data-flag-idx="${idx}">${isFlagged ? "Đã đánh dấu" : "Phân vân"}</button>
         </div>
         <div class="paper-opts">
@@ -1419,6 +1426,7 @@
           `).join("")}
         </div>
       </article>
+      ${pageBreakHtml}
     `;
   }
 
@@ -1427,11 +1435,22 @@
     const answeredCount = Object.keys(state.exam.answers).length;
     const flaggedCount = Object.keys(state.exam.flagged).filter(k => state.exam.flagged[k]).length;
     const isSingle = state.exam.view === "single";
+    const totalPages = Math.ceil(items.length / 10);
     const clockCls = state.exam.remainingSec <= 300 ? " is-danger" : state.exam.remainingSec <= 600 ? " is-warn" : "";
 
     const questionsHtml = isSingle
-      ? renderPaperQuestionBlock(items[state.exam.currentIdx], state.exam.currentIdx)
-      : items.map((it, idx) => renderPaperQuestionBlock(it, idx)).join("");
+      ? renderPaperQuestionBlock(items[state.exam.currentIdx], state.exam.currentIdx, false)
+      : items.map((it, idx) => renderPaperQuestionBlock(it, idx, true)).join("");
+
+    const endOfPaperHtml = !isSingle
+      ? `
+        <div class="a4-exam-end">
+          <span class="a4-end-mark">---------- HẾT ----------</span>
+          <span class="a4-end-note">(Thí sinh không được sử dụng tài liệu. Cán bộ coi thi không giải thích gì thêm.)</span>
+          <span class="a4-end-note">Trang ${totalPages}/${totalPages} — Mã đề thi: ${state.exam.code}</span>
+        </div>
+      `
+      : "";
 
     const singleNavHtml = isSingle
       ? `
@@ -1468,26 +1487,41 @@
 
       <div class="exam-desk">
         <div class="exam-paper" id="examPaperSheet">
-          <div class="paper-masthead">
-            <div class="masthead-col">
-              <span class="masthead-org">Bảo Trì Hệ Thống · Windows Server &amp; AD</span>
-              <span class="masthead-title">Đề thi trắc nghiệm (50 câu)</span>
-            </div>
-            <div class="masthead-col">
-              <span class="masthead-title">Thời gian: 60 phút · Không tài liệu</span>
-              <span class="exam-code-box">MÃ ĐỀ: ${state.exam.code}</span>
+          <div class="exam-paper-bar">
+            <span class="closed-book-tag">Đề giấy A4 · Không sử dụng tài liệu</span>
+            <div class="paper-bar-right">
+              <div class="segmented">
+                <button type="button" class="seg-btn${!isSingle ? " is-active" : ""}" data-exam-view="paper">Tờ đề A4</button>
+                <button type="button" class="seg-btn${isSingle ? " is-active" : ""}" data-exam-view="single">Từng câu 1</button>
+              </div>
+              <button type="button" class="quiet-btn" id="btnPrintA4" title="In hoặc lưu PDF đúng khổ giấy A4">In A4</button>
             </div>
           </div>
 
-          <div class="exam-paper-bar">
-            <span class="closed-book-tag">Phòng thi đóng sách</span>
-            <div class="segmented">
-              <button type="button" class="seg-btn${!isSingle ? " is-active" : ""}" data-exam-view="paper">Tờ đề 50 câu</button>
-              <button type="button" class="seg-btn${isSingle ? " is-active" : ""}" data-exam-view="single">Từng câu 1</button>
+          <div class="paper-masthead">
+            <div class="masthead-col">
+              <span class="masthead-org">KHOA CÔNG NGHỆ THÔNG TIN</span>
+              <span class="masthead-title">BỘ MÔN BẢO TRÌ HỆ THỐNG</span>
+              <span class="masthead-rule" aria-hidden="true"></span>
+              <span class="masthead-title">ĐỀ THI THỬ CHÍNH THỨC</span>
+              <span class="masthead-sub">(Đề thi gồm ${items.length} câu / 0${totalPages} trang)</span>
             </div>
+            <div class="masthead-col">
+              <span class="masthead-title">ĐỀ THI KẾT THÚC HỌC PHẦN</span>
+              <span class="masthead-title">Môn: Windows Server &amp; Active Directory</span>
+              <span class="masthead-sub">Thời gian làm bài: 60 phút (không kể thời gian phát đề)</span>
+              <span class="masthead-sub">(Thí sinh không được sử dụng tài liệu)</span>
+              <span class="exam-code-box">Mã đề thi: ${state.exam.code}</span>
+            </div>
+          </div>
+
+          <div class="a4-candidate-row">
+            <div class="a4-field"><span>Họ và tên thí sinh:</span><span class="a4-dots"></span></div>
+            <div class="a4-field a4-field-short"><span>MSSV / SBD:</span><span class="a4-dots"></span></div>
           </div>
 
           <div class="paper-questions">${questionsHtml}</div>
+          ${endOfPaperHtml}
           ${singleNavHtml}
         </div>
 
@@ -1582,8 +1616,10 @@
 
     const sub = document.getElementById("btnSubmitExam");
     const can = document.getElementById("btnCancelExam");
+    const prt = document.getElementById("btnPrintA4");
     if (sub) sub.addEventListener("click", () => submitExam(false));
     if (can) can.addEventListener("click", cancelActiveExam);
+    if (prt) prt.addEventListener("click", () => window.print());
   }
 
   function renderExamFinished() {
