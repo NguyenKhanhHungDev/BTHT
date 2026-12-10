@@ -2,20 +2,29 @@
   "use strict";
 
   const STORAGE_KEY = "win_ad_study_v3";
+  const STORAGE_KEY_EXAM = "win_ad_exam_active_v1";
   const LEGACY_KEYS = ["win_ad_study_v2", "win_ad_study_v1"];
   const SPRINT_SIZE = 10;
+  const EXAM_TOTAL_QS = 50;
+  const EXAM_DURATION_SEC = 60 * 60;
 
   const TOPICS = window.STUDY_TOPICS || [];
   const ALL_QUESTIONS = window.STUDY_QUESTIONS || [];
   const KNOWLEDGE = window.STUDY_KNOWLEDGE || { globalCheat: {}, topics: {} };
   const TOPIC_MAP = new Map(TOPICS.map(t => [t.id, t]));
+  const QUESTION_MAP = new Map(ALL_QUESTIONS.map(q => [q.id, q]));
 
   const state = {
-    mode: "sprint",        // "guide" | "pairs" | "sprint" | "flashcard" | "list"
-    topicId: 0,            // 0 = all topics, 1..10
-    filter: "all",         // "all" | "unseen" | "learning" | "wrong" | "starred"
+    mode: "sprint",           // "sprint" | "memory" | "guide" | "exam"
+    memorySub: "pairs",       // "pairs" | "flashcard"
+    guideSub: "cheatsheet",   // "cheatsheet" | "list"
+
+    topicId: 0,
+    filter: "all",            // "all" | "unseen" | "learning" | "wrong" | "starred"
     search: "",
     shuffle: false,
+    shuffledOrder: null,
+
     maskPairs: false,
     maskCheat: false,
     revealAllList: true,
@@ -24,9 +33,9 @@
     theme: "light",
     streak: 0,
 
-    // Sprint (10-question micro-rounds with auto re-queue)
+    // Sprint (10-question micro-rounds with auto-requeue)
     roundIdx: 0,
-    sprintQueue: [],       // [{ q, isRequeue, result, choice }]
+    sprintQueue: [],          // [{ q, isRequeue, result, choice }]
     sprintPos: 0,
     sprintDone: false,
 
@@ -37,68 +46,78 @@
     // Persisted mastery: { [id]: -1 (wrong) | 1 (learning 1x) | 2 (solid 2x+) }
     mastery: {},
     starred: {},
-    shuffledOrder: null
+    examHistory: [],
+
+    // Mock Exam (50 questions / 60 min closed-book paper)
+    exam: {
+      phase: "idle",          // "idle" | "active" | "finished"
+      sampling: "stratified", // "stratified" | "pure"
+      shuffleOpts: true,
+      view: "paper",          // "paper" | "single"
+      reviewFilter: "all",
+      code: 101,
+      items: [],
+      answers: {},
+      flagged: {},
+      currentIdx: 0,
+      startedAt: 0,
+      endsAt: 0,
+      remainingSec: EXAM_DURATION_SEC,
+      elapsedSec: 0,
+      timerId: null,
+      omrOpen: false
+    }
   };
 
   // DOM Cache
   const el = {
-    topicList: document.getElementById("topicList"),
+    workspace: document.getElementById("workspace"),
     modeTabs: document.querySelectorAll(".mode-tab"),
-    stageToolbar: document.getElementById("stageToolbar"),
-    filterChips: document.querySelectorAll("[data-filter]"),
-    searchInput: document.getElementById("searchInput"),
-    btnShuffle: document.getElementById("btnShuffle"),
+    btnOpenMap: document.getElementById("btnOpenMap"),
+    btnCloseMap: document.getElementById("btnCloseMap"),
     btnToggleSound: document.getElementById("btnToggleSound"),
     soundIcon: document.getElementById("soundIcon"),
     btnToggleTheme: document.getElementById("btnToggleTheme"),
     themeIcon: document.getElementById("themeIcon"),
-    btnOpenMap: document.getElementById("btnOpenMap"),
-    btnCloseMap: document.getElementById("btnCloseMap"),
-    btnResetProgress: document.getElementById("btnResetProgress"),
     mapBackdrop: document.getElementById("mapBackdrop"),
     mapGrid: document.getElementById("mapGrid"),
 
-    // Tri-segment Mastery Progress & Stats
     progressTrack: document.getElementById("progressTrack"),
     progressSolid: document.getElementById("progressSolid"),
     progressLearning: document.getElementById("progressLearning"),
     progressWrong: document.getElementById("progressWrong"),
-    statSolid: document.getElementById("statSolid"),
-    statLearn: document.getElementById("statLearn"),
-    statWrong: document.getElementById("statWrong"),
-    statStreak: document.getElementById("statStreak"),
-    statStarInline: document.getElementById("statStarInline"),
+    progressSummary: document.getElementById("progressSummary"),
 
-    // Topic 30s Banner
+    contextBar: document.getElementById("contextBar"),
+    topicSelect: document.getElementById("topicSelect"),
+    filterSelectWrap: document.getElementById("filterSelectWrap"),
+    filterSelect: document.getElementById("filterSelect"),
+    btnShuffle: document.getElementById("btnShuffle"),
+    searchWrap: document.getElementById("searchWrap"),
+    searchInput: document.getElementById("searchInput"),
+    btnResetProgress: document.getElementById("btnResetProgress"),
+
+    subviewBar: document.getElementById("subviewBar"),
+    subviewSegmented: document.getElementById("subviewSegmented"),
+    subviewRight: document.getElementById("subviewRight"),
+
     primeBanner: document.getElementById("primeBanner"),
-    primeBadge: document.getElementById("primeBadge"),
     primeTitle: document.getElementById("primeTitle"),
     primeText: document.getElementById("primeText"),
     btnOpenTopicGuide: document.getElementById("btnOpenTopicGuide"),
 
-    // Empty State
     emptyState: document.getElementById("emptyState"),
     emptyTitle: document.getElementById("emptyTitle"),
     emptyDesc: document.getElementById("emptyDesc"),
     btnClearFilter: document.getElementById("btnClearFilter"),
 
-    // Mode 0: Guide & Traps
-    guideStage: document.getElementById("guideStage"),
-
-    // Mode 1: Memory Pairs
-    pairsStage: document.getElementById("pairsStage"),
-    pairsSummary: document.getElementById("pairsSummary"),
-    btnToggleMaskPairs: document.getElementById("btnToggleMaskPairs"),
-    pairsGrid: document.getElementById("pairsGrid"),
-
-    // Mode 2: Sprint 10 Questions
+    // Sprint
     sprintStage: document.getElementById("sprintStage"),
     btnPrevRound: document.getElementById("btnPrevRound"),
     btnNextRound: document.getElementById("btnNextRound"),
     sprintRoundLabel: document.getElementById("sprintRoundLabel"),
     sprintDots: document.getElementById("sprintDots"),
     quizCard: document.getElementById("quizCard"),
-    quizAccentStrip: document.getElementById("quizAccentStrip"),
     quizCounter: document.getElementById("quizCounter"),
     quizTopicTag: document.getElementById("quizTopicTag"),
     quizMasteryBadge: document.getElementById("quizMasteryBadge"),
@@ -116,7 +135,6 @@
     btnPrevQuiz: document.getElementById("btnPrevQuiz"),
     btnPeekAnswer: document.getElementById("btnPeekAnswer"),
     btnNextQuiz: document.getElementById("btnNextQuiz"),
-
     sprintSummary: document.getElementById("sprintSummary"),
     summaryTitle: document.getElementById("summaryTitle"),
     summarySub: document.getElementById("summarySub"),
@@ -127,7 +145,9 @@
     btnRetryRound: document.getElementById("btnRetryRound"),
     btnGoNextRound: document.getElementById("btnGoNextRound"),
 
-    // Mode 3: Flashcard
+    // Memory: Pairs & Flashcard
+    pairsStage: document.getElementById("pairsStage"),
+    pairsGrid: document.getElementById("pairsGrid"),
     flashStage: document.getElementById("flashStage"),
     flashCounter: document.getElementById("flashCounter"),
     flashTopicTag: document.getElementById("flashTopicTag"),
@@ -149,14 +169,18 @@
     btnFlashHard: document.getElementById("btnFlashHard"),
     btnFlashGood: document.getElementById("btnFlashGood"),
 
-    // Mode 4: List
+    // Guide & List
+    guideStage: document.getElementById("guideStage"),
     listStage: document.getElementById("listStage"),
-    listSummary: document.getElementById("listSummary"),
-    btnToggleRevealAll: document.getElementById("btnToggleRevealAll"),
-    studyList: document.getElementById("studyList")
+    studyList: document.getElementById("studyList"),
+
+    // Exam
+    examStage: document.getElementById("examStage")
   };
 
-  // --- Persistence (seamlessly migrates v1/v2 status into 3-tier mastery) ---
+  // ==========================================
+  // PERSISTENCE
+  // ==========================================
   function loadState() {
     try {
       let raw = localStorage.getItem(STORAGE_KEY);
@@ -167,6 +191,7 @@
         if (saved.theme === "dark" || saved.theme === "light") state.theme = saved.theme;
         if (typeof saved.streak === "number") state.streak = saved.streak;
         if (typeof saved.soundOn === "boolean") state.soundOn = saved.soundOn;
+        if (Array.isArray(saved.examHistory)) state.examHistory = saved.examHistory.slice(0, 10);
         return;
       }
       for (const k of LEGACY_KEYS) {
@@ -195,7 +220,8 @@
         starred: state.starred,
         theme: state.theme,
         streak: state.streak,
-        soundOn: state.soundOn
+        soundOn: state.soundOn,
+        examHistory: state.examHistory.slice(0, 10)
       }));
     } catch (_) {}
   }
@@ -206,88 +232,69 @@
 
   function promoteMastery(id) {
     const cur = getMastery(id);
-    if (cur <= 0) state.mastery[id] = 1;
-    else state.mastery[id] = 2;
+    state.mastery[id] = cur >= 1 ? 2 : 1;
   }
 
-  function renderMasteryPill(pillEl, id) {
+  function renderMasteryText(node, id) {
     const lv = getMastery(id);
-    pillEl.className = "mastery-pill";
-    if (lv >= 2) {
-      pillEl.classList.add("lv-solid");
-      pillEl.textContent = "✓ Thuộc chắc";
-    } else if (lv === 1) {
-      pillEl.classList.add("lv-learn");
-      pillEl.textContent = "🌱 Đang nhớ (1/2)";
-    } else if (lv === -1) {
-      pillEl.classList.add("lv-wrong");
-      pillEl.textContent = "🔁 Cần nhồi";
-    } else {
-      pillEl.textContent = "Mới";
-    }
+    node.className = "meta-state";
+    if (lv >= 2) { node.classList.add("lv-solid"); node.textContent = "Thuộc chắc"; }
+    else if (lv === 1) { node.classList.add("lv-learn"); node.textContent = "Đang nhớ 1/2"; }
+    else if (lv === -1) { node.classList.add("lv-wrong"); node.textContent = "Cần nhồi"; }
+    else { node.textContent = "Mới"; }
   }
 
-  // --- Web Audio Gentle Chimes ---
+  // ==========================================
+  // AUDIO & VIETNAMESE VOICE
+  // ==========================================
   let audioCtx = null;
+
   function playTone(type) {
     if (!state.soundOn) return;
     try {
-      const Ctx = window.AudioContext || window.webkitAudioContext;
-      if (!Ctx) return;
-      if (!audioCtx) audioCtx = new Ctx();
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audioCtx) audioCtx = new AC();
       if (audioCtx.state === "suspended") audioCtx.resume();
       const now = audioCtx.currentTime;
-
-      const beep = (freq, start, dur, vol = 0.075, wave = "sine") => {
+      const note = (freq, start, dur, vol, wave = "sine") => {
         const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
+        const g = audioCtx.createGain();
         osc.type = wave;
         osc.frequency.setValueAtTime(freq, start);
-        gain.gain.setValueAtTime(0.001, start);
-        gain.gain.exponentialRampToValueAtTime(vol, start + 0.015);
-        gain.gain.exponentialRampToValueAtTime(0.0001, start + dur);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
+        g.gain.setValueAtTime(0.0001, start);
+        g.gain.exponentialRampToValueAtTime(vol, start + 0.015);
+        g.gain.exponentialRampToValueAtTime(0.0001, start + dur);
+        osc.connect(g);
+        g.connect(audioCtx.destination);
         osc.start(start);
         osc.stop(start + dur + 0.02);
       };
-
-      if (type === "ok") {
-        beep(523.25, now, 0.12, 0.07);
-        beep(659.25, now + 0.08, 0.18, 0.08);
-      } else if (type === "wrong") {
-        beep(220, now, 0.16, 0.065, "triangle");
-        beep(185, now + 0.1, 0.2, 0.055, "triangle");
-      } else if (type === "win") {
-        beep(523.25, now, 0.12, 0.07);
-        beep(659.25, now + 0.1, 0.12, 0.07);
-        beep(783.99, now + 0.2, 0.26, 0.085);
-      }
-    } catch (_) {}
-  }
-
-  // --- Vietnamese Voice Read-Aloud ---
-  function speakText(text) {
-    if (!("speechSynthesis" in window)) return;
-    try {
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = "vi-VN";
-      utter.rate = 1.03;
-      window.speechSynthesis.speak(utter);
+      if (type === "ok") { note(587.33, now, 0.12, 0.07); note(880, now + 0.07, 0.16, 0.08); }
+      else if (type === "wrong") { note(220, now, 0.15, 0.07, "triangle"); note(185, now + 0.08, 0.18, 0.06, "triangle"); }
+      else if (type === "win") { note(523.25, now, 0.12, 0.07); note(659.25, now + 0.09, 0.12, 0.07); note(783.99, now + 0.18, 0.24, 0.09); }
     } catch (_) {}
   }
 
   function speakItem(item, includeAnswer) {
-    if (!item) return;
-    if (includeAnswer) {
-      speakText(`${item.cue}. Chốt đáp án: ${item.anchor}. Mẹo nhớ: ${item.tip}`);
-    } else {
-      speakText(item.q);
-    }
+    if (!item || !("speechSynthesis" in window)) return;
+    try {
+      window.speechSynthesis.cancel();
+      const text = includeAnswer
+        ? `${item.cue}. Đáp án: ${item.anchor}. Mẹo nhớ: ${item.tip}`
+        : `Câu ${item.id}. ${item.q}`;
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = "vi-VN";
+      u.rate = 1.02;
+      const vi = window.speechSynthesis.getVoices().find(v => v.lang && v.lang.toLowerCase().startsWith("vi"));
+      if (vi) u.voice = vi;
+      window.speechSynthesis.speak(u);
+    } catch (_) {}
   }
 
-  // --- Safe HTML + Fluorescent Cue Highlighter + Technical Keyword Pills ---
+  // ==========================================
+  // SAFE TEXT & SUBTLE HIGHLIGHTING
+  // ==========================================
   function escapeHtml(str) {
     return String(str)
       .replace(/&/g, "&amp;")
@@ -317,18 +324,33 @@
   }
 
   function renderQuestionHtml(item) {
-    const q = item.q;
-    const hl = item.hl || "";
-    if (!hl) return highlightKw(q);
-    const idx = q.toLowerCase().indexOf(hl.toLowerCase());
-    if (idx === -1) return highlightKw(q);
-    const before = q.slice(0, idx);
-    const match = q.slice(idx, idx + hl.length);
-    const after = q.slice(idx + hl.length);
-    return `${highlightKw(before)}<mark class="cue-mark">${escapeHtml(match)}</mark>${highlightKw(after)}`;
+    const raw = String(item.q || "");
+    const hl = String(item.hl || "").trim();
+    if (!hl) return escapeHtml(raw);
+    const idx = raw.toLowerCase().indexOf(hl.toLowerCase());
+    if (idx === -1) return escapeHtml(raw);
+    const before = raw.slice(0, idx);
+    const match = raw.slice(idx, idx + hl.length);
+    const after = raw.slice(idx + hl.length);
+    return `${escapeHtml(before)}<mark class="cue-mark">${escapeHtml(match)}</mark>${escapeHtml(after)}`;
   }
 
-  // --- Filtered Deck & Sprint Round Builder ---
+  // ==========================================
+  // DECK FILTERING & SPRINT QUEUE
+  // ==========================================
+  function shuffleArray(arr) {
+    const copy = [...arr];
+    for (let i = copy.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [copy[i], copy[j]] = [copy[j], copy[i]];
+    }
+    return copy;
+  }
+
+  function makeShuffledOrder() {
+    state.shuffledOrder = shuffleArray(ALL_QUESTIONS.map(q => q.id));
+  }
+
   function getFilteredQuestions() {
     const qLower = state.search.trim().toLowerCase();
     let list = ALL_QUESTIONS.filter(item => {
@@ -340,7 +362,7 @@
       if (state.filter === "starred" && !state.starred[item.id]) return false;
       if (qLower) {
         const hay = [
-          String(item.id), item.q, item.cue, item.anchor,
+          String(item.id), item.q, item.cue || "", item.anchor || "",
           item.opts.A, item.opts.B, item.opts.C, item.opts.D,
           item.explain, item.tip
         ].join(" ").toLowerCase();
@@ -356,48 +378,36 @@
     return list;
   }
 
-  function makeShuffledOrder() {
-    const ids = ALL_QUESTIONS.map(q => q.id);
-    for (let i = ids.length - 1; i > 0; i--) {
-      const j = Math.floor(Math.random() * (i + 1));
-      [ids[i], ids[j]] = [ids[j], ids[i]];
-    }
-    state.shuffledOrder = ids;
-  }
-
   function getTotalRounds(deck) {
     return Math.max(1, Math.ceil(deck.length / SPRINT_SIZE));
   }
 
-  function buildSprintRound(deck, roundIdx, startAtQuestionId = null) {
+  function buildSprintRound(deck, roundIdx) {
     const totalRounds = getTotalRounds(deck);
     state.roundIdx = Math.max(0, Math.min(totalRounds - 1, roundIdx));
-    const slice = deck.slice(state.roundIdx * SPRINT_SIZE, (state.roundIdx + 1) * SPRINT_SIZE);
+    const start = state.roundIdx * SPRINT_SIZE;
+    const slice = deck.slice(start, start + SPRINT_SIZE);
     state.sprintQueue = slice.map(q => ({ q, isRequeue: false, result: null, choice: null }));
+    state.sprintPos = 0;
     state.sprintDone = false;
-    if (startAtQuestionId !== null) {
-      const pos = state.sprintQueue.findIndex(e => e.q.id === startAtQuestionId);
-      state.sprintPos = pos >= 0 ? pos : 0;
-    } else {
-      state.sprintPos = 0;
-    }
   }
 
-  // --- Theme & Sound ---
+  // ==========================================
+  // THEME, SOUND & TOP PROGRESS
+  // ==========================================
   function applyTheme() {
     document.documentElement.setAttribute("data-theme", state.theme);
-    el.themeIcon.textContent = state.theme === "dark" ? "☀️" : "🌙";
+    el.themeIcon.textContent = state.theme === "dark" ? "☀" : "☾";
     const metaTheme = document.getElementById("metaThemeColor");
-    if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#1b1f27" : "#faf6ee");
+    if (metaTheme) metaTheme.setAttribute("content", state.theme === "dark" ? "#1d2026" : "#f9f7f2");
   }
 
   function applySoundUI() {
-    el.soundIcon.textContent = state.soundOn ? "🔔" : "🔕";
+    el.soundIcon.textContent = state.soundOn ? "♪" : "✕";
     el.btnToggleSound.classList.toggle("is-on", state.soundOn);
   }
 
-  // --- Stats, Progress Bar & Topic Rail ---
-  function renderStats() {
+  function renderTopStats() {
     let solid = 0, learn = 0, wrong = 0, star = 0;
     for (const q of ALL_QUESTIONS) {
       const lv = getMastery(q.id);
@@ -406,401 +416,196 @@
       else if (lv === -1) wrong++;
       if (state.starred[q.id]) star++;
     }
-
-    el.statSolid.textContent = solid;
-    el.statLearn.textContent = learn;
-    el.statWrong.textContent = wrong;
-    el.statStreak.textContent = state.streak;
-    el.statStarInline.textContent = `${star} ★`;
-
     const total = ALL_QUESTIONS.length || 1;
     el.progressSolid.style.width = `${(solid / total) * 100}%`;
     el.progressLearning.style.width = `${(learn / total) * 100}%`;
     el.progressWrong.style.width = `${(wrong / total) * 100}%`;
     el.progressTrack.setAttribute("aria-valuenow", String(solid + learn));
-  }
 
-  function renderTopics() {
-    const frag = document.createDocumentFragment();
-    const allDone = ALL_QUESTIONS.filter(q => getMastery(q.id) >= 1).length;
+    el.progressSummary.textContent = wrong > 0
+      ? `${solid + learn}/${total} · ${wrong} sai`
+      : `${solid + learn}/${total}`;
 
-    const allBtn = document.createElement("button");
-    allBtn.className = `topic-item${state.topicId === 0 ? " is-active" : ""}${allDone === ALL_QUESTIONS.length ? " is-done" : ""}`;
-    allBtn.innerHTML = `
-      <span class="topic-icon">📚</span>
-      <span class="topic-item-text">
-        <span class="topic-item-title">Tất cả 10 chủ đề</span>
-        <span class="topic-item-sub">250 câu · Bảng tổng hợp</span>
-      </span>
-      <span class="topic-item-count">${allDone}/${ALL_QUESTIONS.length}</span>
-    `;
-    allBtn.addEventListener("click", () => selectTopic(0));
-    frag.appendChild(allBtn);
-
+    // Populate clean Topic Dropdown options
+    const curTopic = String(state.topicId);
+    const opts = [
+      `<option value="0">Tất cả 10 chủ đề (${solid + learn}/${total})</option>`
+    ];
     for (const t of TOPICS) {
       const qs = ALL_QUESTIONS.filter(q => q.topic === t.id);
       const done = qs.filter(q => getMastery(q.id) >= 1).length;
-      const btn = document.createElement("button");
-      btn.className = `topic-item accent-${t.accent}${state.topicId === t.id ? " is-active" : ""}${done === qs.length ? " is-done" : ""}`;
-      btn.innerHTML = `
-        <span class="topic-icon">${t.icon}</span>
-        <span class="topic-item-text">
-          <span class="topic-item-title">${t.id}. ${escapeHtml(t.short)}</span>
-          <span class="topic-item-sub">Câu ${t.range}</span>
-        </span>
-        <span class="topic-item-count">${done}/${qs.length}</span>
-      `;
-      btn.addEventListener("click", () => selectTopic(t.id));
-      frag.appendChild(btn);
+      opts.push(`<option value="${t.id}">CĐ ${t.id}: ${escapeHtml(t.short)} (${done}/${qs.length})</option>`);
     }
+    el.topicSelect.innerHTML = opts.join("");
+    el.topicSelect.value = curTopic;
 
-    el.topicList.innerHTML = "";
-    el.topicList.appendChild(frag);
+    // Update filter labels with live counts
+    const unseen = total - solid - learn - wrong;
+    el.filterSelect.innerHTML = `
+      <option value="all">Tất cả</option>
+      <option value="unseen">Chưa học (${unseen})</option>
+      <option value="learning">Đang nhớ (${learn})</option>
+      <option value="wrong">Cần nhồi (${wrong})</option>
+      <option value="starred">Đã lưu ★ (${star})</option>
+    `;
+    el.filterSelect.value = state.filter;
   }
 
   function renderPrimeBanner() {
-    if (state.topicId === 0 || state.mode === "guide") {
+    const show = state.topicId !== 0 && state.mode !== "exam" && !(state.mode === "guide" && state.guideSub === "cheatsheet");
+    if (!show) {
       el.primeBanner.hidden = true;
       return;
     }
     const t = TOPIC_MAP.get(state.topicId);
     if (!t) return;
     el.primeBanner.hidden = false;
-    el.primeBanner.className = `prime-banner accent-${t.accent}`;
-    el.primeBadge.textContent = `${t.icon} Neo 30s`;
-    el.primeTitle.textContent = `${t.name} (Câu ${t.range})`;
+    el.primeTitle.textContent = `Tóm tắt 30s · CĐ ${t.id}: ${t.name}`;
     el.primeText.innerHTML = highlightKw(t.summary);
   }
 
-  // --- Main Render Coordinator ---
+  function renderSubviewBar() {
+    if (state.mode === "memory") {
+      el.subviewBar.hidden = false;
+      el.subviewSegmented.innerHTML = `
+        <button type="button" class="seg-btn${state.memorySub === "pairs" ? " is-active" : ""}" data-sub="pairs">Khóa nhớ (Hỏi → Chốt)</button>
+        <button type="button" class="seg-btn${state.memorySub === "flashcard" ? " is-active" : ""}" data-sub="flashcard">Lật thẻ Flashcard</button>
+      `;
+      el.subviewRight.innerHTML = state.memorySub === "pairs"
+        ? `<button type="button" class="quiet-btn" id="btnToggleMaskPairs">${state.maskPairs ? "Hiện vế phải" : "Che vế phải để tự nhẩm"}</button>`
+        : "";
+
+      el.subviewSegmented.querySelectorAll("[data-sub]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.memorySub = btn.dataset.sub;
+          state.flipped = false;
+          render();
+        });
+      });
+      const btnMask = document.getElementById("btnToggleMaskPairs");
+      if (btnMask) btnMask.addEventListener("click", () => { state.maskPairs = !state.maskPairs; render(); });
+    } else if (state.mode === "guide") {
+      el.subviewBar.hidden = false;
+      el.subviewSegmented.innerHTML = `
+        <button type="button" class="seg-btn${state.guideSub === "cheatsheet" ? " is-active" : ""}" data-sub="cheatsheet">Tóm tắt &amp; Bẫy hay sai</button>
+        <button type="button" class="seg-btn${state.guideSub === "list" ? " is-active" : ""}" data-sub="list">Tra cứu 250 câu</button>
+      `;
+      el.subviewRight.innerHTML = state.guideSub === "cheatsheet" && state.topicId === 0
+        ? `<button type="button" class="quiet-btn" id="btnMaskCheat">${state.maskCheat ? "Hiện lại số & lệnh" : "Che số & lệnh để tự dò"}</button>`
+        : state.guideSub === "list"
+          ? `<button type="button" class="quiet-btn" id="btnToggleRevealAll">${state.revealAllList ? "Ẩn đáp án để tự dò" : "Hiện toàn bộ đáp án"}</button>`
+          : "";
+
+      el.subviewSegmented.querySelectorAll("[data-sub]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          state.guideSub = btn.dataset.sub;
+          render();
+        });
+      });
+      const btnCheat = document.getElementById("btnMaskCheat");
+      if (btnCheat) btnCheat.addEventListener("click", () => { state.maskCheat = !state.maskCheat; render(); });
+      const btnRev = document.getElementById("btnToggleRevealAll");
+      if (btnRev) btnRev.addEventListener("click", () => { state.revealAllList = !state.revealAllList; render(); });
+    } else {
+      el.subviewBar.hidden = true;
+    }
+  }
+
+  // ==========================================
+  // MASTER RENDER COORDINATOR
+  // ==========================================
   function render() {
-    renderStats();
-    renderTopics();
+    renderTopStats();
     renderPrimeBanner();
+    renderSubviewBar();
 
     el.modeTabs.forEach(tab => {
       const active = tab.dataset.mode === state.mode;
       tab.classList.toggle("is-active", active);
       tab.setAttribute("aria-selected", String(active));
     });
-    el.filterChips.forEach(chip => {
-      chip.classList.toggle("is-active", chip.dataset.filter === state.filter);
-    });
     el.btnShuffle.classList.toggle("is-active", state.shuffle);
 
-    // Guide mode doesn't need filter/search bar or empty state
-    const isGuide = state.mode === "guide";
-    el.stageToolbar.hidden = isGuide;
+    const isExam = state.mode === "exam";
+    const isExamActive = isExam && state.exam.phase === "active";
+    const isCheatsheet = state.mode === "guide" && state.guideSub === "cheatsheet";
 
-    if (isGuide) {
-      el.emptyState.hidden = true;
+    el.workspace.classList.toggle("is-exam-desk", isExam);
+    if (document.body && document.body.classList) {
+      document.body.classList.toggle("is-exam-active", isExamActive);
+    }
+    el.contextBar.hidden = isExam;
+    el.btnOpenMap.hidden = isExamActive;
+    el.filterSelectWrap.hidden = isCheatsheet;
+    el.btnShuffle.hidden = isCheatsheet;
+    el.searchWrap.hidden = isCheatsheet;
+
+    el.emptyState.hidden = true;
+    el.sprintStage.hidden = true;
+    el.pairsStage.hidden = true;
+    el.flashStage.hidden = true;
+    el.guideStage.hidden = true;
+    el.listStage.hidden = true;
+    el.examStage.hidden = true;
+
+    if (isExam) {
+      el.examStage.hidden = false;
+      renderExam();
+      return;
+    }
+
+    if (isCheatsheet) {
       el.guideStage.hidden = false;
-      el.pairsStage.hidden = true;
-      el.sprintStage.hidden = true;
-      el.flashStage.hidden = true;
-      el.listStage.hidden = true;
       renderGuide();
       return;
     }
 
-    el.guideStage.hidden = true;
     const deck = getFilteredQuestions();
-
-    if (deck.length === 0) {
+    if (!deck.length) {
       el.emptyState.hidden = false;
-      el.pairsStage.hidden = true;
-      el.sprintStage.hidden = true;
-      el.flashStage.hidden = true;
-      el.listStage.hidden = true;
-
       if (state.filter === "wrong") {
-        el.emptyTitle.textContent = "Tuyệt vời! Bạn không có câu nào cần nhồi.";
-        el.emptyDesc.textContent = "Chuyển về 'Tất cả' hoặc 'Chưa học' để chinh phục các chặng mới.";
-      } else if (state.filter === "learning") {
-        el.emptyTitle.textContent = "Chưa có câu nào ở mức 'Đang nhớ (1/2)'.";
-        el.emptyDesc.textContent = "Mỗi câu làm đúng lần đầu sẽ vào đây để bạn ôn thêm 1 lần thành 'Thuộc chắc'.";
+        el.emptyTitle.textContent = "Không còn câu nào cần nhồi lại";
+        el.emptyDesc.textContent = "Chuyển sang 'Đang nhớ' hoặc 'Tất cả' để tiếp tục.";
       } else if (state.filter === "starred") {
-        el.emptyTitle.textContent = "Chưa có câu nào được đánh dấu sao ★";
-        el.emptyDesc.textContent = "Bấm ☆ (hoặc phím S) ở câu hay nhầm để gom vào đây ôn riêng.";
-      } else if (state.filter === "unseen") {
-        el.emptyTitle.textContent = "Bạn đã chạm qua toàn bộ câu trong mục này!";
-        el.emptyDesc.textContent = "Chọn chủ đề khác hoặc chuyển sang 'Tất cả' để ôn chốt điểm 10.";
+        el.emptyTitle.textContent = "Chưa có câu nào được lưu sao ★";
+        el.emptyDesc.textContent = "Bấm ☆ ở những câu hay nhầm để gom vào đây ôn riêng.";
       } else {
         el.emptyTitle.textContent = "Không tìm thấy câu hỏi phù hợp";
-        el.emptyDesc.textContent = "Thử từ khóa ngắn hơn: 445, FSMO, SID, SAM, SYSVOL.";
+        el.emptyDesc.textContent = "Thử bỏ lọc hoặc nhập từ khóa ngắn hơn (445, FSMO, SAM, SYSVOL).";
       }
       return;
     }
 
-    el.emptyState.hidden = true;
-    el.pairsStage.hidden = state.mode !== "pairs";
-    el.sprintStage.hidden = state.mode !== "sprint";
-    el.flashStage.hidden = state.mode !== "flashcard";
-    el.listStage.hidden = state.mode !== "list";
-
-    if (state.mode === "pairs") renderPairs(deck);
-    else if (state.mode === "sprint") renderSprint(deck);
-    else if (state.mode === "flashcard") renderFlashcard(deck);
-    else renderList(deck);
-  }
-
-  // ==========================================
-  // MODE 0: SỔ TAY & BẪY HAY SAI (GUIDE)
-  // ==========================================
-  function renderGuide() {
-    if (state.topicId === 0) {
-      const gc = KNOWLEDGE.globalCheat || {};
-      const trapsHtml = (gc.traps || []).map(tr => `
-        <div class="contrast-card">
-          <div class="contrast-title">⚠️ ${escapeHtml(tr.title)}</div>
-          <div class="contrast-split">
-            <div class="contrast-side side-a">
-              <strong>${highlightKw(tr.leftLabel)}</strong>
-              <span>${highlightKw(tr.leftText)}</span>
-            </div>
-            <div class="contrast-vs">≠</div>
-            <div class="contrast-side side-b">
-              <strong>${highlightKw(tr.rightLabel)}</strong>
-              <span>${highlightKw(tr.rightText)}</span>
-            </div>
-          </div>
-        </div>
-      `).join("");
-
-      const numbersHtml = (gc.goldenNumbers || []).map(n => `
-        <div class="num-tile" role="button" tabindex="0" title="Chạm để che/hiện khi tự dò">
-          <div class="num-val">${escapeHtml(n.value)}</div>
-          <div class="num-label">${escapeHtml(n.label)}</div>
-          <div class="num-sub">${highlightKw(n.sub)}</div>
-        </div>
-      `).join("");
-
-      const cmdsHtml = (gc.commands || []).map(c => `
-        <div class="cmd-row" role="button" tabindex="0" title="Chạm để che/hiện công dụng">
-          <code class="cmd-code">${escapeHtml(c.cmd)}</code>
-          <span class="cmd-desc">${highlightKw(c.desc)}</span>
-        </div>
-      `).join("");
-
-      const pathsHtml = (gc.paths || []).map(p => `
-        <div class="fact-row">
-          <span class="fact-k">${escapeHtml(p.name)}</span>
-          <span class="fact-v">${highlightKw(p.path)} — ${highlightKw(p.note)}</span>
-        </div>
-      `).join("");
-
-      el.guideStage.innerHTML = `
-        <div class="guide-hero">
-          <div class="guide-hero-text">
-            <span class="guide-eyebrow">🗺️ BẢN ĐỒ GHI NHỚ TỔNG HỢP · 250 CÂU</span>
-            <h2>8 Cặp bẫy hay nhầm, 9 Con số vàng &amp; 11 Lệnh phải thuộc</h2>
-            <p>Đọc lướt bảng đối chiếu này trước khi luyện trắc nghiệm giúp não gắn "mỏ neo" — gặp câu hỏi là bật ra ngay đáp án. Chọn từng chủ đề (1–10) ở cột trái để xem sơ đồ riêng của từng bài.</p>
-          </div>
-          <div class="guide-hero-actions">
-            <button class="secondary-btn" id="btnMaskCheat">${state.maskCheat ? "👁 Hiện toàn bộ số & lệnh" : "🙈 Che số & lệnh để tự dò"}</button>
-            <button class="primary-btn" id="btnGuideToSprint">⚡ Vào luyện 10 câu →</button>
-          </div>
-        </div>
-
-        <section class="guide-card">
-          <div class="guide-card-head">
-            <h3>⚔️ 8 Cặp bẫy kinh điển cực dễ nhầm (A ≠ B)</h3>
-          </div>
-          <div class="contrast-grid">${trapsHtml}</div>
-        </section>
-
-        <section class="guide-card${state.maskCheat ? " is-cheat-masked" : ""}" id="cheatNumbersCard">
-          <div class="guide-card-head">
-            <h3>🔢 9 Con số &amp; Cổng mạng "Vàng"</h3>
-          </div>
-          <div class="numbers-grid">${numbersHtml}</div>
-        </section>
-
-        <section class="guide-card${state.maskCheat ? " is-cheat-masked" : ""}" id="cheatCmdsCard">
-          <div class="guide-card-head">
-            <h3>⌨️ 11 Lệnh Run / CMD xuất hiện liên tục trong đề</h3>
-          </div>
-          <div class="cmd-list">${cmdsHtml}</div>
-        </section>
-
-        <section class="guide-card">
-          <div class="guide-card-head">
-            <h3>📁 4 Đường dẫn hệ thống sống còn</h3>
-          </div>
-          <div class="facts-grid">${pathsHtml}</div>
-        </section>
-      `;
-
-      el.guideStage.querySelector("#btnMaskCheat").addEventListener("click", () => {
-        state.maskCheat = !state.maskCheat;
-        renderGuide();
-      });
-      el.guideStage.querySelector("#btnGuideToSprint").addEventListener("click", () => {
-        state.mode = "sprint";
-        render();
-      });
-      el.guideStage.querySelectorAll(".cmd-row, .num-tile").forEach(node => {
-        node.addEventListener("click", () => node.classList.toggle("is-revealed"));
-      });
-      return;
-    }
-
-    // Specific topic guide (1..10)
-    const t = TOPIC_MAP.get(state.topicId);
-    const tk = KNOWLEDGE.topics?.[state.topicId];
-    if (!t || !tk) return;
-
-    const analogyHtml = (tk.analogyBullets || []).map(b => `
-      <div class="analogy-item">
-        <span class="analogy-key">${escapeHtml(b.key)}</span>
-        <p>${highlightKw(b.text)}</p>
-      </div>
-    `).join("");
-
-    const flowHtml = (tk.flowSteps || []).map((step, i) => `
-      <div class="flow-step">${highlightKw(step)}</div>
-      ${i < tk.flowSteps.length - 1 ? '<span class="flow-arrow" aria-hidden="true">➔</span>' : ""}
-    `).join("");
-
-    const factsHtml = (tk.facts || []).map(f => `
-      <div class="fact-row">
-        <span class="fact-k">${escapeHtml(f.k)}</span>
-        <span class="fact-v">${highlightKw(f.v)}</span>
-      </div>
-    `).join("");
-
-    const trapsHtml = (tk.traps || []).map(tr => `<li>${highlightKw(tr)}</li>`).join("");
-
-    el.guideStage.innerHTML = `
-      <div class="guide-hero accent-${t.accent}">
-        <div class="guide-hero-text">
-          <span class="guide-eyebrow">${t.icon} CHỦ ĐỀ ${t.id} · CÂU ${t.range}</span>
-          <h2>${escapeHtml(t.name)}</h2>
-          <p>${highlightKw(t.summary)}</p>
-        </div>
-        <div class="guide-hero-actions">
-          <button class="secondary-btn" id="btnTopicToPairs">🧠 Nạp Khóa nhớ</button>
-          <button class="primary-btn" id="btnTopicToSprint">⚡ Luyện 10 câu chủ đề này →</button>
-        </div>
-      </div>
-
-      <section class="guide-card accent-${t.accent}">
-        <h3>💡 ${escapeHtml(tk.analogyTitle)}</h3>
-        <div class="analogy-list">${analogyHtml}</div>
-      </section>
-
-      <section class="guide-card accent-${t.accent}">
-        <h3>🧭 ${escapeHtml(tk.flowTitle)}</h3>
-        <div class="flow-track">${flowHtml}</div>
-      </section>
-
-      <section class="guide-card accent-${t.accent}">
-        <h3>📌 Kiến thức chốt điểm nhanh</h3>
-        <div class="facts-grid">${factsHtml}</div>
-      </section>
-
-      <section class="trap-box">
-        <h3>🚨 Bẫy hay sai trong Chủ đề ${t.id}</h3>
-        <ul class="trap-list">${trapsHtml}</ul>
-      </section>
-    `;
-
-    el.guideStage.querySelector("#btnTopicToPairs").addEventListener("click", () => {
-      state.mode = "pairs";
-      render();
-    });
-    el.guideStage.querySelector("#btnTopicToSprint").addEventListener("click", () => {
-      state.mode = "sprint";
-      buildSprintRound(getFilteredQuestions(), 0);
-      render();
-    });
-  }
-
-  // ==========================================
-  // MODE 1: KHÓA NHỚ SIÊU TỐC (CUE ➔ ANCHOR)
-  // ==========================================
-  function renderPairs(deck) {
-    el.pairsSummary.textContent = `${deck.length} cặp Khóa Nhớ (Hỏi gì ➔ Chốt ngay)`;
-    el.btnToggleMaskPairs.textContent = state.maskPairs
-      ? "👁 Hiện toàn bộ vế phải"
-      : "🙈 Che vế phải để tự nhẩm";
-    el.pairsGrid.classList.toggle("pairs-masked", state.maskPairs);
-
-    const frag = document.createDocumentFragment();
-    for (let i = 0; i < deck.length; i++) {
-      if (i % SPRINT_SIZE === 0) {
-        const end = Math.min(deck.length, i + SPRINT_SIZE);
-        const head = document.createElement("div");
-        head.className = "pair-chunk-head";
-        head.textContent = `Cụm ${Math.floor(i / SPRINT_SIZE) + 1} · ${i + 1}–${end} / ${deck.length}`;
-        frag.appendChild(head);
+    if (state.mode === "sprint") {
+      el.sprintStage.hidden = false;
+      renderSprint(deck);
+    } else if (state.mode === "memory") {
+      if (state.memorySub === "pairs") {
+        el.pairsStage.hidden = false;
+        renderPairs(deck);
+      } else {
+        el.flashStage.hidden = false;
+        renderFlashcard(deck);
       }
-
-      const item = deck[i];
-      const topic = TOPIC_MAP.get(item.topic);
-      const lv = getMastery(item.id);
-
-      const card = document.createElement("article");
-      card.className = `pair-card accent-${topic.accent}`;
-      card.innerHTML = `
-        <span class="pair-id">#${item.id}</span>
-        <div class="pair-cue">${highlightKw(item.cue)}</div>
-        <span class="pair-arrow" aria-hidden="true">➔</span>
-        <div class="pair-anchor-wrap" role="button" tabindex="0" title="Chạm để che/hiện đáp án">
-          <span class="pair-anchor-text">${highlightKw(item.anchor)}</span>
-          <span class="pair-anchor-sub">⚡ ${highlightKw(item.tip)}</span>
-        </div>
-        <div class="pair-actions">
-          <button class="pair-check-btn${lv >= 2 ? " is-solid" : lv === 1 ? " is-learn" : ""}" data-check-id="${item.id}" title="Đánh dấu mức độ thuộc">
-            ${lv >= 2 ? "✓✓" : lv === 1 ? "✓" : "○"}
-          </button>
-          <button class="mini-action" data-speak-id="${item.id}" title="Đọc to">🔊</button>
-          <button class="star-btn${state.starred[item.id] ? " is-starred" : ""}" data-star-id="${item.id}" title="Lưu sao">
-            ${state.starred[item.id] ? "★" : "☆"}
-          </button>
-        </div>
-      `;
-
-      const anchorWrap = card.querySelector(".pair-anchor-wrap");
-      anchorWrap.addEventListener("click", () => card.classList.toggle("is-unmasked"));
-      anchorWrap.addEventListener("keydown", e => {
-        if (e.key === "Enter" || e.code === "Space") {
-          e.preventDefault();
-          card.classList.toggle("is-unmasked");
-        }
-      });
-
-      card.querySelector("[data-check-id]").addEventListener("click", () => {
-        const cur = getMastery(item.id);
-        state.mastery[item.id] = cur >= 2 ? 0 : cur === 1 ? 2 : 1;
-        if (state.mastery[item.id] >= 1) playTone("ok");
-        saveState();
-        render();
-      });
-      card.querySelector("[data-speak-id]").addEventListener("click", () => speakItem(item, true));
-      card.querySelector("[data-star-id]").addEventListener("click", () => toggleStar(item.id));
-      frag.appendChild(card);
+    } else {
+      el.listStage.hidden = false;
+      renderList(deck);
     }
-
-    el.pairsGrid.innerHTML = "";
-    el.pairsGrid.appendChild(frag);
   }
 
   // ==========================================
-  // MODE 2: LUYỆN 10 CÂU + AUTO RE-QUEUE
+  // MODE 1: LUYỆN TẬP (10-CÂU + AUTO RE-QUEUE)
   // ==========================================
   function renderSprint(deck) {
     const totalRounds = getTotalRounds(deck);
-    if (!state.sprintQueue.length) {
-      buildSprintRound(deck, state.roundIdx);
-    }
+    if (!state.sprintQueue.length) buildSprintRound(deck, state.roundIdx);
 
     el.sprintRoundLabel.textContent = `Chặng ${state.roundIdx + 1} / ${totalRounds}`;
     el.btnPrevRound.disabled = state.roundIdx === 0;
     el.btnNextRound.disabled = state.roundIdx >= totalRounds - 1;
 
     el.sprintDots.innerHTML = state.sprintQueue.map((entry, idx) => {
-      const cls = ["s-dot"];
+      const cls = ["sprint-dot"];
       if (!state.sprintDone && idx === state.sprintPos) cls.push("is-current");
       else if (entry.result === "ok") cls.push("is-ok");
       else if (entry.result === "wrong") cls.push("is-wrong");
@@ -811,30 +616,28 @@
     if (state.sprintDone) {
       el.quizCard.hidden = true;
       el.sprintSummary.hidden = false;
-
       const originals = state.sprintQueue.filter(e => !e.isRequeue);
       const firstRight = originals.filter(e => e.result === "ok").length;
-      const missedItems = originals.filter(e => e.result !== "ok").map(e => e.q);
+      const missed = originals.filter(e => e.result !== "ok").map(e => e.q);
 
-      el.summaryTitle.textContent = `Hoàn thành Chặng ${state.roundIdx + 1}!`;
-      el.summarySub.textContent = missedItems.length === 0
-        ? "Quá đỉnh! Bạn đúng sạch 100% chặng này ngay từ lần đầu tiên."
-        : `Bạn đã tự nhồi lại ${missedItems.length} câu khó ngay trong chặng. Nhìn lướt khóa nhớ bên dưới 5 giây để đóng đinh vào trí nhớ!`;
-      el.sumRight.textContent = firstRight;
-      el.sumRetry.textContent = missedItems.length;
+      el.summaryTitle.textContent = `Xong Chặng ${state.roundIdx + 1}`;
+      el.summarySub.textContent = missed.length === 0
+        ? "Bạn trả lời đúng toàn bộ ngay từ lần đầu tiên."
+        : `Đã nhồi lại ${missed.length} câu nhầm trong chặng. Lướt lại nhanh bên dưới để chốt nhớ.`;
+      el.sumRight.textContent = String(firstRight);
+      el.sumRetry.textContent = String(missed.length);
 
-      if (missedItems.length > 0) {
+      if (missed.length > 0) {
         el.summaryRecap.hidden = false;
-        el.summaryRecapList.innerHTML = missedItems.map(q => `
+        el.summaryRecapList.innerHTML = missed.map(q => `
           <div class="recap-item">
-            <span><strong>#${q.id}</strong> ${highlightKw(q.cue)}</span>
-            <span class="recap-anchor">➔ ${highlightKw(q.anchor)}</span>
+            <span>#${q.id} · ${escapeHtml(q.cue)}</span>
+            <span class="recap-anchor">→ ${escapeHtml(q.anchor)}</span>
           </div>
         `).join("");
       } else {
         el.summaryRecap.hidden = true;
       }
-
       el.btnGoNextRound.hidden = state.roundIdx >= totalRounds - 1;
       return;
     }
@@ -846,11 +649,9 @@
     const item = entry.q;
     const topic = TOPIC_MAP.get(item.topic);
 
-    el.quizAccentStrip.className = `card-accent-strip accent-${topic.accent}`;
-    el.quizCounter.textContent = `#${item.id} · (${state.sprintPos + 1}/${state.sprintQueue.length})`;
-    el.quizTopicTag.textContent = `${topic.icon} ${topic.short}`;
-    el.quizTopicTag.className = `topic-pill accent-${topic.accent}`;
-    renderMasteryPill(el.quizMasteryBadge, item.id);
+    el.quizCounter.textContent = `Câu #${item.id} (${state.sprintPos + 1}/${state.sprintQueue.length})`;
+    el.quizTopicTag.textContent = `CĐ ${topic.id}: ${topic.short}`;
+    renderMasteryText(el.quizMasteryBadge, item.id);
     el.quizRequeueBadge.hidden = !entry.isRequeue;
     updateStarBtn(el.quizStarBtn, item.id);
 
@@ -860,28 +661,23 @@
     el.quizOptions.innerHTML = "";
     ["A", "B", "C", "D"].forEach(letter => {
       const btn = document.createElement("button");
+      btn.type = "button";
       btn.className = "option-btn";
       btn.disabled = answered;
 
       let badge = "";
       if (answered) {
-        if (letter === item.ans) {
-          btn.classList.add("is-correct");
-          badge = "✓ Đúng";
-        } else if (letter === entry.choice) {
-          btn.classList.add("is-wrong");
-          badge = "✗ Sai";
-        } else {
-          btn.classList.add("is-dimmed");
-        }
+        if (letter === item.ans) { btn.classList.add("is-correct"); badge = "✓"; }
+        else if (letter === entry.choice) { btn.classList.add("is-wrong"); badge = "✗"; }
+        else { btn.classList.add("is-dimmed"); }
       }
 
       btn.innerHTML = `
         <span class="option-letter">${letter}</span>
-        <span class="option-body">${highlightKw(item.opts[letter])}</span>
+        <span>${escapeHtml(item.opts[letter])}</span>
         <span class="option-badge">${badge}</span>
       `;
-      btn.addEventListener("click", () => handleSprintAnswer(letter));
+      btn.addEventListener("click", () => handleSprintAnswer(entry, letter));
       el.quizOptions.appendChild(btn);
     });
 
@@ -889,16 +685,17 @@
       el.quizFeedback.hidden = false;
       el.btnPeekAnswer.hidden = true;
       if (entry.choice === item.ans) {
-        el.feedbackStatus.className = "stamp-status is-ok";
-        el.feedbackStatus.textContent = entry.isRequeue
-          ? `✓ Chốt gọn câu nhồi lại! Đáp án là ${item.ans}.`
-          : `✓ Chính xác! Đáp án ${item.ans} — Nhìn khung khóa nhớ 3 giây nhé.`;
+        const solid = getMastery(item.id) >= 2;
+        el.feedbackStatus.className = "reveal-status is-ok";
+        el.feedbackStatus.textContent = solid
+          ? `✓ Chính xác (${item.ans}) · Đã lên Thuộc chắc`
+          : `✓ Chính xác (${item.ans}) · Đang nhớ 1/2`;
       } else if (entry.choice === "PEEK") {
-        el.feedbackStatus.className = "stamp-status is-peek";
-        el.feedbackStatus.textContent = `👁 Đáp án là ${item.ans} — 🔁 Đã xếp hỏi lại sau 3 câu!`;
+        el.feedbackStatus.className = "reveal-status is-peek";
+        el.feedbackStatus.textContent = `Đáp án đúng: ${item.ans} · Sẽ hỏi lại sau 3 câu`;
       } else {
-        el.feedbackStatus.className = "stamp-status is-err";
-        el.feedbackStatus.textContent = `✗ Bạn chọn ${entry.choice}, đúng là ${item.ans} — 🔁 Tự hỏi lại sau 3 câu!`;
+        el.feedbackStatus.className = "reveal-status is-err";
+        el.feedbackStatus.textContent = `✗ Bạn chọn ${entry.choice}, đáp án đúng là ${item.ans} · Sẽ hỏi lại sau 3 câu`;
       }
       el.quizFormulaCue.innerHTML = highlightKw(item.cue);
       el.quizFormulaAnchor.innerHTML = highlightKw(item.anchor);
@@ -910,29 +707,18 @@
     }
 
     el.btnPrevQuiz.disabled = state.sprintPos === 0;
-    el.btnNextQuiz.textContent = state.sprintPos === state.sprintQueue.length - 1
-      ? "Chốt chặng 🏆"
-      : "Câu tiếp →";
+    el.btnNextQuiz.textContent = state.sprintPos >= state.sprintQueue.length - 1 ? "Chốt chặng" : "Câu tiếp →";
   }
 
-  function requeueMissedEntry(item) {
-    const alreadyPending = state.sprintQueue
-      .slice(state.sprintPos + 1)
-      .some(e => e.q.id === item.id);
-    if (alreadyPending) return;
-    const insertAt = Math.min(state.sprintQueue.length, state.sprintPos + 4);
-    state.sprintQueue.splice(insertAt, 0, {
-      q: item,
-      isRequeue: true,
-      result: null,
-      choice: null
-    });
+  function scheduleRequeue(item) {
+    const alreadyQueued = state.sprintQueue.slice(state.sprintPos + 1).some(e => e.q.id === item.id);
+    if (alreadyQueued) return;
+    const insertAt = Math.min(state.sprintPos + 4, state.sprintQueue.length);
+    state.sprintQueue.splice(insertAt, 0, { q: item, isRequeue: true, result: null, choice: null });
   }
 
-  function handleSprintAnswer(letter) {
-    const entry = state.sprintQueue[state.sprintPos];
-    if (!entry || entry.choice !== null) return;
-
+  function handleSprintAnswer(entry, letter) {
+    if (entry.choice !== null) return;
     entry.choice = letter;
     if (letter === entry.q.ans) {
       entry.result = "ok";
@@ -943,7 +729,7 @@
       entry.result = "wrong";
       state.mastery[entry.q.id] = -1;
       state.streak = 0;
-      requeueMissedEntry(entry.q);
+      scheduleRequeue(entry.q);
       playTone("wrong");
     }
     saveState();
@@ -951,64 +737,120 @@
   }
 
   function peekSprintAnswer() {
+    if (state.sprintDone) return;
     const entry = state.sprintQueue[state.sprintPos];
     if (!entry || entry.choice !== null) return;
     entry.choice = "PEEK";
     entry.result = "wrong";
     state.mastery[entry.q.id] = -1;
     state.streak = 0;
-    requeueMissedEntry(entry.q);
+    scheduleRequeue(entry.q);
+    playTone("wrong");
     saveState();
     render();
   }
 
   function stepSprint(delta) {
     if (state.sprintDone) return;
-    if (delta > 0) {
-      if (state.sprintPos >= state.sprintQueue.length - 1) {
-        state.sprintDone = true;
-        playTone("win");
-      } else {
-        state.sprintPos += 1;
-      }
-    } else {
-      state.sprintPos = Math.max(0, state.sprintPos - 1);
+    const next = state.sprintPos + delta;
+    if (next < 0) return;
+    if (next >= state.sprintQueue.length) {
+      state.sprintDone = true;
+      playTone("win");
+      render();
+      return;
     }
+    state.sprintPos = next;
     render();
     window.scrollTo({ top: 0, behavior: "smooth" });
   }
 
   // ==========================================
-  // MODE 3: LẬT THẺ FLASHCARD (3-TIER RATING)
+  // MODE 2: THẺ NHỚ (KHÓA NHỚ & FLASHCARD)
   // ==========================================
+  function renderPairs(deck) {
+    el.pairsGrid.classList.toggle("pairs-masked", state.maskPairs);
+    const frag = document.createDocumentFragment();
+
+    for (let i = 0; i < deck.length; i++) {
+      if (i % 10 === 0) {
+        const head = document.createElement("div");
+        head.className = "pair-chunk-head";
+        head.textContent = `Nhóm ${Math.floor(i / 10) + 1} · Mục ${i + 1}–${Math.min(i + 10, deck.length)}`;
+        frag.appendChild(head);
+      }
+
+      const item = deck[i];
+      const lv = getMastery(item.id);
+      const row = document.createElement("div");
+      row.className = "pair-row";
+      row.innerHTML = `
+        <span class="pair-id">#${item.id}</span>
+        <div class="pair-cue">${highlightKw(item.cue)}</div>
+        <span class="pair-arrow" aria-hidden="true">→</span>
+        <div class="pair-anchor-wrap" role="button" tabindex="0">
+          <span class="pair-anchor-text">${highlightKw(item.anchor)}</span>
+          <span class="pair-anchor-sub">${highlightKw(item.tip)}</span>
+        </div>
+        <button type="button" class="pair-check-btn${lv >= 2 ? " is-solid" : lv === 1 ? " is-learn" : ""}" data-pair-check="${item.id}" title="Đánh dấu mức nhớ">
+          ${lv >= 2 ? "✓✓" : lv === 1 ? "✓" : "○"}
+        </button>
+      `;
+
+      const wrap = row.querySelector(".pair-anchor-wrap");
+      wrap.addEventListener("click", () => row.classList.toggle("is-unmasked"));
+      wrap.addEventListener("keydown", e => {
+        if (e.key === "Enter" || e.code === "Space") { e.preventDefault(); row.classList.toggle("is-unmasked"); }
+      });
+
+      row.querySelector("[data-pair-check]").addEventListener("click", () => {
+        const cur = getMastery(item.id);
+        state.mastery[item.id] = cur >= 2 ? 0 : cur === 1 ? 2 : 1;
+        if (state.mastery[item.id] >= 1) playTone("ok");
+        saveState();
+        render();
+      });
+      frag.appendChild(row);
+    }
+
+    el.pairsGrid.innerHTML = "";
+    el.pairsGrid.appendChild(frag);
+  }
+
   function renderFlashcard(deck) {
-    if (state.flashIdx >= deck.length) state.flashIdx = Math.max(0, deck.length - 1);
+    if (state.flashIdx >= deck.length) state.flashIdx = 0;
     const item = deck[state.flashIdx];
     const topic = TOPIC_MAP.get(item.topic);
 
-    el.flashCounter.textContent = `#${item.id} · (${state.flashIdx + 1}/${deck.length})`;
-    el.flashTopicTag.textContent = `${topic.icon} ${topic.short}`;
-    el.flashTopicTag.className = `topic-pill accent-${topic.accent}`;
-    renderMasteryPill(el.flashMasteryBadge, item.id);
-    el.chkFlashShowOpts.checked = state.flashShowOpts;
+    el.flashCounter.textContent = `Thẻ #${item.id} (${state.flashIdx + 1}/${deck.length})`;
+    el.flashTopicTag.textContent = `CĐ ${topic.id}: ${topic.short}`;
+    renderMasteryText(el.flashMasteryBadge, item.id);
     updateStarBtn(el.flashStarBtn, item.id);
 
-    el.flashCard.className = `flashcard accent-${topic.accent}${state.flipped ? " is-flipped" : ""}`;
+    el.flashCard.classList.toggle("is-flipped", state.flipped);
     el.flashQuestion.innerHTML = renderQuestionHtml(item);
+    el.chkFlashShowOpts.checked = state.flashShowOpts;
     el.flashChoices.hidden = !state.flashShowOpts;
-    if (state.flashShowOpts) {
-      el.flashChoices.innerHTML = ["A", "B", "C", "D"]
-        .map(l => `<li><strong>${l}.</strong> ${highlightKw(item.opts[l])}</li>`)
-        .join("");
-    }
+    el.flashChoices.innerHTML = ["A", "B", "C", "D"]
+      .map(l => `<li><strong>${l}.</strong> ${escapeHtml(item.opts[l])}</li>`).join("");
 
     el.flashFormulaCue.innerHTML = highlightKw(item.cue);
     el.flashFormulaAnchor.innerHTML = highlightKw(item.anchor);
-    el.flashAnswer.innerHTML = `Đáp án ${item.ans}: ${highlightKw(item.opts[item.ans])}`;
+    el.flashAnswer.textContent = `Đáp án ${item.ans}: ${item.opts[item.ans]}`;
     el.flashTip.innerHTML = highlightKw(item.tip);
     el.flashExplain.innerHTML = highlightKw(item.explain);
-
     el.btnPrevFlash.disabled = state.flashIdx === 0;
+  }
+
+  function rateFlashcard(levelVal) {
+    const deck = getFilteredQuestions();
+    if (!deck.length) return;
+    const item = deck[state.flashIdx];
+    state.mastery[item.id] = levelVal;
+    if (levelVal >= 1) { state.streak += 1; playTone("ok"); }
+    else { state.streak = 0; playTone("wrong"); }
+    saveState();
+    stepFlash(1);
   }
 
   function stepFlash(delta) {
@@ -1020,75 +862,191 @@
     render();
   }
 
-  function rateFlashcard(level) {
-    const deck = getFilteredQuestions();
-    if (!deck.length) return;
-    const item = deck[state.flashIdx];
-    state.mastery[item.id] = level;
-    if (level >= 1) {
-      state.streak += 1;
-      playTone("ok");
-    } else {
-      state.streak = 0;
-      playTone("wrong");
+  // ==========================================
+  // MODE 3: SỔ TAY & TRA CỨU
+  // ==========================================
+  function renderGuide() {
+    el.guideStage.classList.toggle("is-cheat-masked", state.maskCheat);
+
+    if (state.topicId === 0) {
+      const gc = KNOWLEDGE.globalCheat || {};
+      el.guideStage.innerHTML = `
+        <section class="guide-section">
+          <h2>Sổ tay tổng hợp &amp; 8 cặp dễ nhầm</h2>
+          <p class="guide-lead">Đọc lướt các cặp A ≠ B, con số vàng và 11 lệnh hệ thống trước khi vào luyện tập hoặc thi thử.</p>
+          <div class="guide-cta-row">
+            <button type="button" class="primary-btn" id="btnGuideGoSprint">Vào luyện tập →</button>
+            <button type="button" class="secondary-btn" id="btnGuideGoExam">Thi thử 50 câu</button>
+          </div>
+        </section>
+
+        <section class="guide-section">
+          <h3>8 cặp khái niệm dễ nhầm (A ≠ B)</h3>
+          <div class="trap-table">
+            ${(gc.traps || []).map(tr => `
+              <div class="trap-row">
+                <div class="trap-row-title">${escapeHtml(tr.title)}</div>
+                <div class="trap-pair">
+                  <span><strong>${highlightKw(tr.leftLabel)}:</strong> ${highlightKw(tr.leftText)}</span>
+                  <span class="trap-vs">≠</span>
+                  <span><strong>${highlightKw(tr.rightLabel)}:</strong> ${highlightKw(tr.rightText)}</span>
+                </div>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="guide-section">
+          <h3>9 con số &amp; cổng mạng cần thuộc</h3>
+          <div class="clean-list">
+            ${(gc.goldenNumbers || []).map(n => `
+              <div class="clean-row" data-reveal-row>
+                <span class="clean-row-k">${escapeHtml(n.label)}</span>
+                <span class="clean-row-v"><strong>${escapeHtml(n.value)}</strong> — ${highlightKw(n.sub)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="guide-section">
+          <h3>11 lệnh Run / CMD</h3>
+          <div class="clean-list">
+            ${(gc.commands || []).map(c => `
+              <div class="clean-row" data-reveal-row>
+                <span class="clean-row-k"><code class="kw">${escapeHtml(c.cmd)}</code></span>
+                <span class="clean-row-v">${highlightKw(c.desc)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+
+        <section class="guide-section">
+          <h3>4 đường dẫn &amp; file hệ thống</h3>
+          <div class="clean-list">
+            ${(gc.paths || []).map(p => `
+              <div class="clean-row">
+                <span class="clean-row-k">${escapeHtml(p.name)}</span>
+                <span class="clean-row-v"><code class="kw">${escapeHtml(p.path)}</code> — ${highlightKw(p.note)}</span>
+              </div>
+            `).join("")}
+          </div>
+        </section>
+      `;
+
+      const b1 = document.getElementById("btnGuideGoSprint");
+      const b2 = document.getElementById("btnGuideGoExam");
+      if (b1) b1.addEventListener("click", () => { state.mode = "sprint"; render(); });
+      if (b2) b2.addEventListener("click", () => { state.mode = "exam"; render(); });
+      el.guideStage.querySelectorAll("[data-reveal-row]").forEach(r => {
+        r.addEventListener("click", () => r.classList.toggle("is-revealed"));
+      });
+      return;
     }
-    saveState();
-    stepFlash(1);
+
+    const t = TOPIC_MAP.get(state.topicId);
+    const tk = KNOWLEDGE.topics[state.topicId];
+    if (!t || !tk) return;
+
+    el.guideStage.innerHTML = `
+      <section class="guide-section">
+        <span class="eyebrow">CHỦ ĐỀ ${t.id} · CÂU ${t.range}</span>
+        <h2>${escapeHtml(t.name)}</h2>
+        <p class="guide-lead">${highlightKw(t.summary)}</p>
+        <div class="guide-cta-row">
+          <button type="button" class="primary-btn" id="btnGuideTopicSprint">Luyện CĐ ${t.id} ngay →</button>
+          <button type="button" class="secondary-btn" id="btnGuideTopicPairs">Nạp khóa nhớ CĐ ${t.id}</button>
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h3>${escapeHtml(tk.analogyTitle)}</h3>
+        <div class="clean-list">
+          ${tk.analogyBullets.map(b => `
+            <div class="clean-row">
+              <span class="clean-row-k">${escapeHtml(b.key)}</span>
+              <span class="clean-row-v">${highlightKw(b.text)}</span>
+            </div>
+          `).join("")}
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h3>${escapeHtml(tk.flowTitle)}</h3>
+        <div class="flow-line">
+          ${tk.flowSteps.map((s, i) => `
+            <span class="flow-node">${highlightKw(s)}</span>
+            ${i < tk.flowSteps.length - 1 ? '<span class="flow-sep">→</span>' : ""}
+          `).join("")}
+        </div>
+      </section>
+
+      <section class="guide-section">
+        <h3>Điểm mấu chốt hay ra đề</h3>
+        <div class="clean-list">
+          ${tk.facts.map(f => `
+            <div class="clean-row">
+              <span class="clean-row-k">${escapeHtml(f.k)}</span>
+              <span class="clean-row-v">${highlightKw(f.v)}</span>
+            </div>
+          `).join("")}
+        </div>
+      </section>
+
+      <section class="guide-section guide-section-warn">
+        <h3>Bẫy hay sai ở Chủ đề ${t.id}</h3>
+        <ul class="trap-note-list">
+          ${tk.traps.map(tr => `<li>${highlightKw(tr)}</li>`).join("")}
+        </ul>
+      </section>
+    `;
+
+    const bs = document.getElementById("btnGuideTopicSprint");
+    const bp = document.getElementById("btnGuideTopicPairs");
+    if (bs) bs.addEventListener("click", () => { state.mode = "sprint"; render(); });
+    if (bp) bp.addEventListener("click", () => { state.mode = "memory"; state.memorySub = "pairs"; render(); });
   }
 
-  // ==========================================
-  // MODE 4: TRA CỨU NHANH
-  // ==========================================
   function renderList(deck) {
-    el.listSummary.textContent = `Hiển thị ${deck.length} câu hỏi`;
-    el.btnToggleRevealAll.textContent = state.revealAllList
-      ? "🙈 Ẩn đáp án để tự dò"
-      : "👁 Hiện toàn bộ đáp án";
-
     const frag = document.createDocumentFragment();
     for (const item of deck) {
       const topic = TOPIC_MAP.get(item.topic);
-      const lv = getMastery(item.id);
-      const lvText = lv >= 2 ? " · ✓ Thuộc chắc" : lv === 1 ? " · 🌱 Đang nhớ" : lv === -1 ? " · 🔁 Cần nhồi" : "";
-
       const card = document.createElement("article");
-      card.className = `list-card accent-${topic.accent}${state.revealAllList ? "" : " is-hidden-ans"}`;
+      card.className = `list-card${state.revealAllList ? "" : " is-hidden-ans"}`;
       card.innerHTML = `
-        <div class="list-card-head">
-          <div class="meta-left">
-            <span class="q-num">#${item.id}${lvText}</span>
-            <span class="topic-pill accent-${topic.accent}">${topic.icon} ${escapeHtml(topic.short)}</span>
+        <div class="card-head">
+          <div class="card-meta-text">
+            <span class="meta-id">#${item.id}</span>
+            <span class="meta-sep">·</span>
+            <span>CĐ ${topic.id}: ${escapeHtml(topic.short)}</span>
           </div>
-          <div class="meta-right">
-            <button class="mini-action" data-speak-id="${item.id}" title="Đọc to">🔊</button>
-            <button class="star-btn${state.starred[item.id] ? " is-starred" : ""}" data-star-id="${item.id}">
-              ${state.starred[item.id] ? "★" : "☆"}
-            </button>
-          </div>
+          <button type="button" class="ghost-ic${state.starred[item.id] ? " is-starred" : ""}" data-star-id="${item.id}">
+            ${state.starred[item.id] ? "★" : "☆"}
+          </button>
         </div>
         <div class="list-card-q">${renderQuestionHtml(item)}</div>
         <div class="list-ans-wrap">
-          <div class="list-formula-mini">🔑 ${highlightKw(item.cue)} <strong>➔</strong> ${highlightKw(item.anchor)}</div>
-          <div class="list-ans-pill"><strong>${item.ans}.</strong> ${highlightKw(item.opts[item.ans])}</div>
-          <div class="list-tip-line">⚡ ${highlightKw(item.tip)}</div>
-          <p class="list-explain-line">💡 ${highlightKw(item.explain)}</p>
+          <div class="reveal-formula">
+            <span class="rf-cue">${highlightKw(item.cue)}</span>
+            <span class="rf-arrow">→</span>
+            <strong class="rf-anchor">${highlightKw(item.anchor)}</strong>
+          </div>
+          <p class="reveal-tip"><strong>Đáp án ${item.ans}:</strong> ${escapeHtml(item.opts[item.ans])}</p>
+          <p class="reveal-explain"><strong>Mẹo:</strong> ${highlightKw(item.tip)} — ${highlightKw(item.explain)}</p>
         </div>
       `;
 
       if (!state.revealAllList) {
-        const revealBtn = document.createElement("button");
-        revealBtn.className = "list-reveal-btn";
-        revealBtn.textContent = "Xem khóa nhớ & đáp án";
-        revealBtn.addEventListener("click", () => {
+        const rev = document.createElement("button");
+        rev.type = "button";
+        rev.className = "quiet-link";
+        rev.textContent = "Xem đáp án";
+        rev.addEventListener("click", () => {
           card.classList.toggle("is-hidden-ans");
-          revealBtn.textContent = card.classList.contains("is-hidden-ans")
-            ? "Xem khóa nhớ & đáp án"
-            : "Ẩn đáp án";
+          rev.textContent = card.classList.contains("is-hidden-ans") ? "Xem đáp án" : "Ẩn đáp án";
         });
-        card.appendChild(revealBtn);
+        card.appendChild(rev);
       }
 
-      card.querySelector("[data-speak-id]").addEventListener("click", () => speakItem(item, true));
       card.querySelector("[data-star-id]").addEventListener("click", () => toggleStar(item.id));
       frag.appendChild(card);
     }
@@ -1097,40 +1055,714 @@
     el.studyList.appendChild(frag);
   }
 
-  // --- 250-Question Map Drawer ---
+  // ==========================================
+  // MODE 4: THI THỬ 50 CÂU / 60 PHÚT (ĐỀ GIẤY THẬT)
+  // ==========================================
+  function formatExamClock(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    return `${String(Math.floor(s / 60)).padStart(2, "0")}:${String(s % 60).padStart(2, "0")}`;
+  }
+
+  function formatDurationVi(sec) {
+    const s = Math.max(0, Math.floor(sec));
+    return `${Math.floor(s / 60)} phút ${String(s % 60).padStart(2, "0")} giây`;
+  }
+
+  function stopExamTimer() {
+    if (state.exam.timerId !== null) {
+      clearInterval(state.exam.timerId);
+      state.exam.timerId = null;
+    }
+  }
+
+  function saveActiveExam() {
+    if (state.exam.phase !== "active") return;
+    try {
+      localStorage.setItem(STORAGE_KEY_EXAM, JSON.stringify({
+        code: state.exam.code,
+        sampling: state.exam.sampling,
+        shuffleOpts: state.exam.shuffleOpts,
+        view: state.exam.view,
+        startedAt: state.exam.startedAt,
+        endsAt: state.exam.endsAt,
+        answers: state.exam.answers,
+        flagged: state.exam.flagged,
+        currentIdx: state.exam.currentIdx,
+        items: state.exam.items.map(it => ({
+          id: it.q.id,
+          displayOpts: it.displayOpts,
+          correctLetter: it.correctLetter
+        }))
+      }));
+    } catch (_) {}
+  }
+
+  function clearSavedExam() {
+    try { localStorage.removeItem(STORAGE_KEY_EXAM); } catch (_) {}
+  }
+
+  function updateExamClockDom() {
+    const formatted = formatExamClock(state.exam.remainingSec);
+    const isWarn = state.exam.remainingSec <= 600 && state.exam.remainingSec > 300;
+    const isDanger = state.exam.remainingSec <= 300;
+
+    const timeEl = document.getElementById("examClockTime");
+    const boxEl = document.getElementById("examClockBox");
+    if (timeEl && boxEl) {
+      timeEl.textContent = formatted;
+      boxEl.classList.toggle("is-warn", isWarn);
+      boxEl.classList.toggle("is-danger", isDanger);
+    }
+
+    const mobTime = document.getElementById("mobExamClock");
+    const mobBox = document.getElementById("mobExamClockPill");
+    if (mobTime && mobBox) {
+      mobTime.textContent = formatted;
+      mobBox.classList.toggle("is-warn", isWarn);
+      mobBox.classList.toggle("is-danger", isDanger);
+    }
+  }
+
+  function syncExamClock() {
+    if (state.exam.phase !== "active" || !state.exam.endsAt) return;
+    const now = Date.now();
+    state.exam.remainingSec = Math.max(0, Math.ceil((state.exam.endsAt - now) / 1000));
+    state.exam.elapsedSec = Math.min(EXAM_DURATION_SEC, Math.max(0, Math.floor((now - state.exam.startedAt) / 1000)));
+    updateExamClockDom();
+    if (state.exam.remainingSec === 0) submitExam(true);
+  }
+
+  function startExamTicker() {
+    stopExamTimer();
+    state.exam.timerId = setInterval(syncExamClock, 1000);
+  }
+
+  function restoreActiveExam() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY_EXAM);
+      if (!raw) return false;
+      const saved = JSON.parse(raw);
+      if (!saved || !Array.isArray(saved.items) || !saved.items.length || !saved.endsAt) return false;
+
+      const items = [];
+      for (let i = 0; i < saved.items.length; i++) {
+        const s = saved.items[i];
+        const q = QUESTION_MAP.get(s.id);
+        if (!q) return false;
+        items.push({ num: i + 1, q, displayOpts: s.displayOpts, correctLetter: s.correctLetter });
+      }
+
+      state.exam.phase = "active";
+      state.exam.code = saved.code || 101;
+      state.exam.sampling = saved.sampling === "pure" ? "pure" : "stratified";
+      state.exam.shuffleOpts = saved.shuffleOpts !== false;
+      state.exam.view = saved.view === "single" ? "single" : "paper";
+      state.exam.startedAt = saved.startedAt || (saved.endsAt - EXAM_DURATION_SEC * 1000);
+      state.exam.endsAt = saved.endsAt;
+      state.exam.items = items;
+      state.exam.answers = saved.answers && typeof saved.answers === "object" ? saved.answers : {};
+      state.exam.flagged = saved.flagged && typeof saved.flagged === "object" ? saved.flagged : {};
+      state.exam.currentIdx = Math.max(0, Math.min(items.length - 1, saved.currentIdx || 0));
+      state.exam.omrOpen = false;
+      state.mode = "exam";
+
+      syncExamClock();
+      if (state.exam.phase === "active") startExamTicker();
+      return true;
+    } catch (_) {
+      clearSavedExam();
+      return false;
+    }
+  }
+
+  function pickExamQuestions(sampling) {
+    const target = Math.min(EXAM_TOTAL_QS, ALL_QUESTIONS.length);
+    if (sampling === "pure" || !TOPICS.length) return shuffleArray(ALL_QUESTIONS).slice(0, target);
+
+    const totalPool = ALL_QUESTIONS.length;
+    const buckets = TOPICS.map(t => {
+      const pool = shuffleArray(ALL_QUESTIONS.filter(q => q.topic === t.id));
+      const exact = (pool.length / totalPool) * target;
+      const base = Math.min(pool.length, Math.floor(exact));
+      return { pool, count: base, frac: exact - base };
+    });
+
+    let picked = buckets.reduce((acc, b) => acc + b.count, 0);
+    for (const b of [...buckets].sort((a, b) => b.frac - a.frac)) {
+      if (picked >= target) break;
+      if (b.count < b.pool.length) { b.count += 1; picked += 1; }
+    }
+    return shuffleArray(buckets.flatMap(b => b.pool.slice(0, b.count)));
+  }
+
+  function startNewExam() {
+    stopExamTimer();
+    const chosen = pickExamQuestions(state.exam.sampling);
+    const letters = ["A", "B", "C", "D"];
+    const items = chosen.map((q, idx) => {
+      const order = state.exam.shuffleOpts ? shuffleArray(letters) : letters;
+      const displayOpts = {};
+      let correctLetter = q.ans;
+      order.forEach((orig, pos) => {
+        const nl = letters[pos];
+        displayOpts[nl] = q.opts[orig];
+        if (orig === q.ans) correctLetter = nl;
+      });
+      return { num: idx + 1, q, displayOpts, correctLetter };
+    });
+
+    const now = Date.now();
+    state.exam.phase = "active";
+    state.exam.code = 100 + Math.floor(Math.random() * 900);
+    state.exam.items = items;
+    state.exam.answers = {};
+    state.exam.flagged = {};
+    state.exam.currentIdx = 0;
+    state.exam.startedAt = now;
+    state.exam.endsAt = now + EXAM_DURATION_SEC * 1000;
+    state.exam.remainingSec = EXAM_DURATION_SEC;
+    state.exam.elapsedSec = 0;
+    state.exam.reviewFilter = "all";
+    state.exam.omrOpen = false;
+
+    saveActiveExam();
+    startExamTicker();
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function submitExam(autoTimeout = false) {
+    const total = state.exam.items.length;
+    const answeredCount = Object.keys(state.exam.answers).length;
+    if (!autoTimeout && answeredCount < total) {
+      if (!confirm(`Còn ${total - answeredCount} câu chưa tô đáp án. Bạn vẫn muốn nộp bài?`)) return;
+    }
+
+    stopExamTimer();
+    clearSavedExam();
+    state.exam.omrOpen = false;
+    if (state.exam.startedAt) {
+      state.exam.elapsedSec = Math.min(EXAM_DURATION_SEC, Math.max(1, Math.floor((Date.now() - state.exam.startedAt) / 1000)));
+    }
+    state.exam.phase = "finished";
+
+    let right = 0;
+    state.exam.items.forEach((it, idx) => {
+      if (state.exam.answers[idx] === it.correctLetter) right += 1;
+    });
+    const score = Number(((right / (total || 1)) * 10).toFixed(1));
+    const d = new Date();
+    const dateStr = `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+
+    state.examHistory.unshift({
+      date: dateStr,
+      code: state.exam.code,
+      score,
+      right,
+      total,
+      elapsedSec: state.exam.elapsedSec
+    });
+    state.examHistory = state.examHistory.slice(0, 10);
+    saveState();
+
+    playTone(score >= 5 ? "win" : "wrong");
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function cancelActiveExam() {
+    if (!confirm("Hủy bài thi thử hiện tại?")) return;
+    stopExamTimer();
+    clearSavedExam();
+    state.exam.omrOpen = false;
+    state.exam.phase = "idle";
+    render();
+  }
+
+  function setMobileOmrOpen(open) {
+    state.exam.omrOpen = !!open;
+    const panel = document.getElementById("examOmrPanel");
+    const bd = document.getElementById("omrMobileBackdrop");
+    if (panel) panel.classList.toggle("is-mobile-open", state.exam.omrOpen);
+    if (bd) bd.hidden = !state.exam.omrOpen;
+  }
+
+  function updateExamDomSelection(idx) {
+    const picked = state.exam.answers[idx] || null;
+    const isFlagged = !!state.exam.flagged[idx];
+
+    const cell = el.examStage.querySelector(`[data-omr-idx="${idx}"]`);
+    if (cell) {
+      cell.classList.toggle("is-answered", !!picked);
+      cell.classList.toggle("is-flagged", isFlagged);
+      cell.textContent = picked ? `${idx + 1}·${picked}` : String(idx + 1);
+    }
+
+    const qBox = el.examStage.querySelector(`[data-exam-q="${idx}"]`);
+    if (qBox) {
+      qBox.querySelectorAll("[data-opt-letter]").forEach(btn => {
+        btn.classList.toggle("is-picked", btn.dataset.optLetter === picked);
+      });
+      const fb = qBox.querySelector("[data-flag-idx]");
+      if (fb) {
+        fb.classList.toggle("is-flagged", isFlagged);
+        fb.textContent = isFlagged ? "Đã đánh dấu" : "Phân vân";
+      }
+    }
+
+    const ansText = `${Object.keys(state.exam.answers).length}/${state.exam.items.length}`;
+    const flagText = String(Object.keys(state.exam.flagged).filter(k => state.exam.flagged[k]).length);
+    const aEl = document.getElementById("omrAnsweredCount");
+    const fEl = document.getElementById("omrFlaggedCount");
+    const mEl = document.getElementById("mobExamAnswered");
+    if (aEl) aEl.textContent = ansText;
+    if (fEl) fEl.textContent = flagText;
+    if (mEl) mEl.textContent = ansText;
+    saveActiveExam();
+  }
+
+  function renderExam() {
+    if (state.exam.phase === "idle") renderExamCover();
+    else if (state.exam.phase === "active") renderExamActive();
+    else renderExamFinished();
+  }
+
+  function renderExamCover() {
+    const histHtml = state.examHistory.length
+      ? `
+        <div class="exam-history">
+          <h3>Lịch sử thi thử gần đây</h3>
+          ${state.examHistory.map((h, i) => `
+            <div class="history-row">
+              <span>Lần ${state.examHistory.length - i} · Mã đề ${h.code} · ${escapeHtml(h.date)} · ${formatDurationVi(h.elapsedSec)}</span>
+              <span class="history-score ${h.score >= 5 ? "is-pass" : "is-fail"}">${h.score.toFixed(1)}/10 (${h.right}/${h.total})</span>
+            </div>
+          `).join("")}
+        </div>
+      `
+      : "";
+
+    el.examStage.innerHTML = `
+      <div class="exam-cover">
+        <div class="paper-masthead">
+          <div class="masthead-col">
+            <span class="masthead-org">Bảo Trì Hệ Thống</span>
+            <span class="masthead-title">Windows Server &amp; Active Directory</span>
+            <span class="masthead-sub">50 câu trắc nghiệm · Thang điểm 10</span>
+          </div>
+          <div class="masthead-col">
+            <span class="masthead-title">Đề thi thử kết thúc học phần</span>
+            <span class="masthead-sub">Thời gian: 60 phút · Không sử dụng tài liệu</span>
+            <span class="exam-code-box">MÃ ĐỀ: NGẪU NHIÊN</span>
+          </div>
+        </div>
+
+        <div class="exam-cover-hero">
+          <h2>Thi thử 50 câu trong 60 phút</h2>
+          <p>Ẩn toàn bộ gợi ý, mẹo nhớ và tra cứu giống đề thi giấy thật. Tự lưu tiến độ bài làm ngay cả khi bạn khóa màn hình điện thoại.</p>
+        </div>
+
+        <div class="exam-radio-row">
+          <label class="exam-radio-card${state.exam.sampling === "stratified" ? " is-selected" : ""}">
+            <input type="radio" name="examSampling" value="stratified" ${state.exam.sampling === "stratified" ? "checked" : ""} />
+            <span>
+              <strong>Phân bổ đều 10 chủ đề</strong>
+              <span>Bốc theo tỷ lệ đề thi thật — đủ tất cả 10 chương.</span>
+            </span>
+          </label>
+          <label class="exam-radio-card${state.exam.sampling === "pure" ? " is-selected" : ""}">
+            <input type="radio" name="examSampling" value="pure" ${state.exam.sampling === "pure" ? "checked" : ""} />
+            <span>
+              <strong>Ngẫu nhiên hoàn toàn</strong>
+              <span>Bốc bất kỳ 50/250 câu không ràng buộc chương.</span>
+            </span>
+          </label>
+        </div>
+
+        <label class="exam-check-line">
+          <input type="checkbox" id="chkExamShuffleOpts" ${state.exam.shuffleOpts ? "checked" : ""} />
+          <span>Trộn luôn thứ tự đáp án A / B / C / D</span>
+        </label>
+
+        <div class="exam-cover-cta">
+          <button type="button" class="primary-btn" id="btnStartExam">Bắt đầu làm bài (60:00)</button>
+        </div>
+
+        ${histHtml}
+      </div>
+    `;
+
+    el.examStage.querySelectorAll('input[name="examSampling"]').forEach(r => {
+      r.addEventListener("change", () => { state.exam.sampling = r.value; renderExamCover(); });
+    });
+    const chk = document.getElementById("chkExamShuffleOpts");
+    if (chk) chk.addEventListener("change", () => { state.exam.shuffleOpts = chk.checked; });
+    const btn = document.getElementById("btnStartExam");
+    if (btn) btn.addEventListener("click", startNewExam);
+  }
+
+  function renderPaperQuestionBlock(it, idx) {
+    const picked = state.exam.answers[idx] || null;
+    const isFlagged = !!state.exam.flagged[idx];
+    return `
+      <article class="paper-q-item" id="examQ_${idx}" data-exam-q="${idx}">
+        <div class="paper-q-head">
+          <div class="paper-q-stem"><span class="paper-q-num">Câu ${it.num}.</span> ${escapeHtml(it.q.q)}</div>
+          <button type="button" class="flag-btn${isFlagged ? " is-flagged" : ""}" data-flag-idx="${idx}">${isFlagged ? "Đã đánh dấu" : "Phân vân"}</button>
+        </div>
+        <div class="paper-opts">
+          ${["A", "B", "C", "D"].map(letter => `
+            <button type="button" class="paper-opt${picked === letter ? " is-picked" : ""}" data-opt-idx="${idx}" data-opt-letter="${letter}">
+              <span class="omr-bubble">${letter}</span>
+              <span>${escapeHtml(it.displayOpts[letter])}</span>
+            </button>
+          `).join("")}
+        </div>
+      </article>
+    `;
+  }
+
+  function renderExamActive() {
+    const items = state.exam.items;
+    const answeredCount = Object.keys(state.exam.answers).length;
+    const flaggedCount = Object.keys(state.exam.flagged).filter(k => state.exam.flagged[k]).length;
+    const isSingle = state.exam.view === "single";
+    const clockCls = state.exam.remainingSec <= 300 ? " is-danger" : state.exam.remainingSec <= 600 ? " is-warn" : "";
+
+    const questionsHtml = isSingle
+      ? renderPaperQuestionBlock(items[state.exam.currentIdx], state.exam.currentIdx)
+      : items.map((it, idx) => renderPaperQuestionBlock(it, idx)).join("");
+
+    const singleNavHtml = isSingle
+      ? `
+        <div class="exam-single-nav">
+          <button type="button" class="secondary-btn" id="btnExamPrevQ" ${state.exam.currentIdx === 0 ? "disabled" : ""}>← Câu trước</button>
+          <span class="round-label">Câu ${state.exam.currentIdx + 1} / ${items.length}</span>
+          <button type="button" class="primary-btn" id="btnExamNextQ" ${state.exam.currentIdx >= items.length - 1 ? "disabled" : ""}>Câu tiếp →</button>
+        </div>
+      `
+      : "";
+
+    const omrCellsHtml = items.map((it, idx) => {
+      const picked = state.exam.answers[idx] || null;
+      const cls = ["omr-cell"];
+      if (picked) cls.push("is-answered");
+      if (state.exam.flagged[idx]) cls.push("is-flagged");
+      if (isSingle && idx === state.exam.currentIdx) cls.push("is-current");
+      return `<button type="button" class="${cls.join(" ")}" data-omr-idx="${idx}">${picked ? `${it.num}·${picked}` : it.num}</button>`;
+    }).join("");
+
+    el.examStage.innerHTML = `
+      <div class="mobile-exam-hud" id="mobileExamHud">
+        <div class="mob-hud-left">
+          <span class="mob-clock-pill${clockCls}" id="mobExamClockPill"><span id="mobExamClock">${formatExamClock(state.exam.remainingSec)}</span></span>
+          <span class="mob-count-pill">Tô <strong id="mobExamAnswered">${answeredCount}/${items.length}</strong></span>
+        </div>
+        <div class="mob-hud-right">
+          <button type="button" class="secondary-btn mob-hud-btn" id="btnMobOpenOmr">Phiếu 1–50</button>
+          <button type="button" class="primary-btn mob-hud-btn" id="btnMobSubmitExam">Nộp bài</button>
+        </div>
+      </div>
+
+      <div class="omr-mobile-backdrop" id="omrMobileBackdrop" ${state.exam.omrOpen ? "" : "hidden"}></div>
+
+      <div class="exam-desk">
+        <div class="exam-paper" id="examPaperSheet">
+          <div class="paper-masthead">
+            <div class="masthead-col">
+              <span class="masthead-org">Bảo Trì Hệ Thống · Windows Server &amp; AD</span>
+              <span class="masthead-title">Đề thi trắc nghiệm (50 câu)</span>
+            </div>
+            <div class="masthead-col">
+              <span class="masthead-title">Thời gian: 60 phút · Không tài liệu</span>
+              <span class="exam-code-box">MÃ ĐỀ: ${state.exam.code}</span>
+            </div>
+          </div>
+
+          <div class="exam-paper-bar">
+            <span class="closed-book-tag">Phòng thi đóng sách</span>
+            <div class="segmented">
+              <button type="button" class="seg-btn${!isSingle ? " is-active" : ""}" data-exam-view="paper">Tờ đề 50 câu</button>
+              <button type="button" class="seg-btn${isSingle ? " is-active" : ""}" data-exam-view="single">Từng câu 1</button>
+            </div>
+          </div>
+
+          <div class="paper-questions">${questionsHtml}</div>
+          ${singleNavHtml}
+        </div>
+
+        <aside class="omr-panel${state.exam.omrOpen ? " is-mobile-open" : ""}" id="examOmrPanel" aria-label="Phiếu tô đáp án">
+          <div class="omr-mobile-head">
+            <strong>Phiếu tô đáp án (1–50)</strong>
+            <button type="button" class="icon-btn" id="btnMobCloseOmr" aria-label="Đóng">✕</button>
+          </div>
+
+          <div class="exam-clock-box${clockCls}" id="examClockBox">
+            <span class="exam-clock-label">Thời gian còn lại</span>
+            <span class="exam-clock-time" id="examClockTime">${formatExamClock(state.exam.remainingSec)}</span>
+          </div>
+
+          <div class="omr-meta">
+            <span>Đã tô: <strong id="omrAnsweredCount">${answeredCount}/${items.length}</strong></span>
+            <span>Phân vân: <strong id="omrFlaggedCount">${flaggedCount}</strong></span>
+          </div>
+
+          <div class="omr-grid">${omrCellsHtml}</div>
+
+          <div class="omr-actions">
+            <button type="button" class="primary-btn" id="btnSubmitExam">Nộp bài &amp; Chấm điểm</button>
+            <button type="button" class="secondary-btn" id="btnCancelExam">Hủy bài thi</button>
+          </div>
+        </aside>
+      </div>
+    `;
+
+    el.examStage.querySelectorAll("[data-opt-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.optIdx);
+        state.exam.answers[idx] = btn.dataset.optLetter;
+        state.exam.currentIdx = idx;
+        updateExamDomSelection(idx);
+      });
+    });
+
+    el.examStage.querySelectorAll("[data-flag-idx]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const idx = Number(btn.dataset.flagIdx);
+        if (state.exam.flagged[idx]) delete state.exam.flagged[idx];
+        else state.exam.flagged[idx] = true;
+        updateExamDomSelection(idx);
+      });
+    });
+
+    el.examStage.querySelectorAll("[data-omr-idx]").forEach(cell => {
+      cell.addEventListener("click", () => {
+        const idx = Number(cell.dataset.omrIdx);
+        state.exam.currentIdx = idx;
+        setMobileOmrOpen(false);
+        saveActiveExam();
+        if (state.exam.view === "single") renderExamActive();
+        else {
+          const target = document.getElementById(`examQ_${idx}`);
+          if (target && typeof target.scrollIntoView === "function") target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    el.examStage.querySelectorAll("[data-exam-view]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.exam.view = btn.dataset.examView;
+        saveActiveExam();
+        renderExamActive();
+      });
+    });
+
+    const pBtn = document.getElementById("btnExamPrevQ");
+    const nBtn = document.getElementById("btnExamNextQ");
+    if (pBtn) pBtn.addEventListener("click", () => { state.exam.currentIdx = Math.max(0, state.exam.currentIdx - 1); saveActiveExam(); renderExamActive(); });
+    if (nBtn) nBtn.addEventListener("click", () => { state.exam.currentIdx = Math.min(items.length - 1, state.exam.currentIdx + 1); saveActiveExam(); renderExamActive(); });
+
+    const oBtn = document.getElementById("btnMobOpenOmr");
+    const cBtn = document.getElementById("btnMobCloseOmr");
+    const bd = document.getElementById("omrMobileBackdrop");
+    const mSub = document.getElementById("btnMobSubmitExam");
+    if (oBtn) oBtn.addEventListener("click", () => setMobileOmrOpen(true));
+    if (cBtn) cBtn.addEventListener("click", () => setMobileOmrOpen(false));
+    if (bd) bd.addEventListener("click", () => setMobileOmrOpen(false));
+    if (mSub) mSub.addEventListener("click", () => submitExam(false));
+
+    const paper = document.getElementById("examPaperSheet");
+    if (isSingle && paper) {
+      attachSwipe(
+        paper,
+        () => { if (state.exam.currentIdx < items.length - 1) { state.exam.currentIdx++; saveActiveExam(); renderExamActive(); } },
+        () => { if (state.exam.currentIdx > 0) { state.exam.currentIdx--; saveActiveExam(); renderExamActive(); } }
+      );
+    }
+
+    const sub = document.getElementById("btnSubmitExam");
+    const can = document.getElementById("btnCancelExam");
+    if (sub) sub.addEventListener("click", () => submitExam(false));
+    if (can) can.addEventListener("click", cancelActiveExam);
+  }
+
+  function renderExamFinished() {
+    const items = state.exam.items;
+    const total = items.length || 1;
+    let right = 0, blank = 0;
+    const missedIds = [];
+    const topicStats = new Map();
+
+    items.forEach((it, idx) => {
+      const picked = state.exam.answers[idx] || null;
+      const isRight = picked === it.correctLetter;
+      if (isRight) right += 1;
+      else { if (!picked) blank += 1; missedIds.push(it.q.id); }
+
+      const tid = it.q.topic;
+      if (!topicStats.has(tid)) topicStats.set(tid, { topic: TOPIC_MAP.get(tid), right: 0, total: 0 });
+      const ts = topicStats.get(tid);
+      ts.total += 1;
+      if (isRight) ts.right += 1;
+    });
+
+    const wrongCount = total - right;
+    const score = Number(((right / total) * 10).toFixed(1));
+    const isPass = score >= 5.0;
+    const grade = score >= 9 ? "Xuất sắc" : score >= 8 ? "Giỏi" : score >= 7 ? "Khá" : score >= 5 ? "Đạt" : "Chưa đạt";
+
+    const sortedDiag = [...topicStats.values()].sort((a, b) => (a.right / a.total) - (b.right / b.total));
+    const diagHtml = sortedDiag.map(d => {
+      const pct = Math.round((d.right / d.total) * 100);
+      const cls = pct < 60 ? "is-weak" : pct < 80 ? "is-mid" : "";
+      return `
+        <div class="diag-item">
+          <div class="diag-head">
+            <span>CĐ ${d.topic.id}: ${escapeHtml(d.topic.short)}</span>
+            <span>${d.right}/${d.total} (${pct}%)</span>
+          </div>
+          <div class="diag-bar"><div class="diag-fill ${cls}" style="width:${pct}%"></div></div>
+        </div>
+      `;
+    }).join("");
+
+    const rf = state.exam.reviewFilter;
+    const reviewed = items
+      .map((it, idx) => ({
+        it,
+        picked: state.exam.answers[idx] || null,
+        isRight: state.exam.answers[idx] === it.correctLetter,
+        isFlagged: !!state.exam.flagged[idx]
+      }))
+      .filter(r => rf === "wrong" ? !r.isRight : rf === "ok" ? r.isRight : rf === "flagged" ? r.isFlagged : true);
+
+    el.examStage.innerHTML = `
+      <div class="result-sheet">
+        <div class="result-top">
+          <div class="score-stamp${isPass ? " is-pass" : ""}">
+            <div class="score-stamp-num">${score.toFixed(1)} / 10</div>
+            <div class="score-stamp-grade">${grade}</div>
+          </div>
+          <div class="result-summary-text">
+            <span class="eyebrow">KẾT QUẢ · MÃ ĐỀ ${state.exam.code}</span>
+            <h2>${isPass ? "Đạt yêu cầu bài thi thử" : "Chưa đạt 5.0 — Ôn lại các chương yếu bên dưới"}</h2>
+            <p class="result-kpis">Đúng ${right}/${total} · Sai ${wrongCount - blank} · Bỏ trống ${blank} · Thời gian ${formatDurationVi(state.exam.elapsedSec)}</p>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          ${wrongCount > 0 ? `<button type="button" class="primary-btn" id="btnSyncExamWrong">Đưa ${wrongCount} câu sai vào Cần nhồi &amp; Luyện ngay →</button>` : ""}
+          <button type="button" class="secondary-btn" id="btnNewExamPaper">Tạo đề mới 50 câu</button>
+          <button type="button" class="quiet-btn" id="btnBackExamCover">Về phiếu thi</button>
+        </div>
+
+        <div class="diag-grid">${diagHtml}</div>
+      </div>
+
+      <div class="segmented">
+        <button type="button" class="seg-btn${rf === "all" ? " is-active" : ""}" data-rf="all">Tất cả (${total})</button>
+        <button type="button" class="seg-btn${rf === "wrong" ? " is-active" : ""}" data-rf="wrong">Sai / Trống (${wrongCount})</button>
+        <button type="button" class="seg-btn${rf === "ok" ? " is-active" : ""}" data-rf="ok">Đúng (${right})</button>
+        <button type="button" class="seg-btn${rf === "flagged" ? " is-active" : ""}" data-rf="flagged">Phân vân</button>
+      </div>
+
+      <div class="study-list">
+        ${reviewed.map(r => {
+          const topic = TOPIC_MAP.get(r.it.q.topic);
+          const st = r.isRight ? `✓ Đúng (${r.picked})` : r.picked ? `✗ Chọn ${r.picked} · Đúng: ${r.it.correctLetter}` : `✗ Bỏ trống · Đúng: ${r.it.correctLetter}`;
+          return `
+            <article class="review-card${r.isRight ? "" : " is-wrong"}">
+              <div class="card-meta-text">
+                <span class="meta-id">Câu ${r.it.num} (#${r.it.q.id})</span>
+                <span class="meta-sep">·</span>
+                <span>CĐ ${topic.id}: ${escapeHtml(topic.short)}</span>
+                <span class="meta-sep">·</span>
+                <span class="meta-state ${r.isRight ? "lv-solid" : "lv-wrong"}">${st}</span>
+              </div>
+              <div class="list-card-q">${renderQuestionHtml(r.it.q)}</div>
+              <div class="review-opt-list">
+                ${["A", "B", "C", "D"].map(l => {
+                  const cls = ["review-opt"];
+                  if (l === r.it.correctLetter) cls.push("is-correct");
+                  else if (l === r.picked && !r.isRight) cls.push("is-picked-wrong");
+                  return `<div class="${cls.join(" ")}"><strong>${l}.</strong> ${escapeHtml(r.it.displayOpts[l])}</div>`;
+                }).join("")}
+              </div>
+              <div class="reveal-formula">
+                <span class="rf-cue">${highlightKw(r.it.q.cue)}</span>
+                <span class="rf-arrow">→</span>
+                <strong class="rf-anchor">${highlightKw(r.it.q.anchor)}</strong>
+              </div>
+              <p class="reveal-tip"><strong>Mẹo:</strong> ${highlightKw(r.it.q.tip)}</p>
+              <p class="reveal-explain">${highlightKw(r.it.q.explain)}</p>
+            </article>
+          `;
+        }).join("")}
+      </div>
+    `;
+
+    el.examStage.querySelectorAll("[data-rf]").forEach(btn => {
+      btn.addEventListener("click", () => { state.exam.reviewFilter = btn.dataset.rf; renderExamFinished(); });
+    });
+    const bSync = document.getElementById("btnSyncExamWrong");
+    if (bSync) {
+      bSync.addEventListener("click", () => {
+        missedIds.forEach(id => { state.mastery[id] = -1; });
+        saveState();
+        state.topicId = 0;
+        state.filter = "wrong";
+        state.mode = "sprint";
+        resetDeckPosition();
+      });
+    }
+    const bNew = document.getElementById("btnNewExamPaper");
+    const bCov = document.getElementById("btnBackExamCover");
+    if (bNew) bNew.addEventListener("click", startNewExam);
+    if (bCov) bCov.addEventListener("click", () => { state.exam.phase = "idle"; render(); });
+  }
+
+  // ==========================================
+  // 250-QUESTION MAP DRAWER
+  // ==========================================
   function openMap() {
     const deck = getFilteredQuestions();
-    const currentId = state.mode === "sprint"
-      ? state.sprintQueue[state.sprintPos]?.q.id
-      : deck[state.flashIdx]?.id;
+    const list = deck.length ? deck : ALL_QUESTIONS;
+    const curId = state.mode === "sprint" && state.sprintQueue[state.sprintPos]
+      ? state.sprintQueue[state.sprintPos].q.id
+      : state.mode === "memory" && state.memorySub === "flashcard" && deck[state.flashIdx]
+        ? deck[state.flashIdx].id
+        : null;
 
     const frag = document.createDocumentFragment();
-    for (let i = 0; i < deck.length; i++) {
-      const q = deck[i];
+    list.forEach((q, i) => {
       const lv = getMastery(q.id);
       const cell = document.createElement("button");
+      cell.type = "button";
       const cls = ["map-cell"];
       if (lv >= 2) cls.push("is-solid");
       else if (lv === 1) cls.push("is-learn");
       else if (lv === -1) cls.push("is-wrong");
       if (state.starred[q.id]) cls.push("is-starred");
-      if (q.id === currentId) cls.push("is-current");
+      if (q.id === curId) cls.push("is-current");
       cell.className = cls.join(" ");
       cell.textContent = String(q.id);
-      cell.title = `#${q.id}: ${q.cue} → ${q.anchor}`;
+      cell.title = `Câu #${q.id}: ${q.cue}`;
       cell.addEventListener("click", () => {
-        if (state.mode === "flashcard") {
+        if (state.mode !== "sprint" && !(state.mode === "memory" && state.memorySub === "flashcard")) {
+          state.mode = "sprint";
+        }
+        if (state.mode === "sprint") {
+          buildSprintRound(list, Math.floor(i / SPRINT_SIZE));
+          state.sprintPos = i % SPRINT_SIZE;
+        } else {
           state.flashIdx = i;
           state.flipped = false;
-        } else {
-          state.mode = "sprint";
-          buildSprintRound(deck, Math.floor(i / SPRINT_SIZE), q.id);
         }
         closeMap();
         render();
       });
       frag.appendChild(cell);
-    }
+    });
 
     el.mapGrid.innerHTML = "";
     el.mapGrid.appendChild(frag);
@@ -1141,7 +1773,9 @@
     el.mapBackdrop.hidden = true;
   }
 
-  // --- Shared Helpers ---
+  // ==========================================
+  // HELPERS & EVENT WIRING
+  // ==========================================
   function updateStarBtn(btn, id) {
     const starred = !!state.starred[id];
     btn.classList.toggle("is-starred", starred);
@@ -1164,15 +1798,38 @@
     render();
   }
 
-  function selectTopic(topicId) {
-    state.topicId = topicId;
-    resetDeckPosition();
+  function attachSwipe(targetEl, onLeft, onRight) {
+    if (!targetEl) return;
+    let sx = 0, sy = 0, tracking = false;
+    targetEl.addEventListener("touchstart", e => {
+      if (e.touches.length !== 1) return;
+      sx = e.touches[0].clientX; sy = e.touches[0].clientY; tracking = true;
+    }, { passive: true });
+    targetEl.addEventListener("touchend", e => {
+      if (!tracking || !e.changedTouches.length) return;
+      tracking = false;
+      const dx = e.changedTouches[0].clientX - sx;
+      const dy = e.changedTouches[0].clientY - sy;
+      if (Math.abs(dx) >= 58 && Math.abs(dx) > Math.abs(dy) * 1.5) {
+        if (dx < 0) onLeft(); else onRight();
+      }
+    }, { passive: true });
   }
 
-  // --- Event Wiring ---
   el.modeTabs.forEach(tab => {
     tab.addEventListener("click", () => {
-      state.mode = tab.dataset.mode;
+      const next = tab.dataset.mode;
+      if (state.mode === "exam" && state.exam.phase === "active" && next !== "exam") {
+        if (!confirm("Bạn đang trong phòng thi đóng sách! Rời tab sẽ hủy bài thi chưa nộp?")) return;
+        stopExamTimer();
+        clearSavedExam();
+        state.exam.omrOpen = false;
+        state.exam.phase = "idle";
+      }
+      state.mode = next;
+      if (typeof tab.scrollIntoView === "function") {
+        tab.scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" });
+      }
       if (state.mode === "sprint" && !state.sprintQueue.length) {
         buildSprintRound(getFilteredQuestions(), state.roundIdx);
       }
@@ -1180,11 +1837,14 @@
     });
   });
 
-  el.filterChips.forEach(chip => {
-    chip.addEventListener("click", () => {
-      state.filter = chip.dataset.filter;
-      resetDeckPosition();
-    });
+  el.topicSelect.addEventListener("change", () => {
+    state.topicId = Number(el.topicSelect.value) || 0;
+    resetDeckPosition();
+  });
+
+  el.filterSelect.addEventListener("change", () => {
+    state.filter = el.filterSelect.value;
+    resetDeckPosition();
   });
 
   el.searchInput.addEventListener("input", () => {
@@ -1213,12 +1873,10 @@
 
   el.btnOpenMap.addEventListener("click", openMap);
   el.btnCloseMap.addEventListener("click", closeMap);
-  el.mapBackdrop.addEventListener("click", e => {
-    if (e.target === el.mapBackdrop) closeMap();
-  });
+  el.mapBackdrop.addEventListener("click", e => { if (e.target === el.mapBackdrop) closeMap(); });
 
   el.btnResetProgress.addEventListener("click", () => {
-    if (!confirm("Xóa toàn bộ tiến độ (Thuộc chắc / Đang nhớ / Cần nhồi) để học lại từ đầu?")) return;
+    if (!confirm("Xóa toàn bộ tiến độ học để ôn lại từ đầu?")) return;
     state.mastery = {};
     state.streak = 0;
     saveState();
@@ -1234,18 +1892,13 @@
 
   el.btnOpenTopicGuide.addEventListener("click", () => {
     state.mode = "guide";
+    state.guideSub = "cheatsheet";
     render();
   });
 
-  // Sprint events
-  el.btnPrevRound.addEventListener("click", () => {
-    buildSprintRound(getFilteredQuestions(), state.roundIdx - 1);
-    render();
-  });
-  el.btnNextRound.addEventListener("click", () => {
-    buildSprintRound(getFilteredQuestions(), state.roundIdx + 1);
-    render();
-  });
+  // Sprint Controls
+  el.btnPrevRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx - 1); render(); });
+  el.btnNextRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx + 1); render(); });
   el.btnPrevQuiz.addEventListener("click", () => stepSprint(-1));
   el.btnNextQuiz.addEventListener("click", () => stepSprint(1));
   el.btnPeekAnswer.addEventListener("click", peekSprintAnswer);
@@ -1257,108 +1910,51 @@
     const entry = state.sprintQueue[state.sprintPos];
     if (entry) toggleStar(entry.q.id);
   });
-  el.btnRetryRound.addEventListener("click", () => {
-    buildSprintRound(getFilteredQuestions(), state.roundIdx);
-    render();
-  });
-  el.btnGoNextRound.addEventListener("click", () => {
-    buildSprintRound(getFilteredQuestions(), state.roundIdx + 1);
-    render();
-  });
+  el.btnRetryRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx); render(); });
+  el.btnGoNextRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx + 1); render(); });
 
-  // Pairs events
-  el.btnToggleMaskPairs.addEventListener("click", () => {
-    state.maskPairs = !state.maskPairs;
-    render();
-  });
-
-  // Flashcard events
-  el.flashCard.addEventListener("click", () => {
-    state.flipped = !state.flipped;
-    render();
-  });
-  el.chkFlashShowOpts.addEventListener("change", () => {
-    state.flashShowOpts = el.chkFlashShowOpts.checked;
-    render();
-  });
+  // Flashcard Controls
+  el.flashCard.addEventListener("click", () => { state.flipped = !state.flipped; render(); });
+  el.chkFlashShowOpts.addEventListener("change", () => { state.flashShowOpts = el.chkFlashShowOpts.checked; render(); });
   el.btnSpeakFlash.addEventListener("click", () => {
-    const deck = getFilteredQuestions();
-    if (deck[state.flashIdx]) speakItem(deck[state.flashIdx], state.flipped);
-  });
-  el.flashStarBtn.addEventListener("click", () => {
-    const deck = getFilteredQuestions();
-    if (deck[state.flashIdx]) toggleStar(deck[state.flashIdx].id);
+    const d = getFilteredQuestions();
+    if (d[state.flashIdx]) speakItem(d[state.flashIdx], state.flipped);
   });
   el.btnPrevFlash.addEventListener("click", () => stepFlash(-1));
   el.btnNextFlash.addEventListener("click", () => stepFlash(1));
   el.btnFlashAgain.addEventListener("click", () => rateFlashcard(-1));
   el.btnFlashHard.addEventListener("click", () => rateFlashcard(1));
   el.btnFlashGood.addEventListener("click", () => rateFlashcard(2));
-
-  // List events
-  el.btnToggleRevealAll.addEventListener("click", () => {
-    state.revealAllList = !state.revealAllList;
-    render();
+  el.flashStarBtn.addEventListener("click", () => {
+    const d = getFilteredQuestions();
+    if (d[state.flashIdx]) toggleStar(d[state.flashIdx].id);
   });
-
-  // Touch Swipe Left/Right
-  function attachSwipe(targetEl, onLeft, onRight) {
-    if (!targetEl) return;
-    let sx = 0, sy = 0, active = false;
-    targetEl.addEventListener("touchstart", e => {
-      if (e.touches.length !== 1) return;
-      sx = e.touches[0].clientX;
-      sy = e.touches[0].clientY;
-      active = true;
-    }, { passive: true });
-    targetEl.addEventListener("touchend", e => {
-      if (!active || !e.changedTouches.length) return;
-      active = false;
-      const dx = e.changedTouches[0].clientX - sx;
-      const dy = e.changedTouches[0].clientY - sy;
-      if (Math.abs(dx) >= 58 && Math.abs(dx) > Math.abs(dy) * 1.5) {
-        if (dx < 0) onLeft();
-        else onRight();
-      }
-    }, { passive: true });
-  }
 
   attachSwipe(el.quizCard, () => stepSprint(1), () => stepSprint(-1));
   attachSwipe(el.flashCard, () => stepFlash(1), () => stepFlash(-1));
 
   // Keyboard Shortcuts
   document.addEventListener("keydown", e => {
-    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA")) return;
-    if (!el.mapBackdrop.hidden) {
-      if (e.key === "Escape") closeMap();
-      return;
-    }
+    if (e.target && (e.target.tagName === "INPUT" || e.target.tagName === "TEXTAREA" || e.target.tagName === "SELECT")) return;
+    if (!el.mapBackdrop.hidden) { if (e.key === "Escape") closeMap(); return; }
 
     const key = e.key.toLowerCase();
-
     if (state.mode === "sprint" && !state.sprintDone) {
       const entry = state.sprintQueue[state.sprintPos];
       if (!entry) return;
       if (key === "s") { e.preventDefault(); toggleStar(entry.q.id); return; }
       if (key === "v") { e.preventDefault(); speakItem(entry.q, entry.choice !== null); return; }
       const pickMap = { "1": "A", "2": "B", "3": "C", "4": "D", a: "A", b: "B", c: "C", d: "D" };
-      if (pickMap[key] && entry.choice === null) {
-        e.preventDefault();
-        handleSprintAnswer(pickMap[key]);
-      } else if (e.key === "ArrowRight" || (e.key === "Enter" && entry.choice !== null)) {
-        e.preventDefault();
-        stepSprint(1);
-      } else if (e.key === "ArrowLeft") {
-        e.preventDefault();
-        stepSprint(-1);
-      }
-    } else if (state.mode === "flashcard") {
+      if (pickMap[key] && entry.choice === null) { e.preventDefault(); handleSprintAnswer(entry, pickMap[key]); }
+      else if (e.key === "ArrowRight" || (e.key === "Enter" && entry.choice !== null)) { e.preventDefault(); stepSprint(1); }
+      else if (e.key === "ArrowLeft") { e.preventDefault(); stepSprint(-1); }
+    } else if (state.mode === "memory" && state.memorySub === "flashcard") {
       const deck = getFilteredQuestions();
       const item = deck[state.flashIdx];
       if (!item) return;
-      if (key === "s") { e.preventDefault(); toggleStar(item.id); return; }
-      if (key === "v") { e.preventDefault(); speakItem(item, state.flipped); return; }
-      if (e.code === "Space") { e.preventDefault(); state.flipped = !state.flipped; render(); }
+      if (key === "s") { e.preventDefault(); toggleStar(item.id); }
+      else if (key === "v") { e.preventDefault(); speakItem(item, state.flipped); }
+      else if (e.code === "Space") { e.preventDefault(); state.flipped = !state.flipped; render(); }
       else if (e.key === "1") { e.preventDefault(); rateFlashcard(-1); }
       else if (e.key === "2") { e.preventDefault(); rateFlashcard(1); }
       else if (e.key === "3") { e.preventDefault(); rateFlashcard(2); }
@@ -1367,7 +1963,22 @@
     }
   });
 
-  // Service Worker registration
+  // Mobile lock-screen / reload resilience
+  document.addEventListener("visibilitychange", () => {
+    if (!document.hidden && state.exam.phase === "active") syncExamClock();
+  });
+  window.addEventListener("focus", () => {
+    if (state.exam.phase === "active") syncExamClock();
+  });
+  window.addEventListener("beforeunload", e => {
+    if (state.exam.phase === "active") {
+      saveActiveExam();
+      e.preventDefault();
+      e.returnValue = "";
+    }
+  });
+
+  // Offline Service Worker
   if ("serviceWorker" in navigator && (location.protocol === "https:" || location.protocol === "http:")) {
     window.addEventListener("load", () => {
       navigator.serviceWorker.register("./sw.js").catch(() => {});
@@ -1379,5 +1990,6 @@
   applyTheme();
   applySoundUI();
   buildSprintRound(getFilteredQuestions(), 0);
+  restoreActiveExam();
   render();
 })();
