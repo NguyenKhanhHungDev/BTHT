@@ -43,6 +43,7 @@
     // Flashcard
     flashIdx: 0,
     flipped: false,
+    flashShuffle: { id: null, displayOpts: null, correctLetter: null },
 
     // Persisted mastery: { [id]: -1 (wrong) | 1 (learning 1x) | 2 (solid 2x+) }
     mastery: {},
@@ -514,12 +515,39 @@
     return Math.max(1, getSprintRounds(deck).length);
   }
 
+  function shuffleQuestionOptions(q, avoidLetter = null) {
+    const letters = ["A", "B", "C", "D"];
+    let order = shuffleArray(letters);
+    if (avoidLetter) {
+      const targetPos = letters.indexOf(avoidLetter);
+      if (order[targetPos] === q.ans) {
+        // Swap correct answer to a different slot so re-queued questions never stay on the same letter
+        const alt = (targetPos + 1 + Math.floor(Math.random() * 3)) % 4;
+        [order[targetPos], order[alt]] = [order[alt], order[targetPos]];
+      }
+    }
+    const displayOpts = {};
+    let correctLetter = q.ans;
+    order.forEach((orig, idx) => {
+      const nl = letters[idx];
+      displayOpts[nl] = q.opts[orig];
+      if (orig === q.ans) correctLetter = nl;
+    });
+    return { displayOpts, correctLetter };
+  }
+
   function buildSprintRound(deck, roundIdx) {
     const rounds = getSprintRounds(deck);
     const totalRounds = Math.max(1, rounds.length);
     state.roundIdx = Math.max(0, Math.min(totalRounds - 1, roundIdx));
     const slice = rounds[state.roundIdx] ? rounds[state.roundIdx].items : [];
-    state.sprintQueue = slice.map(q => ({ q, isRequeue: false, result: null, choice: null }));
+    state.sprintQueue = slice.map(q => ({
+      q,
+      isRequeue: false,
+      result: null,
+      choice: null,
+      ...shuffleQuestionOptions(q)
+    }));
     state.sprintPos = 0;
     state.sprintDone = false;
   }
@@ -809,6 +837,8 @@
     el.quizQuestion.innerHTML = renderQuestionHtml(item);
 
     const answered = entry.choice !== null;
+    const opts = entry.displayOpts || item.opts;
+    const correctAns = entry.correctLetter || item.ans;
     el.quizOptions.innerHTML = "";
     ["A", "B", "C", "D"].forEach(letter => {
       const btn = document.createElement("button");
@@ -818,14 +848,14 @@
 
       let badge = "";
       if (answered) {
-        if (letter === item.ans) { btn.classList.add("is-correct"); badge = "✓"; }
+        if (letter === correctAns) { btn.classList.add("is-correct"); badge = "✓"; }
         else if (letter === entry.choice) { btn.classList.add("is-wrong"); badge = "✗"; }
         else { btn.classList.add("is-dimmed"); }
       }
 
       btn.innerHTML = `
         <span class="option-letter">${letter}</span>
-        <span>${escapeHtml(item.opts[letter])}</span>
+        <span>${escapeHtml(opts[letter])}</span>
         <span class="option-badge">${badge}</span>
       `;
       btn.addEventListener("click", () => handleSprintAnswer(entry, letter));
@@ -835,18 +865,18 @@
     if (answered) {
       el.quizFeedback.hidden = false;
       el.btnPeekAnswer.hidden = true;
-      if (entry.choice === item.ans) {
+      if (entry.choice === correctAns) {
         const solid = getMastery(item.id) >= 2;
         el.feedbackStatus.className = "reveal-status is-ok";
         el.feedbackStatus.textContent = solid
-          ? `✓ Chính xác (${item.ans}) · Đã lên Thuộc chắc`
-          : `✓ Chính xác (${item.ans}) · Đang nhớ 1/2`;
+          ? `✓ Chính xác (${correctAns}) · Đã lên Thuộc chắc`
+          : `✓ Chính xác (${correctAns}) · Đang nhớ 1/2`;
       } else if (entry.choice === "PEEK") {
         el.feedbackStatus.className = "reveal-status is-peek";
-        el.feedbackStatus.textContent = `Đáp án đúng: ${item.ans} · Sẽ hỏi lại sau 3 câu`;
+        el.feedbackStatus.textContent = `Đáp án đúng: ${correctAns} · Sẽ hỏi lại sau 3 câu (đã đảo vị trí)`;
       } else {
         el.feedbackStatus.className = "reveal-status is-err";
-        el.feedbackStatus.textContent = `✗ Bạn chọn ${entry.choice}, đáp án đúng là ${item.ans} · Sẽ hỏi lại sau 3 câu`;
+        el.feedbackStatus.textContent = `✗ Bạn chọn ${entry.choice}, đáp án đúng là ${correctAns} · Sẽ hỏi lại sau 3 câu (đã đảo vị trí)`;
       }
       el.quizFormulaCue.innerHTML = highlightKw(item.cue);
       el.quizFormulaAnchor.innerHTML = highlightKw(item.anchor);
@@ -858,20 +888,29 @@
     }
 
     el.btnPrevQuiz.disabled = state.sprintPos === 0;
-    el.btnNextQuiz.textContent = state.sprintPos >= state.sprintQueue.length - 1 ? "Chốt chặng" : "Câu tiếp →";
+    el.btnNextQuiz.textContent = state.sprintPos >= state.sprintQueue.length - 1
+      ? (state.sprintMode === "chapter" ? "Chốt chương" : "Chốt chặng")
+      : "Câu tiếp →";
   }
 
-  function scheduleRequeue(item) {
+  function scheduleRequeue(item, avoidLetter = null) {
     const alreadyQueued = state.sprintQueue.slice(state.sprintPos + 1).some(e => e.q.id === item.id);
     if (alreadyQueued) return;
     const insertAt = Math.min(state.sprintPos + 4, state.sprintQueue.length);
-    state.sprintQueue.splice(insertAt, 0, { q: item, isRequeue: true, result: null, choice: null });
+    state.sprintQueue.splice(insertAt, 0, {
+      q: item,
+      isRequeue: true,
+      result: null,
+      choice: null,
+      ...shuffleQuestionOptions(item, avoidLetter)
+    });
   }
 
   function handleSprintAnswer(entry, letter) {
     if (entry.choice !== null) return;
+    const correctAns = entry.correctLetter || entry.q.ans;
     entry.choice = letter;
-    if (letter === entry.q.ans) {
+    if (letter === correctAns) {
       entry.result = "ok";
       promoteMastery(entry.q.id);
       state.streak += 1;
@@ -880,7 +919,7 @@
       entry.result = "wrong";
       state.mastery[entry.q.id] = -1;
       state.streak = 0;
-      scheduleRequeue(entry.q);
+      scheduleRequeue(entry.q, correctAns);
       playTone("wrong");
     }
     saveState();
@@ -891,11 +930,12 @@
     if (state.sprintDone) return;
     const entry = state.sprintQueue[state.sprintPos];
     if (!entry || entry.choice !== null) return;
+    const correctAns = entry.correctLetter || entry.q.ans;
     entry.choice = "PEEK";
     entry.result = "wrong";
     state.mastery[entry.q.id] = -1;
     state.streak = 0;
-    scheduleRequeue(entry.q);
+    scheduleRequeue(entry.q, correctAns);
     playTone("wrong");
     saveState();
     render();
@@ -979,16 +1019,24 @@
     renderMasteryText(el.flashMasteryBadge, item.id);
     updateStarBtn(el.flashStarBtn, item.id);
 
+    if (state.flashShuffle.id !== item.id) {
+      state.flashShuffle = { id: item.id, ...shuffleQuestionOptions(item) };
+    }
+    const fOpts = state.flashShuffle.displayOpts || item.opts;
+    const fAns = state.flashShuffle.correctLetter || item.ans;
+
     el.flashCard.classList.toggle("is-flipped", state.flipped);
     el.flashQuestion.innerHTML = renderQuestionHtml(item);
     el.chkFlashShowOpts.checked = state.flashShowOpts;
     el.flashChoices.hidden = !state.flashShowOpts;
     el.flashChoices.innerHTML = ["A", "B", "C", "D"]
-      .map(l => `<li><strong>${l}.</strong> ${escapeHtml(item.opts[l])}</li>`).join("");
+      .map(l => `<li><strong>${l}.</strong> ${escapeHtml(fOpts[l])}</li>`).join("");
 
     el.flashFormulaCue.innerHTML = highlightKw(item.cue);
     el.flashFormulaAnchor.innerHTML = highlightKw(item.anchor);
-    el.flashAnswer.textContent = `Đáp án ${item.ans}: ${item.opts[item.ans]}`;
+    el.flashAnswer.textContent = state.flashShowOpts
+      ? `Đáp án ${fAns}: ${fOpts[fAns]}`
+      : `Đáp án đúng: ${item.opts[item.ans]}`;
     el.flashTip.innerHTML = highlightKw(item.tip);
     el.flashExplain.innerHTML = highlightKw(item.explain);
     el.btnPrevFlash.disabled = state.flashIdx === 0;
@@ -1011,6 +1059,7 @@
     if (delta > 0 && state.flashIdx >= deck.length - 1) state.flashIdx = 0;
     else state.flashIdx = Math.max(0, Math.min(deck.length - 1, state.flashIdx + delta));
     state.flipped = false;
+    state.flashShuffle = { id: null, displayOpts: null, correctLetter: null };
     saveState();
     render();
   }
