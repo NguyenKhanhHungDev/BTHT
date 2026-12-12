@@ -35,6 +35,10 @@
         </nav>
 
         <div class="topbar-actions">
+          <button class="icon-btn sync-trigger" id="btnOpenSync" title="Đồng bộ Laptop ↔ Điện thoại" aria-label="Mở đồng bộ đám mây">
+            <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
+            <span aria-hidden="true">☁</span>
+          </button>
           <button class="icon-btn" id="btnOpenMap" title="Bản đồ 250 câu" aria-label="Mở bản đồ 250 câu">
             <span aria-hidden="true">☰</span>
           </button>
@@ -324,8 +328,123 @@
     </div>
   </div>
 
+  <!-- Cloud Sync & Phone Pairing Modal -->
+  <div class="drawer-backdrop" id="syncBackdrop" hidden>
+    <div class="drawer-panel sync-panel" role="dialog" aria-modal="true" aria-labelledby="syncTitle">
+      <div class="drawer-head">
+        <div>
+          <h2 id="syncTitle">☁️ Đồng bộ Laptop ↔ Điện thoại</h2>
+          <p class="drawer-sub">Tự động gộp thông minh từng câu — không mất tiến độ giữa 2 máy</p>
+        </div>
+        <button type="button" class="icon-btn" id="btnCloseSync" aria-label="Đóng hộp thoại đồng bộ">✕</button>
+      </div>
+
+      <div class="sync-body">
+        <div class="sync-tabs" role="tablist">
+          <button type="button" class="sync-tab is-active" data-sync-tab="cloud" role="tab" aria-selected="true">☁️ Tự động (GitHub Gist)</button>
+          <button type="button" class="sync-tab" data-sync-tab="quick" role="tab" aria-selected="false">⚡ Chuyển nhanh QR / Mã</button>
+        </div>
+
+        <!-- TAB 1: Automatic GitHub Gist Cloud Sync -->
+        <div class="sync-pane" id="syncPaneCloud">
+          <!-- Setup state -->
+          <div id="syncSetupView">
+            <div class="sync-steps">
+              <div class="sync-step-row">
+                <span class="step-badge">1</span>
+                <div>
+                  <strong>Tạo khóa riêng tư (1 lần duy nhất):</strong>
+                  <p>Bấm nút dưới để mở GitHub đã tích sẵn duy nhất quyền <code>gist</code> → kéo xuống bấm <strong>Generate token</strong> rồi copy.</p>
+                  <a class="secondary-btn sync-link-btn" href="https://github.com/settings/tokens/new?scopes=gist&description=BTHT-OnTap-Sync" target="_blank" rel="noopener noreferrer">🔑 Mở trang tạo Token trên GitHub ↗</a>
+                </div>
+              </div>
+              <div class="sync-step-row">
+                <span class="step-badge">2</span>
+                <div class="sync-form">
+                  <label for="syncTokenInput"><strong>Dán GitHub Token vào đây:</strong></label>
+                  <input type="password" id="syncTokenInput" class="sync-input" placeholder="ghp_xxxxxxxxxxxxxxxxxxxx" autocomplete="off" spellcheck="false" />
+                  <details class="sync-advanced">
+                    <summary>Tùy chọn: Nhập Gist ID có sẵn (bỏ trống sẽ tự tìm / tạo mới)</summary>
+                    <input type="text" id="syncGistInput" class="sync-input" placeholder="Để trống nếu kết nối lần đầu..." autocomplete="off" spellcheck="false" />
+                  </details>
+                  <button type="button" class="primary-btn" id="btnConnectGist">☁️ Kết nối &amp; Tự động đồng bộ</button>
+                  <p class="sync-note">🔒 Token chỉ lưu trong trình duyệt máy bạn và gửi trực tiếp tới GitHub API.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Connected state -->
+          <div id="syncConnectedView" hidden>
+            <div class="sync-connected-card">
+              <div class="sync-connected-head">
+                <span class="sync-ok-badge">✓ Đang bật tự động đồng bộ 2 chiều</span>
+                <span class="sync-time" id="syncLastTime">Vừa đồng bộ</span>
+              </div>
+              <p class="sync-connected-desc">Mọi câu trả lời, sao ★ và lịch sử thi thử sẽ tự đẩy lên Secret Gist riêng tư sau 1,5 giây và tự tải về khi mở máy kia.</p>
+              <div class="sync-btn-row">
+                <button type="button" class="primary-btn" id="btnSyncNow">↻ Đồng bộ ngay</button>
+                <button type="button" class="secondary-btn" id="btnShowPairQR">📱 Hiện QR ghép điện thoại</button>
+              </div>
+            </div>
+
+            <!-- Phone Pairing QR Box -->
+            <div class="qr-card" id="pairQrCard" hidden>
+              <div class="qr-card-head">
+                <strong>📱 Quét mã này bằng camera điện thoại</strong>
+                <span>Điện thoại sẽ tự kết nối đồng bộ luôn — không cần gõ lại Token!</span>
+              </div>
+              <div class="qr-box" id="pairQrBox"></div>
+              <div class="sync-btn-row">
+                <button type="button" class="secondary-btn" id="btnCopyPairLink">📋 Copy link ghép máy</button>
+                <button type="button" class="ghost-btn" id="btnHidePairQR">Ẩn mã QR</button>
+              </div>
+              <p class="sync-warn">⚠️ Mã QR chứa Token riêng tư của bạn — chỉ quét bằng điện thoại cá nhân, không gửi công khai.</p>
+            </div>
+
+            <div class="sync-footer-links">
+              <a id="syncGistLink" href="#" target="_blank" rel="noopener noreferrer" class="quiet-link">Xem Secret Gist trên GitHub ↗</a>
+              <button type="button" class="quiet-link danger-link" id="btnDisconnectGist">Ngắt kết nối trên máy này</button>
+            </div>
+          </div>
+
+          <div class="sync-msg" id="syncMsg" hidden></div>
+        </div>
+
+        <!-- TAB 2: Zero-Setup Quick QR / Code Transfer -->
+        <div class="sync-pane" id="syncPaneQuick" hidden>
+          <div class="qr-card">
+            <div class="qr-card-head">
+              <strong>⚡ Quét QR chuyển ngay tiến độ 250 câu (không cần Token)</strong>
+              <span>Quét bằng điện thoại sẽ tự gộp tiến độ hiện tại sang máy kia trong 2 giây.</span>
+            </div>
+            <div class="qr-box" id="snapQrBox"></div>
+            <div class="sync-btn-row">
+              <button type="button" class="primary-btn" id="btnCopySnapLink">📋 Copy link tiến độ</button>
+              <button type="button" class="secondary-btn" id="btnCopySnapCode">📄 Copy mã ngắn</button>
+            </div>
+          </div>
+
+          <div class="sync-import-box">
+            <label for="snapImportInput"><strong>Hoặc dán Link / Mã tiến độ từ máy khác:</strong></label>
+            <div class="sync-import-row">
+              <input type="text" id="snapImportInput" class="sync-input" placeholder="Dán link #snap=... hoặc mã ngắn..." autocomplete="off" />
+              <button type="button" class="secondary-btn" id="btnImportSnap">Nhập &amp; Gộp</button>
+            </div>
+          </div>
+          <div class="sync-msg" id="snapMsg" hidden></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Toast Feedback -->
+  <div class="toast-banner" id="syncToast" role="status" aria-live="polite" hidden></div>
+
   <script src="data.js"></script>
   <script src="knowledge.js"></script>
+  <script src="qr.js"></script>
   <script src="app.js"></script>
+  <script src="sync.js"></script>
 </body>
 </html>

@@ -45,7 +45,9 @@
 
     // Persisted mastery: { [id]: -1 (wrong) | 1 (learning 1x) | 2 (solid 2x+) }
     mastery: {},
+    masteryTs: {},
     starred: {},
+    starredTs: {},
     examHistory: [],
     lastSavedAt: 0,
 
@@ -196,13 +198,24 @@
   // ==========================================
   // PERSISTENCE (MASTERY + EXACT RESUME POSITION)
   // ==========================================
+  // Track previous mastery/starred to stamp exact per-question timestamps on every change
+  let prevMasterySnap = {};
+  let prevStarredSnap = {};
+
+  function syncPrevSnaps() {
+    prevMasterySnap = { ...state.mastery };
+    prevStarredSnap = { ...state.starred };
+  }
+
   function loadState() {
     try {
       let raw = localStorage.getItem(STORAGE_KEY);
       if (raw) {
         const saved = JSON.parse(raw);
         if (saved.mastery && typeof saved.mastery === "object") state.mastery = saved.mastery;
+        if (saved.masteryTs && typeof saved.masteryTs === "object") state.masteryTs = saved.masteryTs;
         if (saved.starred && typeof saved.starred === "object") state.starred = saved.starred;
+        if (saved.starredTs && typeof saved.starredTs === "object") state.starredTs = saved.starredTs;
         if (saved.theme === "dark" || saved.theme === "light") state.theme = saved.theme;
         if (typeof saved.streak === "number") state.streak = saved.streak;
         if (typeof saved.soundOn === "boolean") state.soundOn = saved.soundOn;
@@ -222,6 +235,7 @@
         if (typeof saved.roundIdx === "number" && saved.roundIdx >= 0) state.roundIdx = saved.roundIdx;
         if (typeof saved.sprintPos === "number" && saved.sprintPos >= 0) state.sprintPos = saved.sprintPos;
         if (typeof saved.flashIdx === "number" && saved.flashIdx >= 0) state.flashIdx = saved.flashIdx;
+        syncPrevSnaps();
         return;
       }
       for (const k of LEGACY_KEYS) {
@@ -238,18 +252,41 @@
         if (old.theme === "dark" || old.theme === "light") state.theme = old.theme;
         if (typeof old.streak === "number") state.streak = old.streak;
         if (typeof old.soundOn === "boolean") state.soundOn = old.soundOn;
-        saveState();
+        saveState(true);
         break;
       }
     } catch (_) {}
   }
 
-  function saveState() {
+  function saveState(skipCloudNotify = false) {
     try {
-      state.lastSavedAt = Date.now();
+      const now = Date.now();
+      let studyDataChanged = false;
+
+      if (!skipCloudNotify) {
+        const allMKeys = new Set([...Object.keys(prevMasterySnap), ...Object.keys(state.mastery)]);
+        for (const k of allMKeys) {
+          if ((prevMasterySnap[k] || 0) !== (state.mastery[k] || 0)) {
+            state.masteryTs[k] = now;
+            studyDataChanged = true;
+          }
+        }
+        const allSKeys = new Set([...Object.keys(prevStarredSnap), ...Object.keys(state.starred)]);
+        for (const k of allSKeys) {
+          if (Boolean(prevStarredSnap[k]) !== Boolean(state.starred[k])) {
+            state.starredTs[k] = now;
+            studyDataChanged = true;
+          }
+        }
+      }
+
+      syncPrevSnaps();
+      state.lastSavedAt = now;
       localStorage.setItem(STORAGE_KEY, JSON.stringify({
         mastery: state.mastery,
+        masteryTs: state.masteryTs,
         starred: state.starred,
+        starredTs: state.starredTs,
         theme: state.theme,
         streak: state.streak,
         soundOn: state.soundOn,
@@ -266,6 +303,10 @@
         sprintPos: state.sprintPos,
         flashIdx: state.flashIdx
       }));
+
+      if (!skipCloudNotify && window.BTHTSync && typeof window.BTHTSync.notifyLocalChange === "function") {
+        window.BTHTSync.notifyLocalChange(studyDataChanged);
+      }
     } catch (_) {}
   }
 
@@ -2199,6 +2240,35 @@
       navigator.serviceWorker.register("./sw.js").catch(() => {});
     });
   }
+
+  // Bridge for 2-Way Cloud Sync module (sync.js)
+  window.__BTHT_STUDY__ = {
+    getSnapshot() {
+      return {
+        v: 3,
+        mastery: { ...state.mastery },
+        masteryTs: { ...state.masteryTs },
+        starred: { ...state.starred },
+        starredTs: { ...state.starredTs },
+        streak: state.streak,
+        examHistory: state.examHistory.slice(0, 10),
+        lastSavedAt: state.lastSavedAt
+      };
+    },
+    applyMerged(merged) {
+      if (!merged || typeof merged !== "object") return;
+      state.mastery = merged.mastery && typeof merged.mastery === "object" ? { ...merged.mastery } : {};
+      state.masteryTs = merged.masteryTs && typeof merged.masteryTs === "object" ? { ...merged.masteryTs } : {};
+      state.starred = merged.starred && typeof merged.starred === "object" ? { ...merged.starred } : {};
+      state.starredTs = merged.starredTs && typeof merged.starredTs === "object" ? { ...merged.starredTs } : {};
+      if (typeof merged.streak === "number") state.streak = merged.streak;
+      if (Array.isArray(merged.examHistory)) state.examHistory = merged.examHistory.slice(0, 10);
+      if (typeof merged.lastSavedAt === "number") state.lastSavedAt = merged.lastSavedAt;
+      syncPrevSnaps();
+      saveState(true);
+      render();
+    }
+  };
 
   // Init (auto-restore exact study position + any active closed-book exam)
   loadState();

@@ -1,11 +1,13 @@
-const CACHE_NAME = "btht-ad250-v9";
+const CACHE_NAME = "btht-ad250-v4";
 const ASSETS = [
   "./",
   "./index.html",
   "./styles.css",
   "./data.js",
   "./knowledge.js",
+  "./qr.js",
   "./app.js",
+  "./sync.js",
   "./icon.svg",
   "./manifest.webmanifest"
 ];
@@ -26,6 +28,8 @@ self.addEventListener("activate", event => {
 
 self.addEventListener("fetch", event => {
   if (event.request.method !== "GET") return;
+  // Never cache GitHub API sync calls
+  if (event.request.url.startsWith("https://api.github.com/")) return;
   event.respondWith(
     fetch(event.request)
       .then(res => {
