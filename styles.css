@@ -2882,6 +2882,32 @@ button:disabled {
   color: var(--color-err);
 }
 
+.sprint-dots.is-dense {
+  gap: 2px;
+}
+
+.sprint-dots.is-dense .sprint-dot {
+  height: 7px;
+  min-width: 3px;
+}
+
+.sprint-mode-btn {
+  border: 1px solid var(--color-border-strong);
+  background: var(--color-surface);
+  color: var(--color-accent);
+  font-size: 12px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: var(--radius-pill);
+  flex-shrink: 0;
+  transition: background 130ms ease, border-color 130ms ease;
+}
+
+.sprint-mode-btn:hover {
+  background: var(--color-accent-soft);
+  border-color: var(--color-accent);
+}
+
 .toast-banner {
   position: fixed;
   right: 18px;

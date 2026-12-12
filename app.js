@@ -33,7 +33,8 @@
     theme: "light",
     streak: 0,
 
-    // Sprint (10-question micro-rounds with auto-requeue)
+    // Sprint ("chapter" = học 1 mạch trọn 1 chương | "chunk10" = chia nhỏ 10 câu)
+    sprintMode: "chapter",
     roundIdx: 0,
     sprintQueue: [],          // [{ q, isRequeue, result, choice }]
     sprintPos: 0,
@@ -120,6 +121,7 @@
     btnNextRound: document.getElementById("btnNextRound"),
     sprintRoundLabel: document.getElementById("sprintRoundLabel"),
     sprintDots: document.getElementById("sprintDots"),
+    btnToggleSprintMode: document.getElementById("btnToggleSprintMode"),
     quizCard: document.getElementById("quizCard"),
     quizCounter: document.getElementById("quizCounter"),
     quizTopicTag: document.getElementById("quizTopicTag"),
@@ -233,6 +235,7 @@
           state.shuffledOrder = saved.shuffledOrder;
         }
         if (typeof saved.roundIdx === "number" && saved.roundIdx >= 0) state.roundIdx = saved.roundIdx;
+        if (saved.sprintMode === "chapter" || saved.sprintMode === "chunk10") state.sprintMode = saved.sprintMode;
         if (typeof saved.sprintPos === "number" && saved.sprintPos >= 0) state.sprintPos = saved.sprintPos;
         if (typeof saved.flashIdx === "number" && saved.flashIdx >= 0) state.flashIdx = saved.flashIdx;
         syncPrevSnaps();
@@ -299,6 +302,7 @@
         filter: state.filter,
         shuffle: state.shuffle,
         shuffledOrder: state.shuffle ? state.shuffledOrder : null,
+        sprintMode: state.sprintMode,
         roundIdx: state.roundIdx,
         sprintPos: state.sprintPos,
         flashIdx: state.flashIdx
@@ -462,15 +466,59 @@
     return list;
   }
 
+  // Build ordered list of rounds:
+  // - In "chapter" mode: 1 round = 1 full chapter (từ đầu đến cuối chương không bị ngắt!)
+  // - In "chunk10" mode: 1 round = 10 questions
+  function getSprintRounds(deck) {
+    if (!deck.length) return [];
+    if (state.sprintMode === "chapter") {
+      if (state.topicId !== 0) {
+        const t = TOPIC_MAP.get(state.topicId);
+        return [{
+          label: `Chương ${t.id} · 1 mạch (${deck.length} câu)`,
+          shortTitle: `Chương ${t.id}: ${t.short}`,
+          topicId: t.id,
+          items: deck
+        }];
+      }
+      // All topics selected: group by chapter 1..10 so each round is 1 full chapter
+      const groups = [];
+      for (const t of TOPICS) {
+        const items = deck.filter(q => q.topic === t.id);
+        if (items.length) {
+          groups.push({
+            label: `Chương ${t.id} / ${TOPICS.length} · ${items.length} câu`,
+            shortTitle: `Chương ${t.id}: ${t.short}`,
+            topicId: t.id,
+            items
+          });
+        }
+      }
+      return groups.length ? groups : [{ label: `1 mạch (${deck.length} câu)`, shortTitle: "Toàn bộ", topicId: 0, items: deck }];
+    }
+    const rounds = [];
+    const total = Math.max(1, Math.ceil(deck.length / SPRINT_SIZE));
+    for (let r = 0; r < total; r++) {
+      const items = deck.slice(r * SPRINT_SIZE, (r + 1) * SPRINT_SIZE);
+      rounds.push({
+        label: `Chặng ${r + 1} / ${total}`,
+        shortTitle: `Chặng ${r + 1}`,
+        topicId: state.topicId,
+        items
+      });
+    }
+    return rounds;
+  }
+
   function getTotalRounds(deck) {
-    return Math.max(1, Math.ceil(deck.length / SPRINT_SIZE));
+    return Math.max(1, getSprintRounds(deck).length);
   }
 
   function buildSprintRound(deck, roundIdx) {
-    const totalRounds = getTotalRounds(deck);
+    const rounds = getSprintRounds(deck);
+    const totalRounds = Math.max(1, rounds.length);
     state.roundIdx = Math.max(0, Math.min(totalRounds - 1, roundIdx));
-    const start = state.roundIdx * SPRINT_SIZE;
-    const slice = deck.slice(start, start + SPRINT_SIZE);
+    const slice = rounds[state.roundIdx] ? rounds[state.roundIdx].items : [];
     state.sprintQueue = slice.map(q => ({ q, isRequeue: false, result: null, choice: null }));
     state.sprintPos = 0;
     state.sprintDone = false;
@@ -681,13 +729,23 @@
   // MODE 1: LUYỆN TẬP (10-CÂU + AUTO RE-QUEUE)
   // ==========================================
   function renderSprint(deck) {
-    const totalRounds = getTotalRounds(deck);
+    const rounds = getSprintRounds(deck);
+    const totalRounds = Math.max(1, rounds.length);
     if (!state.sprintQueue.length) buildSprintRound(deck, state.roundIdx);
+    const curRound = rounds[state.roundIdx] || { label: `Chặng 1 / 1`, shortTitle: "Chặng 1" };
 
-    el.sprintRoundLabel.textContent = `Chặng ${state.roundIdx + 1} / ${totalRounds}`;
-    el.btnPrevRound.disabled = state.roundIdx === 0;
-    el.btnNextRound.disabled = state.roundIdx >= totalRounds - 1;
+    el.sprintRoundLabel.textContent = curRound.label;
+    const isSingleTopicChapter = state.sprintMode === "chapter" && state.topicId !== 0;
+    el.btnPrevRound.disabled = isSingleTopicChapter ? state.topicId <= 1 : state.roundIdx === 0;
+    el.btnNextRound.disabled = isSingleTopicChapter ? state.topicId >= TOPICS.length : state.roundIdx >= totalRounds - 1;
+    if (el.btnToggleSprintMode) {
+      el.btnToggleSprintMode.textContent = state.sprintMode === "chapter" ? "1 mạch" : "10 câu";
+      el.btnToggleSprintMode.title = state.sprintMode === "chapter"
+        ? "Đang học 1 mạch cả chương — bấm để chia nhỏ 10 câu/chặng"
+        : "Đang chia 10 câu/chặng — bấm để học 1 mạch trọn cả chương";
+    }
 
+    el.sprintDots.classList.toggle("is-dense", state.sprintQueue.length > 15);
     el.sprintDots.innerHTML = state.sprintQueue.map((entry, idx) => {
       const cls = ["sprint-dot"];
       if (!state.sprintDone && idx === state.sprintPos) cls.push("is-current");
@@ -704,10 +762,12 @@
       const firstRight = originals.filter(e => e.result === "ok").length;
       const missed = originals.filter(e => e.result !== "ok").map(e => e.q);
 
-      el.summaryTitle.textContent = `Xong Chặng ${state.roundIdx + 1}`;
+      el.summaryTitle.textContent = state.sprintMode === "chapter"
+        ? `Hoàn thành trọn ${curRound.shortTitle}!`
+        : `Xong ${curRound.shortTitle}`;
       el.summarySub.textContent = missed.length === 0
-        ? "Bạn trả lời đúng toàn bộ ngay từ lần đầu tiên."
-        : `Đã nhồi lại ${missed.length} câu nhầm trong chặng. Lướt lại nhanh bên dưới để chốt nhớ.`;
+        ? `Xuất sắc! Bạn đúng trọn ${originals.length}/${originals.length} câu ngay lần đầu.`
+        : `Đã nhồi lại ${missed.length} câu nhầm ngay trong lượt học. Lướt lại nhanh bên dưới để chốt nhớ.`;
       el.sumRight.textContent = String(firstRight);
       el.sumRetry.textContent = String(missed.length);
 
@@ -722,7 +782,14 @@
       } else {
         el.summaryRecap.hidden = true;
       }
-      el.btnGoNextRound.hidden = state.roundIdx >= totalRounds - 1;
+
+      const hasNext = isSingleTopicChapter
+        ? state.topicId < TOPICS.length
+        : state.roundIdx < totalRounds - 1;
+      el.btnGoNextRound.hidden = !hasNext;
+      el.btnGoNextRound.textContent = state.sprintMode === "chapter"
+        ? (isSingleTopicChapter ? `Sang Chương ${state.topicId + 1} →` : `Sang chương tiếp theo →`)
+        : "Sang chặng tiếp theo →";
       return;
     }
 
@@ -1874,8 +1941,14 @@
           state.mode = "sprint";
         }
         if (state.mode === "sprint") {
-          buildSprintRound(list, Math.floor(i / SPRINT_SIZE));
-          state.sprintPos = i % SPRINT_SIZE;
+          const rounds = getSprintRounds(list);
+          let foundR = 0, foundPos = 0;
+          for (let r = 0; r < rounds.length; r++) {
+            const p = rounds[r].items.findIndex(item => item.id === q.id);
+            if (p !== -1) { foundR = r; foundPos = p; break; }
+          }
+          buildSprintRound(list, foundR);
+          state.sprintPos = foundPos;
         } else {
           state.flashIdx = i;
           state.flipped = false;
@@ -2152,8 +2225,31 @@
   });
 
   // Sprint Controls
-  el.btnPrevRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx - 1); saveState(); render(); });
-  el.btnNextRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx + 1); saveState(); render(); });
+  function navigateSprintRound(delta) {
+    if (state.sprintMode === "chapter" && state.topicId !== 0) {
+      const nextTopic = state.topicId + delta;
+      if (nextTopic >= 1 && nextTopic <= TOPICS.length) {
+        state.topicId = nextTopic;
+        resetDeckPosition();
+      }
+      return;
+    }
+    buildSprintRound(getFilteredQuestions(), state.roundIdx + delta);
+    saveState();
+    render();
+  }
+
+  el.btnPrevRound.addEventListener("click", () => navigateSprintRound(-1));
+  el.btnNextRound.addEventListener("click", () => navigateSprintRound(1));
+  if (el.btnToggleSprintMode) {
+    el.btnToggleSprintMode.addEventListener("click", () => {
+      state.sprintMode = state.sprintMode === "chapter" ? "chunk10" : "chapter";
+      state.roundIdx = 0;
+      buildSprintRound(getFilteredQuestions(), 0);
+      saveState();
+      render();
+    });
+  }
   el.btnPrevQuiz.addEventListener("click", () => stepSprint(-1));
   el.btnNextQuiz.addEventListener("click", () => stepSprint(1));
   el.btnPeekAnswer.addEventListener("click", peekSprintAnswer);
@@ -2166,7 +2262,7 @@
     if (entry) toggleStar(entry.q.id);
   });
   el.btnRetryRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx); saveState(); render(); });
-  el.btnGoNextRound.addEventListener("click", () => { buildSprintRound(getFilteredQuestions(), state.roundIdx + 1); saveState(); render(); });
+  el.btnGoNextRound.addEventListener("click", () => navigateSprintRound(1));
 
   // Flashcard Controls
   el.flashCard.addEventListener("click", () => { state.flipped = !state.flipped; render(); });
