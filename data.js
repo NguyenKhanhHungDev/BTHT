@@ -1,4 +1,4 @@
-// Verified 250 Windows Server & AD questions with Memory Cues (cue -> anchor) & Trigger Highlights
+// Verified 311 Windows Server & AD questions (250 gốc + 61 câu mới thêm từ bộ 100 câu Bảo mật)
 window.STUDY_TOPICS = [
   {
     "id": 1,
@@ -7,7 +7,9 @@ window.STUDY_TOPICS = [
     "name": "Tài khoản, Nhóm cục bộ & Xác thực",
     "range": "1–35",
     "accent": "terracotta",
-    "summary": "SID = số CCCD không đổi khi đổi tên · SAM nằm ở system32\\config · LSASS băm pass so SAM → Access Token · Classic mạng: Current → Guest → Hộp thoại."
+    "summary": "SID = số CCCD không đổi khi đổi tên · SAM nằm ở system32\\config · LSASS băm pass so SAM → Access Token · Classic mạng: Current → Guest → Hộp thoại.",
+    "newCount": 12,
+    "totalCount": 47
   },
   {
     "id": 2,
@@ -16,7 +18,9 @@ window.STUDY_TOPICS = [
     "name": "Chính sách nhóm cục bộ (gpedit.msc)",
     "range": "36–54",
     "accent": "amber",
-    "summary": "3 trạng thái (Enabled/Disabled/Not Configured) · Computer → Restart, User → Log off/on · gpupdate /force · Thứ tự LSDOU (Lúc Sáng Đi Ô-tô)."
+    "summary": "3 trạng thái (Enabled/Disabled/Not Configured) · Computer → Restart, User → Log off/on · gpupdate /force · Thứ tự LSDOU (Lúc Sáng Đi Ô-tô).",
+    "newCount": 14,
+    "totalCount": 33
   },
   {
     "id": 3,
@@ -25,7 +29,9 @@ window.STUDY_TOPICS = [
     "name": "Chính sách bảo mật cục bộ (secpol.msc)",
     "range": "55–83",
     "accent": "crimson",
-    "summary": "Complexity: 3/4 nhóm & không trùng tên >2 ký tự · History 24, Max age 42 · Threshold=0 là TẮT khóa ≠ Duration=0 là KHÓA MÃI chờ Admin · Reset ≤ Duration."
+    "summary": "Complexity: 3/4 nhóm & không trùng tên >2 ký tự · History 24, Max age 42 · Threshold=0 là TẮT khóa ≠ Duration=0 là KHÓA MÃI chờ Admin · Reset ≤ Duration.",
+    "newCount": 13,
+    "totalCount": 42
   },
   {
     "id": 4,
@@ -34,7 +40,9 @@ window.STUDY_TOPICS = [
     "name": "Chia sẻ thư mục & Quyền Share",
     "range": "84–105",
     "accent": "emerald",
-    "summary": "Chỉ tác dụng qua Network · Hỗ trợ NTFS/ReFS/FAT32 · 3 quyền Read/Change/Full Control · Share ẩn đuôi $ · ADMIN$ = %Systemroot% · net share vs net use · ABE."
+    "summary": "Chỉ tác dụng qua Network · Hỗ trợ NTFS/ReFS/FAT32 · 3 quyền Read/Change/Full Control · Share ẩn đuôi $ · ADMIN$ = %Systemroot% · net share vs net use · ABE.",
+    "newCount": 10,
+    "totalCount": 32
   },
   {
     "id": 5,
@@ -43,7 +51,9 @@ window.STUDY_TOPICS = [
     "name": "Giao thức SMB (Server Message Block)",
     "range": "106–128",
     "accent": "cobalt",
-    "summary": "TCP 445 · QUIC UDP 443 · NetBIOS 137-139 · Win Vista 2.0.2 → Win7 2.1 → Win8 3.0 → Win8.1 3.0.2 → Win10 3.1.1 · TREE_CONNECT check Share, CREATE check NTFS."
+    "summary": "TCP 445 · QUIC UDP 443 · NetBIOS 137-139 · Win Vista 2.0.2 → Win7 2.1 → Win8 3.0 → Win8.1 3.0.2 → Win10 3.1.1 · TREE_CONNECT check Share, CREATE check NTFS.",
+    "newCount": 1,
+    "totalCount": 24
   },
   {
     "id": 6,
@@ -52,7 +62,9 @@ window.STUDY_TOPICS = [
     "name": "Phân quyền hệ thống tệp NTFS",
     "range": "129–155",
     "accent": "indigo",
-    "summary": "Chỉ có trên NTFS (tab Security) · DACL cấp/chặn, SACL audit · Allow cộng dồn, Deny thắng tuyệt đối · Duy nhất Move CÙNG ổ giữ nguyên explicit, còn lại kế thừa đích."
+    "summary": "Chỉ có trên NTFS (tab Security) · DACL cấp/chặn, SACL audit · Allow cộng dồn, Deny thắng tuyệt đối · Duy nhất Move CÙNG ổ giữ nguyên explicit, còn lại kế thừa đích.",
+    "newCount": 11,
+    "totalCount": 38
   },
   {
     "id": 7,
@@ -61,7 +73,9 @@ window.STUDY_TOPICS = [
     "name": "Hạn ngạch & Lưu trữ (FSRM / Disk Quota)",
     "range": "156–177",
     "accent": "teal",
-    "summary": "Disk Quota: toàn Volume theo Ownership, chỉ Event Log · FSRM: mức Thư mục, Hard/Soft Quota, Active/Passive File Screening, 4 hành động (Email/Event/Script/Report)."
+    "summary": "Disk Quota: toàn Volume theo Ownership, chỉ Event Log · FSRM: mức Thư mục, Hard/Soft Quota, Active/Passive File Screening, 4 hành động (Email/Event/Script/Report).",
+    "newCount": 0,
+    "totalCount": 22
   },
   {
     "id": 8,
@@ -70,7 +84,9 @@ window.STUDY_TOPICS = [
     "name": "Tổng quan AD, Domain, DC & 5 FSMO",
     "range": "178–203",
     "accent": "plum",
-    "summary": "DC bắt buộc DNS · dcpromo · Join domain trỏ DNS về DC, 1 user join tối đa 10 máy · 5 FSMO = 2 Forest (Schema, Domain Naming) + 3 Domain (RID, PDC, Infrastructure)."
+    "summary": "DC bắt buộc DNS · dcpromo · Join domain trỏ DNS về DC, 1 user join tối đa 10 máy · 5 FSMO = 2 Forest (Schema, Domain Naming) + 3 Domain (RID, PDC, Infrastructure).",
+    "newCount": 0,
+    "totalCount": 26
   },
   {
     "id": 9,
@@ -79,7 +95,9 @@ window.STUDY_TOPICS = [
     "name": "Quản trị đối tượng AD, Profile & RSAT",
     "range": "204–230",
     "accent": "ochre",
-    "summary": "Xóa OU: bật Advanced Features → tab Object tắt Protect · Home Folder (%username%, homeDirectory) & Roaming Profile (profilePath) · Delegate Control · RSAT."
+    "summary": "Xóa OU: bật Advanced Features → tab Object tắt Protect · Home Folder (%username%, homeDirectory) & Roaming Profile (profilePath) · Delegate Control · RSAT.",
+    "newCount": 0,
+    "totalCount": 27
   },
   {
     "id": 10,
@@ -88,7 +106,9 @@ window.STUDY_TOPICS = [
     "name": "Chính sách nhóm trên Domain (GPMC)",
     "range": "231–250",
     "accent": "slate",
-    "summary": "gpmc.msc · GPO lưu tại SYSVOL\\...\\Policies\\<GUID> (Registry.pol) · Block Inheritance (!) bị Enforced đè · Link Order & Precedence số càng NHỎ ưu tiên càng CAO."
+    "summary": "gpmc.msc · GPO lưu tại SYSVOL\\...\\Policies\\<GUID> (Registry.pol) · Block Inheritance (!) bị Enforced đè · Link Order & Precedence số càng NHỎ ưu tiên càng CAO.",
+    "newCount": 0,
+    "totalCount": 20
   }
 ];
 
@@ -4342,5 +4362,1225 @@ window.STUDY_QUESTIONS = [
     "ans": "A",
     "explain": "Thay vì tạo GPO riêng rồi mới đi link, chuột phải vào OU chọn 'Create a GPO in this domain, and Link it here...' sẽ làm gọn cả 2 bước trong 1 lần bấm.",
     "tip": "Vừa tạo vừa link ngay = 'Create a GPO in this domain, and Link it here...'."
+  },
+  {
+    "id": 251,
+    "topic": 1,
+    "q": "Trong SID S-1-5-21-1111111111-2222222222-3333333333-1001, phần '1001' là gì?",
+    "hl": "1001",
+    "cue": "Phần '1001' cuối chuỗi SID là gì?",
+    "anchor": "RID (định danh tương đối)",
+    "opts": {
+      "A": "Mã định danh duy nhất của máy tính hoặc domain",
+      "B": "RID – định danh tương đối của tài khoản trên máy/domain",
+      "C": "Số phiên bản cấu trúc SID đang sử dụng",
+      "D": "Định danh authority cấp phát SID (NT Authority)"
+    },
+    "ans": "B",
+    "explain": "RID là phần cuối của SID, phân biệt một đối tượng trong cùng namespace SID.",
+    "tip": "Số cuối cùng của SID luôn là RID — phân biệt từng tài khoản trong cùng máy/domain.",
+    "isNew": true,
+    "origId": 14,
+    "sourceTag": "Mới thêm · 100 Bảo mật #014"
+  },
+  {
+    "id": 252,
+    "topic": 1,
+    "q": "Tài khoản Administrator tạo sẵn có RID (Relative ID) là bao nhiêu?",
+    "hl": "RID",
+    "cue": "RID của tài khoản Administrator tạo sẵn",
+    "anchor": "500",
+    "opts": {
+      "A": "512",
+      "B": "501",
+      "C": "500",
+      "D": "1000"
+    },
+    "ans": "C",
+    "explain": "RID 500 thuộc tài khoản Administrator mặc định, dù đã đổi tên tài khoản.",
+    "tip": "Administrator = RID 500 · Guest = 501 · DefaultAccount = 503 · User tự tạo từ 1000 trở lên!",
+    "isNew": true,
+    "origId": 52,
+    "sourceTag": "Mới thêm · 100 Bảo mật #052"
+  },
+  {
+    "id": 253,
+    "topic": 1,
+    "q": "Tài khoản DefaultAccount (RID 503) là gì?",
+    "hl": "DefaultAccount",
+    "cue": "Tài khoản DefaultAccount (RID 503) là gì?",
+    "anchor": "Hệ thống quản lý (DSMA), mặc định disabled",
+    "opts": {
+      "A": "Tài khoản Administrator dự phòng khi quên mật khẩu",
+      "B": "Tài khoản khách thay thế cho Guest",
+      "C": "Tài khoản dùng riêng cho Windows Defender Application Guard (WDAG)",
+      "D": "Tài khoản do hệ thống quản lý (DSMA), mặc định disabled"
+    },
+    "ans": "D",
+    "explain": "DefaultAccount là tài khoản hệ thống do Windows quản lý, không phải Guest/WDAGUtilityAccount.",
+    "tip": "RID 503 = DefaultAccount do Windows tự quản (DSMA), mặc định Disabled.",
+    "isNew": true,
+    "origId": 82,
+    "sourceTag": "Mới thêm · 100 Bảo mật #082"
+  },
+  {
+    "id": 254,
+    "topic": 1,
+    "q": "Đối tượng nào là Special Identity (hệ thống tự gán, admin không quản lý được thành viên)?",
+    "hl": "Special Identity",
+    "cue": "Special Identity (hệ thống tự gán thành viên)",
+    "anchor": "Authenticated Users",
+    "opts": {
+      "A": "Administrators",
+      "B": "Backup Operators",
+      "C": "Authenticated Users",
+      "D": "Users"
+    },
+    "ans": "C",
+    "explain": "Authenticated Users là special identity, không phải local group quản lý thành viên thủ công.",
+    "tip": "Authenticated Users là nhóm đặc biệt (Special Identity), Admin không tự thêm/xóa thành viên được.",
+    "isNew": true,
+    "origId": 80,
+    "sourceTag": "Mới thêm · 100 Bảo mật #080"
+  },
+  {
+    "id": 255,
+    "topic": 1,
+    "q": "Lệnh CMD nào tạo tài khoản cục bộ u1 với mật khẩu P@ssw0rd?",
+    "hl": "tạo tài khoản cục bộ",
+    "cue": "Lệnh CMD tạo local user u1 / P@ssw0rd",
+    "anchor": "net user u1 P@ssw0rd /add",
+    "opts": {
+      "A": "net share u1 P@ssw0rd /add",
+      "B": "net user u1 P@ssw0rd /add",
+      "C": "net use u1 P@ssw0rd /add",
+      "D": "net localgroup u1 P@ssw0rd /add"
+    },
+    "ans": "B",
+    "explain": "net user <user> <password> /add tạo local user trong ngữ cảnh máy cục bộ.",
+    "tip": "Tạo user bằng CMD: net user <tên> <pass> /add.",
+    "isNew": true,
+    "origId": 49,
+    "sourceTag": "Mới thêm · 100 Bảo mật #049"
+  },
+  {
+    "id": 256,
+    "topic": 1,
+    "q": "Cmdlet PowerShell nào thêm user u1 vào nhóm cục bộ KeToan?",
+    "hl": "nhóm cục bộ",
+    "cue": "PowerShell thêm u1 vào nhóm cục bộ KeToan",
+    "anchor": "Add-LocalGroupMember -Group KeToan -Member u1",
+    "opts": {
+      "A": "Add-LocalGroupMember -Group KeToan -Member u1",
+      "B": "Set-LocalUser -Name u1 -Group KeToan",
+      "C": "New-LocalGroup -Name KeToan -Member u1",
+      "D": "Add-ADGroupMember -Identity KeToan -Members u1"
+    },
+    "ans": "A",
+    "explain": "Add-LocalGroupMember thêm thành viên vào local group; AD cmdlet làm việc với domain group.",
+    "tip": "Nhớ phân biệt Local vs AD: nhóm cục bộ dùng Add-LocalGroupMember (không phải Add-ADGroupMember!).",
+    "isNew": true,
+    "origId": 15,
+    "sourceTag": "Mới thêm · 100 Bảo mật #015"
+  },
+  {
+    "id": 257,
+    "topic": 1,
+    "q": "Cmdlet nào đổi tên tài khoản Administrator thành SrvAdmin để chống dò mật khẩu?",
+    "hl": "đổi tên tài khoản",
+    "cue": "PowerShell đổi tên Administrator → SrvAdmin",
+    "anchor": "Rename-LocalUser -Name Administrator -NewName SrvAdmin",
+    "opts": {
+      "A": "Rename-Item -Path Administrator -NewName SrvAdmin",
+      "B": "Rename-LocalUser -Name Administrator -NewName SrvAdmin",
+      "C": "net user Administrator /rename:SrvAdmin",
+      "D": "Set-LocalUser -Name Administrator -NewName SrvAdmin -Force"
+    },
+    "ans": "B",
+    "explain": "Rename-LocalUser là cmdlet PowerShell chuẩn đổi tên local user; SID/RID không đổi.",
+    "tip": "Đổi tên local user bằng PowerShell = Rename-LocalUser (RID 500 & SID vẫn giữ nguyên).",
+    "isNew": true,
+    "origId": 79,
+    "sourceTag": "Mới thêm · 100 Bảo mật #079"
+  },
+  {
+    "id": 258,
+    "topic": 1,
+    "q": "Lệnh nào chỉ cho user u1 đăng nhập từ thứ Hai đến thứ Sáu, 8:00–17:00?",
+    "hl": "8:00–17:00",
+    "cue": "CMD giới hạn giờ đăng nhập T2–T6, 8:00–17:00",
+    "anchor": "net user u1 /times:M-F,08:00-17:00",
+    "opts": {
+      "A": "net user u1 /expires:M-F,08:00-17:00",
+      "B": "net user u1 /times:M-F,08:00-17:00",
+      "C": "net user u1 /active:M-F,08:00-17:00",
+      "D": "net user u1 /logonhours:M-F,08:00-17:00"
+    },
+    "ans": "B",
+    "explain": "net user /times dùng để giới hạn logon hours; /expires dùng thời hạn tài khoản.",
+    "tip": "Giới hạn khung giờ đăng nhập = /times (còn /expires là ngày hết hạn tài khoản!).",
+    "isNew": true,
+    "origId": 74,
+    "sourceTag": "Mới thêm · 100 Bảo mật #074"
+  },
+  {
+    "id": 259,
+    "topic": 1,
+    "q": "Muốn cho một user cục bộ đăng nhập từ xa qua RDP, cần đưa user vào nhóm nào?",
+    "hl": "RDP",
+    "cue": "Nhóm cục bộ cho phép đăng nhập RDP",
+    "anchor": "Remote Desktop Users",
+    "opts": {
+      "A": "Remote Desktop Users",
+      "B": "Network Configuration Operators",
+      "C": "Event Log Readers",
+      "D": "Remote Management Users"
+    },
+    "ans": "A",
+    "explain": "Remote Desktop Users hỗ trợ quyền đăng nhập RDP; còn tùy chính sách Allow/Deny log on through RDS.",
+    "tip": "Vào RDP (màn hình đồ họa) = Remote Desktop Users; vào WinRM = Remote Management Users.",
+    "isNew": true,
+    "origId": 34,
+    "sourceTag": "Mới thêm · 100 Bảo mật #034"
+  },
+  {
+    "id": 260,
+    "topic": 1,
+    "q": "Nhóm Remote Management Users cho phép thành viên làm gì?",
+    "hl": "Remote Management Users",
+    "cue": "Nhóm Remote Management Users cho phép gì?",
+    "anchor": "Truy cập WinRM / PowerShell Remoting",
+    "opts": {
+      "A": "Quản lý máy in và hàng đợi in",
+      "B": "Thay đổi cấu hình TCP/IP",
+      "C": "Truy cập máy qua WinRM / PowerShell Remoting",
+      "D": "Đăng nhập từ xa qua Remote Desktop (RDP) vào phiên đồ họa"
+    },
+    "ans": "C",
+    "explain": "Nhóm này liên quan quản trị từ xa qua Windows Remote Management, không tự đồng nghĩa quyền RDP.",
+    "tip": "Remote Management = WinRM / PowerShell Remoting (KHÔNG phải RDP đồ họa!).",
+    "isNew": true,
+    "origId": 41,
+    "sourceTag": "Mới thêm · 100 Bảo mật #041"
+  },
+  {
+    "id": 261,
+    "topic": 1,
+    "q": "Khi nhân viên nghỉ việc, cách xử lý tài khoản được khuyến nghị là gì?",
+    "hl": "nhân viên nghỉ việc",
+    "cue": "Nhân viên nghỉ việc: xử lý tài khoản sao?",
+    "anchor": "Disable trước, chờ 1 thời gian rồi mới xóa",
+    "opts": {
+      "A": "Disable tài khoản, chờ một thời gian rồi mới xóa",
+      "B": "Xóa ngay tài khoản để bảo mật",
+      "C": "Chỉ đổi mật khẩu và giữ tài khoản hoạt động cho người kế nhiệm",
+      "D": "Đổi tên tài khoản thành tên nhân viên mới"
+    },
+    "ans": "A",
+    "explain": "Vô hiệu hóa tài khoản ngay, bảo toàn dữ liệu/audit và thực hiện quy trình lưu trữ trước khi xóa.",
+    "tip": "Không xóa ngay kẻo mất dữ liệu/log/SID đối chiếu → Disable trước, để lắng rồi mới xóa.",
+    "isNew": true,
+    "origId": 44,
+    "sourceTag": "Mới thêm · 100 Bảo mật #044"
+  },
+  {
+    "id": 262,
+    "topic": 1,
+    "q": "Một user bị xóa rồi tạo lại với đúng tên và mật khẩu cũ. Điều gì xảy ra với các quyền cũ?",
+    "hl": "xóa rồi tạo lại",
+    "cue": "Xóa user rồi tạo lại cùng tên & pass cũ",
+    "anchor": "Mất hết quyền cũ vì SID mới khác",
+    "opts": {
+      "A": "Giữ nguyên quyền vì Windows ánh xạ lại theo tên và mật khẩu",
+      "B": "Giữ nguyên quyền vì trùng tên đăng nhập",
+      "C": "Mất toàn bộ quyền cũ vì tài khoản mới có SID khác",
+      "D": "Quyền được khôi phục tự động từ Recycle Bin"
+    },
+    "ans": "C",
+    "explain": "Tạo tài khoản mới sinh SID khác, ACE cũ chỉ gắn với SID cũ.",
+    "tip": "Tạo lại cùng tên = cấp CCCD (SID) mới tinh → Mọi quyền cũ gắn theo SID cũ đều mất sạch!",
+    "isNew": true,
+    "origId": 94,
+    "sourceTag": "Mới thêm · 100 Bảo mật #094"
+  },
+  {
+    "id": 263,
+    "topic": 2,
+    "q": "Local Security Policy tương ứng với nhánh nào trong Local Group Policy?",
+    "hl": "tương ứng với nhánh nào",
+    "cue": "Local Security Policy tương ứng nhánh nào ở GP?",
+    "anchor": "Computer Config → Windows Settings → Security Settings",
+    "opts": {
+      "A": "User Configuration → Administrative Templates → Control Panel",
+      "B": "User Configuration → Windows Settings → Security Settings",
+      "C": "Computer Configuration → Administrative Templates → System",
+      "D": "Computer Configuration → Windows Settings → Security Settings"
+    },
+    "ans": "D",
+    "explain": "Security Settings nằm trong Windows Settings của Computer Configuration.",
+    "tip": "secpol.msc thực chất là đường tắt mở nhanh nhánh Computer → Windows Settings → Security Settings.",
+    "isNew": true,
+    "origId": 24,
+    "sourceTag": "Mới thêm · 100 Bảo mật #024"
+  },
+  {
+    "id": 264,
+    "topic": 2,
+    "q": "Dữ liệu Local GPO chính được lưu tại đâu?",
+    "hl": "Local GPO chính được lưu",
+    "cue": "Thư mục lưu dữ liệu Local GPO chính",
+    "anchor": "%SystemRoot%\\System32\\GroupPolicy",
+    "opts": {
+      "A": "C:\\Users\\Default",
+      "B": "\\\\<domain>\\SYSVOL\\<domain>\\Policies",
+      "C": "%SystemRoot%\\System32\\config",
+      "D": "%SystemRoot%\\System32\\GroupPolicy"
+    },
+    "ans": "D",
+    "explain": "Local GPO chủ yếu nằm ở thư mục System32\\\\GroupPolicy cùng các thành phần liên quan.",
+    "tip": "Local GPO nằm ở System32\\GroupPolicy (còn Domain GPO nằm ở SYSVOL\\...\\Policies!).",
+    "isNew": true,
+    "origId": 54,
+    "sourceTag": "Mới thêm · 100 Bảo mật #054"
+  },
+  {
+    "id": 265,
+    "topic": 2,
+    "q": "Trong thứ tự LSDOU, Local Policy có mức ưu tiên như thế nào khi xung đột?",
+    "hl": "Local Policy có mức ưu tiên",
+    "cue": "Trong LSDOU, mức ưu tiên của Local Policy?",
+    "anchor": "Thấp nhất — bị GPO Domain/OU ghi đè",
+    "opts": {
+      "A": "Chỉ thấp hơn GPO cấp Site",
+      "B": "Cao nhất, ghi đè mọi GPO vì được áp dụng đầu tiên",
+      "C": "Thấp nhất, bị GPO domain ghi đè",
+      "D": "Ngang bằng GPO cấp domain"
+    },
+    "ans": "C",
+    "explain": "Local được áp dụng đầu tiên nên thường bị Site/Domain/OU áp dụng sau ghi đè.",
+    "tip": "L đứng đầu LSDOU → áp đầu tiên nên yếu nhất, luôn bị Site/Domain/OU ghi đè.",
+    "isNew": true,
+    "origId": 58,
+    "sourceTag": "Mới thêm · 100 Bảo mật #058"
+  },
+  {
+    "id": 266,
+    "topic": 2,
+    "q": "Máy đã join domain có thiết lập trong Local Policy xung đột với GPO liên kết OU. Thiết lập nào có hiệu lực?",
+    "hl": "xung đột với GPO liên kết OU",
+    "cue": "Local Policy xung đột GPO liên kết OU → ai thắng?",
+    "anchor": "GPO liên kết OU thắng",
+    "opts": {
+      "A": "Thiết lập nào được cấu hình sau cùng về thời gian",
+      "B": "Thiết lập của Local Policy",
+      "C": "Không thiết lập nào, Windows dùng giá trị mặc định",
+      "D": "Thiết lập của GPO liên kết OU"
+    },
+    "ans": "D",
+    "explain": "Theo LSDOU, GPO OU thường có mức ưu tiên cao hơn Local; trừ trường hợp cấu hình khác biệt đặc biệt.",
+    "tip": "LSDOU: Local áp trước, OU áp cuối cùng → OU luôn thắng Local!",
+    "isNew": true,
+    "origId": 33,
+    "sourceTag": "Mới thêm · 100 Bảo mật #033"
+  },
+  {
+    "id": 267,
+    "topic": 2,
+    "q": "Thứ tự áp dụng các lớp Multiple Local GPO (MLGPO) là gì?",
+    "hl": "MLGPO",
+    "cue": "Thứ tự các lớp Multiple Local GPO (MLGPO)",
+    "anchor": "Local Computer → Admin/Non-Admin → User-specific",
+    "opts": {
+      "A": "Local Computer Policy → User-specific → Administrators/Non-Administrators",
+      "B": "Administrators/Non-Administrators → Local Computer Policy → User-specific",
+      "C": "User-specific → Administrators/Non-Administrators → Local Computer Policy",
+      "D": "Local Computer Policy → Administrators/Non-Administrators → User-specific"
+    },
+    "ans": "D",
+    "explain": "MLGPO: Local Computer trước, kế đến Admin/Non-admin, cuối cùng user-specific.",
+    "tip": "MLGPO đi từ rộng đến hẹp: Cả máy → Nhóm (Admin/Non-Admin) → Từng user riêng.",
+    "isNew": true,
+    "origId": 97,
+    "sourceTag": "Mới thêm · 100 Bảo mật #097"
+  },
+  {
+    "id": 268,
+    "topic": 2,
+    "q": "Trên máy workgroup, muốn khóa Control Panel cho user thường nhưng admin vẫn dùng được, nên làm gì?",
+    "hl": "user thường nhưng admin vẫn dùng",
+    "cue": "Workgroup: khóa Control Panel user thường, trừ Admin",
+    "anchor": "Cấu hình lớp MLGPO Non-Administrators",
+    "opts": {
+      "A": "Cấu hình Local Computer Policy cho mọi user",
+      "B": "Xóa user khỏi nhóm Users",
+      "C": "Cấu hình lớp MLGPO Non-Administrators",
+      "D": "Cấu hình lớp MLGPO Administrators"
+    },
+    "ans": "C",
+    "explain": "Non-Administrators Local GPO nhắm chính xác tài khoản thường, không tác động admin cùng kiểu.",
+    "tip": "Muốn khóa user thường mà chừa Admin trên máy Workgroup → dùng lớp MLGPO Non-Administrators.",
+    "isNew": true,
+    "origId": 68,
+    "sourceTag": "Mới thêm · 100 Bảo mật #068"
+  },
+  {
+    "id": 269,
+    "topic": 2,
+    "q": "Bản chất của các thiết lập Administrative Templates là gì?",
+    "hl": "Bản chất của các thiết lập Administrative Templates",
+    "cue": "Bản chất Administrative Templates là gì?",
+    "anchor": "Ghi Registry vào HKLM/HKCU\\Software\\Policies",
+    "opts": {
+      "A": "Ghi thuộc tính vào đối tượng máy tính trong Active Directory",
+      "B": "Ghi giá trị registry vào HKLM/HKCU\\Software\\Policies",
+      "C": "Ghi vào file mẫu bảo mật .inf",
+      "D": "Ghi thông tin vào cơ sở dữ liệu SAM"
+    },
+    "ans": "B",
+    "explain": "Administrative Templates chủ yếu điều khiển thiết lập registry-based policy.",
+    "tip": "Admin Templates = Tự động ghi khóa Registry vào nhánh Software\\Policies (Computer=HKLM, User=HKCU).",
+    "isNew": true,
+    "origId": 17,
+    "sourceTag": "Mới thêm · 100 Bảo mật #017"
+  },
+  {
+    "id": 270,
+    "topic": 2,
+    "q": "Các thiết lập Administrative Templates được định nghĩa bởi loại file nào?",
+    "hl": "định nghĩa bởi loại file nào",
+    "cue": "Administrative Templates định nghĩa bởi file nào?",
+    "anchor": ".admx và .adml",
+    "opts": {
+      "A": ".msi và .mst",
+      "B": ".inf và .sdb",
+      "C": ".admx và .adml",
+      "D": ".pol và .ini"
+    },
+    "ans": "C",
+    "explain": "ADMX định nghĩa chính sách, ADML chứa chuỗi hiển thị theo ngôn ngữ.",
+    "tip": "ADMX = cấu trúc chính sách (XML) · ADML = ngôn ngữ hiển thị (Language).",
+    "isNew": true,
+    "origId": 86,
+    "sourceTag": "Mới thêm · 100 Bảo mật #086"
+  },
+  {
+    "id": 271,
+    "topic": 2,
+    "q": "Thiết lập 'Prevent access to the command prompt' nằm ở đâu?",
+    "hl": "Prevent access to the command prompt",
+    "cue": "Nhánh 'Prevent access to the command prompt'",
+    "anchor": "User Config → Admin Templates → System",
+    "opts": {
+      "A": "Computer Configuration → Windows Settings → Scripts",
+      "B": "User Configuration → Administrative Templates → System",
+      "C": "Computer Configuration → Security Settings → Local Policies",
+      "D": "User Configuration → Administrative Templates → Desktop"
+    },
+    "ans": "B",
+    "explain": "Đây là chính sách User Configuration/Administrative Templates/System.",
+    "tip": "Cấm user mở CMD là hạn chế theo người dùng → User Configuration → Administrative Templates → System.",
+    "isNew": true,
+    "origId": 61,
+    "sourceTag": "Mới thêm · 100 Bảo mật #061"
+  },
+  {
+    "id": 272,
+    "topic": 2,
+    "q": "Startup script của máy được cấu hình ở nhánh nào?",
+    "hl": "Startup script",
+    "cue": "Startup script của máy cấu hình ở nhánh nào?",
+    "anchor": "Computer Config → Windows Settings → Scripts",
+    "opts": {
+      "A": "User Configuration → Windows Settings → Scripts (Logon/Logoff)",
+      "B": "Computer Configuration → Administrative Templates → System → Logon (Startup)",
+      "C": "User Configuration → Administrative Templates → System",
+      "D": "Computer Configuration → Windows Settings → Scripts (Startup/Shutdown)"
+    },
+    "ans": "D",
+    "explain": "Startup và Shutdown scripts nằm trong Computer Configuration; Logon/Logoff là User Configuration.",
+    "tip": "Startup/Shutdown thuộc Máy (Computer → Scripts); Logon/Logoff thuộc Người (User → Scripts).",
+    "isNew": true,
+    "origId": 77,
+    "sourceTag": "Mới thêm · 100 Bảo mật #077"
+  },
+  {
+    "id": 273,
+    "topic": 2,
+    "q": "Lệnh nào xuất báo cáo HTML chi tiết các chính sách đang áp dụng?",
+    "hl": "báo cáo HTML",
+    "cue": "Lệnh xuất báo cáo HTML chi tiết GPO đang áp",
+    "anchor": "gpresult /h C:\\rsop.html",
+    "opts": {
+      "A": "secedit /export /cfg C:\\rsop.html",
+      "B": "gpresult /h C:\\rsop.html",
+      "C": "rsop.msc /html C:\\rsop.html",
+      "D": "gpupdate /h C:\\rsop.html"
+    },
+    "ans": "B",
+    "explain": "gpresult /h lưu báo cáo Resultant Set of Policy thành HTML.",
+    "tip": "H = HTML → gpresult /h C:\\rsop.html (còn /r là tóm tắt nhanh trên màn hình CMD).",
+    "isNew": true,
+    "origId": 11,
+    "sourceTag": "Mới thêm · 100 Bảo mật #011"
+  },
+  {
+    "id": 274,
+    "topic": 2,
+    "q": "Lệnh gpresult /r dùng để làm gì?",
+    "hl": "gpresult /r",
+    "cue": "Lệnh gpresult /r dùng để làm gì?",
+    "anchor": "Hiển thị tóm tắt GPO đang áp cho máy & user",
+    "opts": {
+      "A": "Hiển thị tóm tắt các GPO đang áp dụng cho máy và user",
+      "B": "Xuất cấu hình bảo mật ra file .inf",
+      "C": "Khôi phục Local Policy về mặc định",
+      "D": "Áp dụng lại toàn bộ GPO cho máy và user ngay lập tức"
+    },
+    "ans": "A",
+    "explain": "gpresult /r chỉ báo cáo; gpupdate mới làm mới chính sách.",
+    "tip": "gpresult /r (Result summary) = xem tóm tắt nhanh GPO đang áp ngay trong cửa sổ CMD.",
+    "isNew": true,
+    "origId": 32,
+    "sourceTag": "Mới thêm · 100 Bảo mật #032"
+  },
+  {
+    "id": 275,
+    "topic": 2,
+    "q": "Công cụ nào sao lưu và nhập Local GPO giữa các máy (thuộc Security Compliance Toolkit)?",
+    "hl": "sao lưu và nhập Local GPO",
+    "cue": "Công cụ backup & import Local GPO (SCT)",
+    "anchor": "LGPO.exe",
+    "opts": {
+      "A": "gpupdate.exe",
+      "B": "auditpol.exe",
+      "C": "LGPO.exe",
+      "D": "dcgpofix.exe"
+    },
+    "ans": "C",
+    "explain": "LGPO.exe quản lý sao lưu/khôi phục cấu hình Local Group Policy.",
+    "tip": "LGPO.exe (Local GPO tool) trong Microsoft Security Compliance Toolkit dùng sao lưu/nhập Local GPO.",
+    "isNew": true,
+    "origId": 12,
+    "sourceTag": "Mới thêm · 100 Bảo mật #012"
+  },
+  {
+    "id": 276,
+    "topic": 2,
+    "q": "Cấu hình sai Local Policy khiến máy khó dùng. Cách đưa Local Policy về mặc định là gì?",
+    "hl": "đưa Local Policy về mặc định",
+    "cue": "Reset Local Policy về mặc định khi cấu hình lỗi",
+    "anchor": "Xóa GroupPolicy & GroupPolicyUsers rồi gpupdate /force",
+    "opts": {
+      "A": "Xóa nhánh registry HKLM\\SAM rồi khởi động lại máy",
+      "B": "Chạy gpresult /reset để xóa kết quả RSoP rồi khởi động lại máy",
+      "C": "Chạy dcgpofix để tạo lại GPO mặc định trên máy workgroup",
+      "D": "Xóa thư mục GroupPolicy và GroupPolicyUsers trong System32 rồi chạy gpupdate /force"
+    },
+    "ans": "D",
+    "explain": "Xóa cấu hình Local Group Policy và cập nhật lại chính sách; không xóa SAM. Lưu ý đây là cách reset Local GPO, không đảm bảo reset mọi Security Policy do secedit đặt riêng.",
+    "tip": "Xóa 2 thư mục GroupPolicy + GroupPolicyUsers trong System32 rồi chạy gpupdate /force để làm sạch.",
+    "isNew": true,
+    "origId": 4,
+    "sourceTag": "Mới thêm · 100 Bảo mật #004"
+  },
+  {
+    "id": 277,
+    "topic": 3,
+    "q": "Trên một server độc lập (stand-alone, không join domain), giá trị mặc định của 'Minimum password length' là bao nhiêu?",
+    "hl": "server độc lập",
+    "cue": "Server độc lập: Min password length mặc định",
+    "anchor": "0 ký tự",
+    "opts": {
+      "A": "0 ký tự",
+      "B": "14 ký tự",
+      "C": "8 ký tự",
+      "D": "7 ký tự"
+    },
+    "ans": "A",
+    "explain": "Giá trị mặc định truyền thống trên stand-alone server là 0; cấu hình thực tế có thể cao hơn.",
+    "tip": "Đừng nhầm Domain (7 ký tự) với Stand-alone server (mặc định Minimum password length = 0 ký tự!).",
+    "isNew": true,
+    "origId": 65,
+    "sourceTag": "Mới thêm · 100 Bảo mật #065"
+  },
+  {
+    "id": 278,
+    "topic": 3,
+    "q": "Vì sao nên để 'Store passwords using reversible encryption' ở trạng thái Disabled?",
+    "hl": "reversible encryption",
+    "cue": "Vì sao 'Store passwords using reversible encryption' = Disabled?",
+    "anchor": "Vì có thể giải mã lại được (chỉ dùng cho CHAP/Digest)",
+    "opts": {
+      "A": "Vì mật khẩu lưu theo cách này có thể giải mã, chỉ cần cho CHAP/Digest",
+      "B": "Vì tùy chọn này chỉ dùng cho tài khoản Guest",
+      "C": "Vì bật lên sẽ làm toàn bộ mật khẩu hiện có hết hạn ngay và user phải đổi lại",
+      "D": "Vì bật lên sẽ tắt chính sách độ phức tạp"
+    },
+    "ans": "A",
+    "explain": "Reversible encryption có thể khôi phục mật khẩu; chỉ dùng nếu hệ thống tương thích cũ thật sự yêu cầu.",
+    "tip": "Reversible = giải mã ngược lại thành bản rõ được (gần như lưu pass trần) → luôn để Disabled!",
+    "isNew": true,
+    "origId": 36,
+    "sourceTag": "Mới thêm · 100 Bảo mật #036"
+  },
+  {
+    "id": 279,
+    "topic": 3,
+    "q": "Giải pháp nào tự động xoay vòng mật khẩu Administrator cục bộ trên các máy trong domain?",
+    "hl": "tự động xoay vòng mật khẩu Administrator cục bộ",
+    "cue": "Giải pháp tự động xoay vòng pass Admin cục bộ Domain",
+    "anchor": "Windows LAPS",
+    "opts": {
+      "A": "Fine-Grained Password Policy (PSO)",
+      "B": "Windows LAPS",
+      "C": "Group Managed Service Account (gMSA)",
+      "D": "File Server Resource Manager"
+    },
+    "ans": "B",
+    "explain": "Windows LAPS quản lý và xoay vòng mật khẩu tài khoản quản trị cục bộ.",
+    "tip": "LAPS (Local Administrator Password Solution) = tự động đổi & lưu mật khẩu Admin local từng máy.",
+    "isNew": true,
+    "origId": 2,
+    "sourceTag": "Mới thêm · 100 Bảo mật #002"
+  },
+  {
+    "id": 280,
+    "topic": 3,
+    "q": "Phát biểu nào đúng về tùy chọn 'Account is locked out' trong thuộc tính tài khoản?",
+    "hl": "Account is locked out",
+    "cue": "Tùy chọn 'Account is locked out' trong Properties",
+    "anchor": "Chỉ bỏ chọn để mở khóa, KHÔNG tích để tự khóa",
+    "opts": {
+      "A": "Chỉ có thể bỏ chọn để mở khóa, không thể tích để chủ động khóa",
+      "B": "Tích chọn sẽ xóa tài khoản sau 30 phút",
+      "C": "Admin tích chọn để chủ động khóa tài khoản trong một khoảng thời gian",
+      "D": "Hoàn toàn tương đương với 'Account is disabled'"
+    },
+    "ans": "A",
+    "explain": "Đây là trạng thái bị khóa do cơ chế lockout; quản trị viên có thể bỏ chọn để mở khóa chứ không dùng nó để chủ động khóa.",
+    "tip": "Ô 'Account is locked out' chỉ là đèn báo khi bị khóa lockout → Admin chỉ gỡ tích để mở, không tích để khóa!",
+    "isNew": true,
+    "origId": 21,
+    "sourceTag": "Mới thêm · 100 Bảo mật #021"
+  },
+  {
+    "id": 281,
+    "topic": 3,
+    "q": "Trên máy đã join domain, Password Policy được đặt trong GPO liên kết với OU chứa máy. Phát biểu nào đúng?",
+    "hl": "GPO liên kết với OU chứa máy",
+    "cue": "Password Policy đặt ở GPO cấp OU chứa máy (Domain)",
+    "anchor": "Chỉ áp cho tài khoản cục bộ; Domain cần GPO Domain hoặc PSO",
+    "opts": {
+      "A": "Không có tác dụng với bất kỳ tài khoản nào, kể cả tài khoản cục bộ",
+      "B": "Chỉ ảnh hưởng tới tài khoản cục bộ của các máy trong OU; tài khoản domain cần GPO cấp domain hoặc PSO",
+      "C": "Áp dụng cho mọi tài khoản domain nằm trong OU đó, thay cho Default Domain Policy",
+      "D": "Áp dụng cho toàn bộ domain và ghi đè Default Domain Policy vì GPO liên kết OU có ưu tiên cao hơn"
+    },
+    "ans": "B",
+    "explain": "Password Policy liên kết OU máy tính tác động vào local accounts; domain accounts áp dụng domain password policy hoặc PSO.",
+    "tip": "Bẫy kinh điển: Password Policy đặt ở OU CHỈ tác dụng lên Local account của máy đó; Domain User phải chỉnh ở Default Domain Policy hoặc PSO!",
+    "isNew": true,
+    "origId": 39,
+    "sourceTag": "Mới thêm · 100 Bảo mật #039"
+  },
+  {
+    "id": 282,
+    "topic": 3,
+    "q": "Quyền User Rights nào được xem là rủi ro nguy hiểm vì các công cụ dump mật khẩu thường lợi dụng?",
+    "hl": "dump mật khẩu",
+    "cue": "Quyền User Rights hay bị công cụ dump mật khẩu lợi dụng",
+    "anchor": "Debug programs",
+    "opts": {
+      "A": "Debug programs",
+      "B": "Log on as a batch job",
+      "C": "Access this computer from the network",
+      "D": "Shut down the system"
+    },
+    "ans": "A",
+    "explain": "Debug programs cho phép gỡ lỗi/đụng vào tiến trình đặc quyền cao; cần giới hạn rất chặt.",
+    "tip": "Debug programs (SeDebugPrivilege) cho phép đọc bộ nhớ tiến trình khác (như LSASS) để dump mật khẩu!",
+    "isNew": true,
+    "origId": 1,
+    "sourceTag": "Mới thêm · 100 Bảo mật #001"
+  },
+  {
+    "id": 283,
+    "topic": 3,
+    "q": "User thuộc nhóm có 'Allow log on locally' nhưng chính user lại có 'Deny log on locally'. Kết quả là gì?",
+    "hl": "Deny log on locally",
+    "cue": "Vừa có 'Allow log on locally' vừa bị 'Deny log on locally'",
+    "anchor": "Không đăng nhập được — Deny thắng Allow",
+    "opts": {
+      "A": "Đăng nhập được vì Allow được xét trước",
+      "B": "Đăng nhập được vì quyền gán cho nhóm luôn ưu tiên hơn quyền gán cho user",
+      "C": "Chỉ đăng nhập được ở chế độ Safe Mode",
+      "D": "Không đăng nhập được tại máy vì Deny thắng Allow"
+    },
+    "ans": "D",
+    "explain": "Deny log on locally chặn đăng nhập tương tác cho danh tính được áp dụng, dù có Allow.",
+    "tip": "Trong Windows, quyền Deny luôn phủ quyết Allow ở mọi mặt trận!",
+    "isNew": true,
+    "origId": 9,
+    "sourceTag": "Mới thêm · 100 Bảo mật #009"
+  },
+  {
+    "id": 284,
+    "topic": 3,
+    "q": "Quyền 'Back up files and directories' cho phép điều gì?",
+    "hl": "Back up files and directories",
+    "cue": "Quyền 'Back up files and directories' cho phép gì?",
+    "anchor": "Đọc file để sao lưu, bỏ qua quyền NTFS",
+    "opts": {
+      "A": "Đọc file để sao lưu, bỏ qua quyền NTFS",
+      "B": "Ghi đè file khi phục hồi, bỏ qua quyền NTFS",
+      "C": "Thay đổi quyền NTFS trên mọi thư mục",
+      "D": "Chiếm quyền sở hữu mọi file"
+    },
+    "ans": "A",
+    "explain": "Đặc quyền SeBackupPrivilege cho phép phần mềm sao lưu đọc dữ liệu qua backup APIs khi được kích hoạt.",
+    "tip": "SeBackupPrivilege = chỉ ĐỌC xuyên qua mọi quyền NTFS để sao lưu (còn ghi đè phục hồi là Restore!).",
+    "isNew": true,
+    "origId": 10,
+    "sourceTag": "Mới thêm · 100 Bảo mật #010"
+  },
+  {
+    "id": 285,
+    "topic": 3,
+    "q": "Thành viên nhóm Backup Operators có khả năng đặc biệt nào?",
+    "hl": "Backup Operators",
+    "cue": "Khả năng đặc biệt của nhóm Backup Operators",
+    "anchor": "Sao lưu & phục hồi file, bỏ qua quyền NTFS",
+    "opts": {
+      "A": "Thay đổi mọi cấu hình hệ thống như Administrators",
+      "B": "Sao lưu và phục hồi file, bỏ qua quyền NTFS",
+      "C": "Đọc nhật ký Security mà không cần thêm quyền",
+      "D": "Tạo và xóa tài khoản người dùng cục bộ"
+    },
+    "ans": "B",
+    "explain": "Backup/Restore privileges dùng cho phần mềm backup, không tương đương quyền quản trị toàn hệ thống.",
+    "tip": "Backup Operators có cặp quyền Backup + Restore → đọc/ghi dữ liệu bỏ qua NTFS nhưng không toàn quyền như Admin.",
+    "isNew": true,
+    "origId": 91,
+    "sourceTag": "Mới thêm · 100 Bảo mật #091"
+  },
+  {
+    "id": 286,
+    "topic": 3,
+    "q": "Giá trị khuyến nghị cho 'Network security: LAN Manager authentication level' là gì?",
+    "hl": "LAN Manager authentication level",
+    "cue": "Khuyến nghị 'LAN Manager authentication level'",
+    "anchor": "Send NTLMv2 response only. Refuse LM & NTLM",
+    "opts": {
+      "A": "Send LM & NTLM – use NTLMv2 session security if negotiated",
+      "B": "Send LM & NTLM responses",
+      "C": "Send NTLMv2 response only. Refuse LM & NTLM",
+      "D": "Send NTLM response only"
+    },
+    "ans": "C",
+    "explain": "Chọn NTLMv2 và từ chối các biến thể LM/NTLM cũ khi hệ thống tương thích.",
+    "tip": "Luôn chốt mức an toàn nhất: Chỉ gửi NTLMv2 và từ chối sạch LM & NTLM cũ!",
+    "isNew": true,
+    "origId": 3,
+    "sourceTag": "Mới thêm · 100 Bảo mật #003"
+  },
+  {
+    "id": 287,
+    "topic": 3,
+    "q": "Vì sao cần hạn chế quyền 'Change the system time'?",
+    "hl": "Change the system time",
+    "cue": "Vì sao phải hạn chế quyền 'Change the system time'?",
+    "anchor": "Ảnh hưởng xác thực Kerberos và tính chính xác của Log",
+    "opts": {
+      "A": "Vì dễ gây làm hỏng cơ sở dữ liệu SAM và làm mất toàn bộ tài khoản cục bộ",
+      "B": "Vì có thể ảnh hưởng xác thực Kerberos và tính chính xác của log",
+      "C": "Vì có nguy cơ vô hiệu hóa chính sách mật khẩu và khóa tài khoản",
+      "D": "Vì có rủi ro làm thay đổi Owner của các file đã tạo"
+    },
+    "ans": "B",
+    "explain": "Thời gian không chuẩn ảnh hưởng Kerberos, nhật ký audit và xác thực sự kiện.",
+    "tip": "Lệch giờ > 5 phút làm Kerberos lỗi đăng nhập và làm sai lệch mốc thời gian điều tra nhật ký (Audit log)!",
+    "isNew": true,
+    "origId": 35,
+    "sourceTag": "Mới thêm · 100 Bảo mật #035"
+  },
+  {
+    "id": 288,
+    "topic": 3,
+    "q": "AppLocker yêu cầu dịch vụ nào đang chạy để các quy tắc có hiệu lực?",
+    "hl": "AppLocker",
+    "cue": "Dịch vụ bắt buộc phải chạy để AppLocker có hiệu lực",
+    "anchor": "Application Identity (AppIDSvc)",
+    "opts": {
+      "A": "Windows Installer (msiserver)",
+      "B": "Security Accounts Manager (SamSs)",
+      "C": "Application Identity (AppIDSvc)",
+      "D": "Group Policy Client (gpsvc)"
+    },
+    "ans": "C",
+    "explain": "AppIDSvc cung cấp thông tin định danh app cần để thực thi quy tắc AppLocker.",
+    "tip": "AppLocker cần dịch vụ AppIDSvc (Application Identity) chạy mới nhận diện và chặn ứng dụng được!",
+    "isNew": true,
+    "origId": 59,
+    "sourceTag": "Mới thêm · 100 Bảo mật #059"
+  },
+  {
+    "id": 289,
+    "topic": 3,
+    "q": "Thiết lập nào trong Local Policy dùng để chặn toàn bộ thiết bị lưu trữ USB?",
+    "hl": "chặn toàn bộ thiết bị lưu trữ USB",
+    "cue": "Local Policy chặn toàn bộ thiết bị lưu trữ USB",
+    "anchor": "Removable Storage Access → All Removable Storage classes: Deny all access",
+    "opts": {
+      "A": "Removable Storage Access → All Removable Storage classes: Deny all access",
+      "B": "Control Panel → Prohibit access to Control Panel",
+      "C": "System → Prevent access to registry editing tools",
+      "D": "Device Installation → Allow installation of devices using drivers that match these setup classes"
+    },
+    "ans": "A",
+    "explain": "Deny all access ở Removable Storage chặn truy cập các lớp lưu trữ rời; không đồng nhất với chặn mọi thiết bị USB.",
+    "tip": "Chặn USB lưu trữ = Removable Storage Access → All Removable Storage classes: Deny all access.",
+    "isNew": true,
+    "origId": 89,
+    "sourceTag": "Mới thêm · 100 Bảo mật #089"
+  },
+  {
+    "id": 290,
+    "topic": 4,
+    "q": "Mô hình phân quyền chia sẻ được khuyến nghị hiện nay là gì?",
+    "hl": "khuyến nghị hiện nay",
+    "cue": "Mô hình phân quyền chia sẻ khuyến nghị hiện nay",
+    "anchor": "Share: Authenticated Users Full/Change + kiểm soát chi tiết bằng NTFS",
+    "opts": {
+      "A": "Chỉ dùng Share permission, tắt NTFS permission",
+      "B": "Share cấp quyền chi tiết cho từng user, còn NTFS để Everyone Full Control cho đơn giản",
+      "C": "Share cho Authenticated Users Full Control (hoặc Change), kiểm soát chi tiết bằng NTFS",
+      "D": "Share và NTFS đều cấp Full Control cho Everyone"
+    },
+    "ans": "C",
+    "explain": "Dùng Share để cho phép phạm vi chung; giới hạn chi tiết người dùng qua NTFS ACL.",
+    "tip": "Best practice: Mở rộng Share (Authenticated Users Full/Change), rồi khóa chi tiết chuẩn xác bằng NTFS!",
+    "isNew": true,
+    "origId": 6,
+    "sourceTag": "Mới thêm · 100 Bảo mật #006"
+  },
+  {
+    "id": 291,
+    "topic": 4,
+    "q": "Khi user truy cập qua mạng, quyền hiệu lực được xác định như thế nào?",
+    "hl": "truy cập qua mạng, quyền hiệu lực",
+    "cue": "Truy cập qua mạng: cách tính quyền hiệu lực Share + NTFS",
+    "anchor": "Lấy quyền CHẶT HƠN giữa Share và NTFS",
+    "opts": {
+      "A": "Lấy quyền chặt hơn giữa kết quả Share permission và kết quả NTFS permission",
+      "B": "Lấy quyền rộng hơn giữa kết quả Share permission và kết quả NTFS permission",
+      "C": "Chỉ xét NTFS permission, Share permission chỉ dùng để hiển thị share",
+      "D": "Chỉ xét Share permission, bỏ qua NTFS permission khi truy cập qua mạng"
+    },
+    "ans": "A",
+    "explain": "Cả hai lớp cùng áp dụng, chỉ hành động được nếu Share và NTFS đều cho phép.",
+    "tip": "Cùng loại (nhiều group Share hoặc nhiều group NTFS) → CỘNG DỒN; khác loại (Share vs NTFS) → LẤY CHẶT HƠN!",
+    "isNew": true,
+    "origId": 78,
+    "sourceTag": "Mới thêm · 100 Bảo mật #078"
+  },
+  {
+    "id": 292,
+    "topic": 4,
+    "q": "Share: Everyone – Full Control; NTFS: u1 – Read. Qua mạng u1 có quyền gì?",
+    "hl": "Everyone – Full Control; NTFS: u1 – Read",
+    "cue": "Share: Everyone Full · NTFS: u1 Read → qua mạng?",
+    "anchor": "Read",
+    "opts": {
+      "A": "Full Control",
+      "B": "Change",
+      "C": "Không có quyền",
+      "D": "Read"
+    },
+    "ans": "D",
+    "explain": "Share không thể mở rộng quyền đã bị NTFS giới hạn; kết quả chỉ Read.",
+    "tip": "Qua mạng lấy giao (chặt hơn) giữa Full Control và Read → chốt Read!",
+    "isNew": true,
+    "origId": 43,
+    "sourceTag": "Mới thêm · 100 Bảo mật #043"
+  },
+  {
+    "id": 293,
+    "topic": 4,
+    "q": "Share: Everyone – Read; NTFS: nhóm KeToan – Modify. User u1 thuộc KeToan truy cập qua mạng có quyền gì?",
+    "hl": "Everyone – Read; NTFS: nhóm KeToan – Modify",
+    "cue": "Share: Everyone Read · NTFS: KeToan Modify → qua mạng?",
+    "anchor": "Read",
+    "opts": {
+      "A": "Modify",
+      "B": "Read",
+      "C": "Change",
+      "D": "Full Control"
+    },
+    "ans": "B",
+    "explain": "Share Read giới hạn quyền qua SMB, dù NTFS Modify.",
+    "tip": "Qua mạng lấy chặt hơn giữa Share Read và NTFS Modify → chốt Read!",
+    "isNew": true,
+    "origId": 57,
+    "sourceTag": "Mới thêm · 100 Bảo mật #057"
+  },
+  {
+    "id": 294,
+    "topic": 4,
+    "q": "Share: Everyone – Read; NTFS: u1 – Modify. u1 đăng nhập trực tiếp lên server và mở thư mục bằng đường dẫn D:\\Data. u1 có quyền gì?",
+    "hl": "đăng nhập trực tiếp lên server",
+    "cue": "Share: Everyone Read · NTFS: u1 Modify → mở LOCAL D:\\Data?",
+    "anchor": "Modify (Local bỏ qua Share!)",
+    "opts": {
+      "A": "Không có quyền",
+      "B": "Modify",
+      "C": "Read",
+      "D": "Full Control"
+    },
+    "ans": "B",
+    "explain": "Mở trực tiếp đường dẫn cục bộ chỉ xét NTFS; Share permission không tác động.",
+    "tip": "Bẫy kinh điển: Ngồi trực tiếp (Local) mở D:\\Data thì KHÔNG tính Share permission → ăn trọn NTFS Modify!",
+    "isNew": true,
+    "origId": 81,
+    "sourceTag": "Mới thêm · 100 Bảo mật #081"
+  },
+  {
+    "id": 295,
+    "topic": 4,
+    "q": "u1 thuộc nhóm G1 (share Read) và G2 (share Change), không có Deny. Share permission hiệu lực của u1 là gì?",
+    "hl": "G1 (share Read) và G2 (share Change)",
+    "cue": "Share: u1 thuộc G1 (Read) & G2 (Change), không Deny",
+    "anchor": "Change (cùng Share → cộng dồn)",
+    "opts": {
+      "A": "Không có quyền vì xung đột",
+      "B": "Full Control",
+      "C": "Read",
+      "D": "Change"
+    },
+    "ans": "D",
+    "explain": "Allow permissions có thể cộng dồn giữa nhóm; Change rộng hơn Read.",
+    "tip": "Trong cùng lớp Share (không có Deny), quyền từ nhiều nhóm được CỘNG DỒN: Read + Change = Change.",
+    "isNew": true,
+    "origId": 88,
+    "sourceTag": "Mới thêm · 100 Bảo mật #088"
+  },
+  {
+    "id": 296,
+    "topic": 4,
+    "q": "Hai share mặc định chỉ có trên Domain Controller là gì?",
+    "hl": "chỉ có trên Domain Controller",
+    "cue": "2 share mặc định CHỈ có trên Domain Controller",
+    "anchor": "SYSVOL và NETLOGON",
+    "opts": {
+      "A": "C$ và print$",
+      "B": "PROFILES$ và HOME$",
+      "C": "SYSVOL và NETLOGON",
+      "D": "ADMIN$ và IPC$"
+    },
+    "ans": "C",
+    "explain": "DC cung cấp SYSVOL/NETLOGON phục vụ chính sách và đăng nhập domain.",
+    "tip": "Chỉ máy DC mới chia sẻ sẵn bộ đôi SYSVOL (GPO/scripts) và NETLOGON (logon scripts).",
+    "isNew": true,
+    "origId": 84,
+    "sourceTag": "Mới thêm · 100 Bảo mật #084"
+  },
+  {
+    "id": 297,
+    "topic": 4,
+    "q": "Khi tạo share bằng Advanced Sharing, quyền mặc định là gì?",
+    "hl": "Advanced Sharing, quyền mặc định",
+    "cue": "Tạo share bằng Advanced Sharing: quyền mặc định?",
+    "anchor": "Everyone – Read",
+    "opts": {
+      "A": "Everyone – Full Control",
+      "B": "Everyone – Read",
+      "C": "Authenticated Users – Change",
+      "D": "Administrators – Full Control, không có ai khác"
+    },
+    "ans": "B",
+    "explain": "Advanced Sharing mặc định thường cấp Everyone Read; kiểm tra thực tế tùy phiên bản/cách tạo share.",
+    "tip": "Khi vừa bật Advanced Sharing, Windows gán mặc định Everyone – Read (rất hay quên nâng lên Change!).",
+    "isNew": true,
+    "origId": 55,
+    "sourceTag": "Mới thêm · 100 Bảo mật #055"
+  },
+  {
+    "id": 298,
+    "topic": 4,
+    "q": "Cmdlet nào tạo share và bật Access-based Enumeration ngay khi tạo?",
+    "hl": "bật Access-based Enumeration ngay khi tạo",
+    "cue": "PowerShell tạo share & bật ABE ngay lúc tạo",
+    "anchor": "New-SmbShare -Name Data -Path D:\\Data -FolderEnumerationMode AccessBased",
+    "opts": {
+      "A": "Grant-SmbShareAccess -Name Data -AccessRight AccessBased",
+      "B": "New-SmbShare -Name Data -Path D:\\Data -FolderEnumerationMode AccessBased",
+      "C": "Set-SmbServerConfiguration -EnableABE $true",
+      "D": "New-SmbShare -Name Data -Path D:\\Data -EncryptData $true -CachingMode None"
+    },
+    "ans": "B",
+    "explain": "New-SmbShare hỗ trợ -FolderEnumerationMode AccessBased để chỉ hiện các mục được phép.",
+    "tip": "Tạo share bật ABE bằng PowerShell = New-SmbShare ... -FolderEnumerationMode AccessBased.",
+    "isNew": true,
+    "origId": 76,
+    "sourceTag": "Mới thêm · 100 Bảo mật #076"
+  },
+  {
+    "id": 299,
+    "topic": 4,
+    "q": "Một file trên share bị khóa do user khác đang mở. Admin có thể đóng file đó bằng cách nào?",
+    "hl": "file trên share bị khóa",
+    "cue": "Đóng file trên share đang bị user khác mở khóa",
+    "anchor": "Shared Folders → Open Files hoặc Close-SmbOpenFile",
+    "opts": {
+      "A": "Xóa share rồi tạo lại với cùng tên và cùng quyền",
+      "B": "Tắt Access-based Enumeration để giải phóng khóa file",
+      "C": "Chạy gpupdate /force trên server để làm mới toàn bộ phiên SMB đang mở",
+      "D": "Computer Management → Shared Folders → Open Files, hoặc Close-SmbOpenFile"
+    },
+    "ans": "D",
+    "explain": "Đóng SMB Open File handle trên server để giải phóng khóa; cẩn thận vì có nguy cơ mất dữ liệu chưa lưu.",
+    "tip": "Đóng file đang bị chiếm giữ qua mạng: Computer Management → Open Files hoặc lệnh Close-SmbOpenFile.",
+    "isNew": true,
+    "origId": 92,
+    "sourceTag": "Mới thêm · 100 Bảo mật #092"
+  },
+  {
+    "id": 300,
+    "topic": 5,
+    "q": "Lệnh nào tắt giao thức SMBv1 trên server?",
+    "hl": "tắt giao thức SMBv1",
+    "cue": "Lệnh PowerShell tắt giao thức SMBv1 trên Server",
+    "anchor": "Set-SmbServerConfiguration -EnableSMB1Protocol $false",
+    "opts": {
+      "A": "Set-SmbShare -Name * -EnableSMB1Protocol $false -Force",
+      "B": "Set-SmbClientConfiguration -RequireSMB2 $true",
+      "C": "Set-SmbServerConfiguration -EnableSMB1Protocol $false",
+      "D": "Disable-SmbShare -Protocol SMB1 -Force"
+    },
+    "ans": "C",
+    "explain": "EnableSMB1Protocol là tùy chọn của Set-SmbServerConfiguration; cần chạy với quyền quản trị.",
+    "tip": "Tắt SMBv1 (chống mã độc kiểu WannaCry) = Set-SmbServerConfiguration -EnableSMB1Protocol $false.",
+    "isNew": true,
+    "origId": 40,
+    "sourceTag": "Mới thêm · 100 Bảo mật #040"
+  },
+  {
+    "id": 301,
+    "topic": 6,
+    "q": "Một đối tượng có Null DACL (không có DACL) thì quyền truy cập ra sao?",
+    "hl": "Null DACL",
+    "cue": "Đối tượng có Null DACL (không có DACL)",
+    "anchor": "Mọi người có TOÀN QUYỀN truy cập",
+    "opts": {
+      "A": "Chỉ Owner truy cập được",
+      "B": "Chỉ Administrators truy cập được",
+      "C": "Mọi người có toàn quyền truy cập",
+      "D": "Không ai truy cập được, kể cả Owner"
+    },
+    "ans": "C",
+    "explain": "NULL DACL thông thường không giới hạn truy cập bằng ACE: cực kỳ nguy hiểm.",
+    "tip": "Cặp bẫy đối ngược: Null DACL (không có ổ khóa) = Ai cũng toàn quyền ≠ Empty DACL (khóa trắng) = Cấm sạch!",
+    "isNew": true,
+    "origId": 37,
+    "sourceTag": "Mới thêm · 100 Bảo mật #037"
+  },
+  {
+    "id": 302,
+    "topic": 6,
+    "q": "Một đối tượng có Empty DACL (có DACL, nhưng không có ACE nào) thì quyền truy cập ra sao?",
+    "hl": "Empty DACL",
+    "cue": "Đối tượng có Empty DACL (có DACL nhưng 0 ACE)",
+    "anchor": "Không ai vào được — trừ Owner vẫn sửa được DACL",
+    "opts": {
+      "A": "Mọi người có quyền Read",
+      "B": "Chỉ SYSTEM truy cập được và không ai, kể cả Owner, sửa được DACL",
+      "C": "Không ai truy cập được, nhưng Owner vẫn sửa được DACL",
+      "D": "Mọi người có toàn quyền truy cập"
+    },
+    "ans": "C",
+    "explain": "DACL rỗng không cấp quyền cho danh tính nào; Owner thường có khả năng sửa DACL.",
+    "tip": "Empty DACL = Có danh sách khách mời nhưng không ghi tên ai → Cấm sạch mọi người (trừ Owner sửa khóa).",
+    "isNew": true,
+    "origId": 38,
+    "sourceTag": "Mới thêm · 100 Bảo mật #038"
+  },
+  {
+    "id": 303,
+    "topic": 6,
+    "q": "NTFS có bao nhiêu quyền nâng cao (special permissions), tính cả Synchronize?",
+    "hl": "bao nhiêu quyền nâng cao",
+    "cue": "NTFS có bao nhiêu quyền nâng cao (Special Permissions)?",
+    "anchor": "14 (tính cả Synchronize)",
+    "opts": {
+      "A": "6",
+      "B": "14",
+      "C": "10",
+      "D": "13"
+    },
+    "ans": "B",
+    "explain": "Windows liệt kê 14 mục quyền chi tiết khi tính cả Synchronize.",
+    "tip": "NTFS có 6 quyền Basic và 14 quyền Special (tính cả Synchronize).",
+    "isNew": true,
+    "origId": 8,
+    "sourceTag": "Mới thêm · 100 Bảo mật #008"
+  },
+  {
+    "id": 304,
+    "topic": 6,
+    "q": "Thứ tự ưu tiên giữa các loại ACE trong NTFS là gì?",
+    "hl": "Thứ tự ưu tiên giữa các loại ACE",
+    "cue": "Thứ tự ưu tiên chuẩn giữa các loại ACE trong NTFS",
+    "anchor": "Explicit Deny > Explicit Allow > Inherited Deny > Inherited Allow",
+    "opts": {
+      "A": "Inherited Deny > Explicit Deny > Explicit Allow > Inherited Allow",
+      "B": "Explicit Deny > Explicit Allow > Inherited Deny > Inherited Allow",
+      "C": "Explicit Allow > Explicit Deny > Inherited Allow > Inherited Deny",
+      "D": "Mọi Deny luôn thắng mọi Allow"
+    },
+    "ans": "B",
+    "explain": "Thứ tự ACE chuẩn ưu tiên các explicit ACE trước inherited ACE và Deny trước Allow cùng cấp.",
+    "tip": "Gán trực tiếp (Explicit) LUÔN thắng Kế thừa (Inherited)! Thứ tự: Trực tiếp Cấm → Trực tiếp Cho → Kế thừa Cấm → Kế thừa Cho.",
+    "isNew": true,
+    "origId": 64,
+    "sourceTag": "Mới thêm · 100 Bảo mật #064"
+  },
+  {
+    "id": 305,
+    "topic": 6,
+    "q": "Thư mục cha Deny Write cho u1 (kế thừa xuống), file con gán trực tiếp Allow Write cho u1 có ghi được file không?",
+    "hl": "file con gán trực tiếp Allow Write",
+    "cue": "Cha Deny Write (kế thừa) + Con Allow Write (trực tiếp)",
+    "anchor": "CÓ ghi được (Explicit Allow > Inherited Deny)",
+    "opts": {
+      "A": "Chỉ ghi được khi truy cập qua mạng",
+      "B": "Không, vì quyền của thư mục cha luôn ưu tiên",
+      "C": "Có, vì Allow gán trực tiếp được ưu tiên hơn Deny kế thừa",
+      "D": "Không, vì Deny luôn thắng Allow bất kể gán trực tiếp hay kế thừa"
+    },
+    "ans": "C",
+    "explain": "Trong ACL chuẩn, explicit allow xét trước inherited deny; cần xét các quyền khác nếu thực hiện thao tác phức tạp.",
+    "tip": "Đừng nhầm 'Deny luôn thắng'! Deny KẾ THỪA vẫn THUA Allow GÁN TRỰC TIẾP (Explicit Allow > Inherited Deny)!",
+    "isNew": true,
+    "origId": 30,
+    "sourceTag": "Mới thêm · 100 Bảo mật #030"
+  },
+  {
+    "id": 306,
+    "topic": 6,
+    "q": "Trong icacls, quyền 'CORP\\KeToan:(OI)(CI)M' có nghĩa là gì?",
+    "hl": "(OI)(CI)M",
+    "cue": "Trong icacls: CORP\\KeToan:(OI)(CI)M nghĩa là gì?",
+    "anchor": "Modify, kế thừa cho file (OI) & thư mục con (CI)",
+    "opts": {
+      "A": "Full Control, kế thừa cho mọi cấp",
+      "B": "Modify, chỉ kế thừa cho file, không cho thư mục con",
+      "C": "Modify, chỉ áp dụng cho thư mục hiện tại",
+      "D": "Modify, kế thừa cho file (OI) và thư mục con (CI)"
+    },
+    "ans": "D",
+    "explain": "OI = Object Inherit; CI = Container Inherit; M = Modify.",
+    "tip": "OI = Object Inherit (file) · CI = Container Inherit (thư mục con) · M = Modify.",
+    "isNew": true,
+    "origId": 83,
+    "sourceTag": "Mới thêm · 100 Bảo mật #083"
+  },
+  {
+    "id": 307,
+    "topic": 6,
+    "q": "Tùy chọn 'Only apply these permissions to objects and/or containers within this container' tương ứng với cờ icacls nào?",
+    "hl": "Only apply these permissions to objects",
+    "cue": "Cờ icacls: chỉ áp cho cấp con trực tiếp, không lan tiếp",
+    "anchor": "(NP) – No Propagate",
+    "opts": {
+      "A": "(CI) – kế thừa cho thư mục con",
+      "B": "(NP) – không lan truyền quá cấp con trực tiếp",
+      "C": "(OI) – kế thừa cho file",
+      "D": "(IO) – chỉ kế thừa, không áp dụng cho chính đối tượng"
+    },
+    "ans": "B",
+    "explain": "Tùy chọn trong câu hỏi tương ứng với No Propagate (NP): ACE được truyền cho các đối tượng con trực tiếp phù hợp nhưng không tiếp tục truyền xuống các thế hệ sâu hơn. Khác với Inherit Only (IO) nghĩa là ACE không áp dụng cho chính đối tượng chứa ACE.",
+    "tip": "NP = No Propagate (chỉ truyền 1 đời con trực tiếp rồi dừng; khác với IO = Inherit Only chỉ cho con, bỏ qua cha!).",
+    "isNew": true,
+    "origId": 27,
+    "sourceTag": "Mới thêm · 100 Bảo mật #027"
+  },
+  {
+    "id": 308,
+    "topic": 6,
+    "q": "Lệnh 'icacls D:\\Data /inheritance:d' làm gì?",
+    "hl": "/inheritance:d",
+    "cue": "Lệnh 'icacls D:\\Data /inheritance:d' làm gì?",
+    "anchor": "Tắt kế thừa & chuyển thành quyền gán trực tiếp (Convert)",
+    "opts": {
+      "A": "Xóa toàn bộ ACL của thư mục",
+      "B": "Tắt kế thừa và chuyển quyền kế thừa thành quyền gán trực tiếp",
+      "C": "Bật lại kế thừa từ thư mục cha",
+      "D": "Tắt kế thừa và xóa toàn bộ các quyền kế thừa đang có trên thư mục"
+    },
+    "ans": "B",
+    "explain": "/inheritance:d bảo vệ DACL và chuyển ACE inherited sang explicit; /inheritance:r mới loại bỏ ACE inherited.",
+    "tip": "Nhớ 3 cờ icacls: :e = Enable · :d = Disable + Copy/Convert (giữ lại) · :r = Remove sạch quyền kế thừa!",
+    "isNew": true,
+    "origId": 90,
+    "sourceTag": "Mới thêm · 100 Bảo mật #090"
+  },
+  {
+    "id": 309,
+    "topic": 6,
+    "q": "User có quyền 'Delete subfolders and files' trên thư mục cha, còn file con chặn quyền Delete với user. User có xóa được file không?",
+    "hl": "Delete subfolders and files",
+    "cue": "Cha có 'Delete subfolders and files' + File con Deny Delete",
+    "anchor": "CÓ xóa được file con!",
+    "opts": {
+      "A": "Chỉ xóa được nếu user là Owner của cả thư mục cha và file",
+      "B": "Không, vì Deny gán trên file luôn thắng quyền ở thư mục cha trong mọi trường hợp",
+      "C": "Có, vì quyền 'Delete subfolders and files' ở thư mục cha cho phép xóa",
+      "D": "Không, vì cần thêm quyền Take ownership trên file trước"
+    },
+    "ans": "C",
+    "explain": "Quyền DELETE_CHILD trên thư mục cha vẫn có thể cho phép xóa file ngay cả khi file con có Deny DELETE; xem tài liệu Windows về FILE_DELETE_CHILD.",
+    "tip": "Bẫy siêu khó: Quyền FILE_DELETE_CHILD (Delete subfolders and files) trên thư mục cha cho phép xóa cả file con đang bị Deny Delete!",
+    "isNew": true,
+    "origId": 48,
+    "sourceTag": "Mới thêm · 100 Bảo mật #048"
+  },
+  {
+    "id": 310,
+    "topic": 6,
+    "q": "Thư mục NopBai: mọi user nộp được bài nhưng không sửa, xóa bài người khác. Cấu hình nào đúng?",
+    "hl": "Thư mục NopBai",
+    "cue": "Thư mục NopBai: ai cũng nộp được, chỉ sửa/xóa bài mình",
+    "anchor": "Users: Create (This folder only) + CREATOR OWNER: Modify (Subfolders & files)",
+    "opts": {
+      "A": "Users: Modify – This folder, subfolders and files",
+      "B": "CREATOR OWNER: Read – This folder only; Users: Full Control – Subfolders and files only; Everyone: Write",
+      "C": "Users: Create files/Create folders – This folder only; CREATOR OWNER: Modify – Subfolders and files only",
+      "D": "Users: Write – This folder only; Everyone: Full Control – Files only"
+    },
+    "ans": "C",
+    "explain": "Cho phép tạo bài trong thư mục cha; Creator Owner có Modify ở đối tượng do mình tạo, không cấp quyền rộng cho mọi user trên file người khác.",
+    "tip": "Bài toán hòm thư NopBai kinh điển: Users chỉ tạo ở thư mục gốc + CREATOR OWNER có Modify trên file do chính mình tạo!",
+    "isNew": true,
+    "origId": 87,
+    "sourceTag": "Mới thêm · 100 Bảo mật #087"
+  },
+  {
+    "id": 311,
+    "topic": 6,
+    "q": "Lệnh robocopy nào sao chép dữ liệu và giữ nguyên quyền NTFS?",
+    "hl": "robocopy",
+    "cue": "Lệnh robocopy sao chép dữ liệu GIỮ NGUYÊN quyền NTFS",
+    "anchor": "robocopy D:\\Data E:\\Data /E /COPYALL",
+    "opts": {
+      "A": "robocopy D:\\Data E:\\Data /E /XO",
+      "B": "robocopy D:\\Data E:\\Data /E /PURGE",
+      "C": "robocopy D:\\Data E:\\Data /E /MOV /R:1",
+      "D": "robocopy D:\\Data E:\\Data /E /COPYALL"
+    },
+    "ans": "D",
+    "explain": "/COPYALL yêu cầu sao chép đầy đủ thông tin bảo mật, gồm ACL và owner (cần quyền phù hợp).",
+    "tip": "Copy bình thường sẽ mất quyền cũ → dùng robocopy /E /COPYALL để chép trọn cả thư mục con lẫn ACL/Owner/Audit!",
+    "isNew": true,
+    "origId": 66,
+    "sourceTag": "Mới thêm · 100 Bảo mật #066"
   }
 ];
