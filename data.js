@@ -1,4 +1,4 @@
-// Verified 311 Windows Server & AD questions (250 gốc + 61 câu mới thêm từ bộ 100 câu Bảo mật)
+// Verified 375 Windows Server & AD questions (250 gốc + 61 Bảo mật P1 + 64 Ảnh P2)
 window.STUDY_TOPICS = [
   {
     "id": 1,
@@ -74,8 +74,8 @@ window.STUDY_TOPICS = [
     "range": "156–177",
     "accent": "teal",
     "summary": "Disk Quota: toàn Volume theo Ownership, chỉ Event Log · FSRM: mức Thư mục, Hard/Soft Quota, Active/Passive File Screening, 4 hành động (Email/Event/Script/Report).",
-    "newCount": 0,
-    "totalCount": 22
+    "newCount": 31,
+    "totalCount": 53
   },
   {
     "id": 8,
@@ -85,8 +85,8 @@ window.STUDY_TOPICS = [
     "range": "178–203",
     "accent": "plum",
     "summary": "DC bắt buộc DNS · dcpromo · Join domain trỏ DNS về DC, 1 user join tối đa 10 máy · 5 FSMO = 2 Forest (Schema, Domain Naming) + 3 Domain (RID, PDC, Infrastructure).",
-    "newCount": 0,
-    "totalCount": 26
+    "newCount": 30,
+    "totalCount": 56
   },
   {
     "id": 9,
@@ -96,8 +96,8 @@ window.STUDY_TOPICS = [
     "range": "204–230",
     "accent": "ochre",
     "summary": "Xóa OU: bật Advanced Features → tab Object tắt Protect · Home Folder (%username%, homeDirectory) & Roaming Profile (profilePath) · Delegate Control · RSAT.",
-    "newCount": 0,
-    "totalCount": 27
+    "newCount": 3,
+    "totalCount": 30
   },
   {
     "id": 10,
@@ -4381,7 +4381,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Số cuối cùng của SID luôn là RID — phân biệt từng tài khoản trong cùng máy/domain.",
     "isNew": true,
     "origId": 14,
-    "sourceTag": "Mới thêm · 100 Bảo mật #014"
+    "sourceTag": "Mới thêm · 100 Bảo mật #014",
+    "batch": "p1"
   },
   {
     "id": 252,
@@ -4401,7 +4402,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Administrator = RID 500 · Guest = 501 · DefaultAccount = 503 · User tự tạo từ 1000 trở lên!",
     "isNew": true,
     "origId": 52,
-    "sourceTag": "Mới thêm · 100 Bảo mật #052"
+    "sourceTag": "Mới thêm · 100 Bảo mật #052",
+    "batch": "p1"
   },
   {
     "id": 253,
@@ -4421,7 +4423,8 @@ window.STUDY_QUESTIONS = [
     "tip": "RID 503 = DefaultAccount do Windows tự quản (DSMA), mặc định Disabled.",
     "isNew": true,
     "origId": 82,
-    "sourceTag": "Mới thêm · 100 Bảo mật #082"
+    "sourceTag": "Mới thêm · 100 Bảo mật #082",
+    "batch": "p1"
   },
   {
     "id": 254,
@@ -4441,7 +4444,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Authenticated Users là nhóm đặc biệt (Special Identity), Admin không tự thêm/xóa thành viên được.",
     "isNew": true,
     "origId": 80,
-    "sourceTag": "Mới thêm · 100 Bảo mật #080"
+    "sourceTag": "Mới thêm · 100 Bảo mật #080",
+    "batch": "p1"
   },
   {
     "id": 255,
@@ -4461,7 +4465,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Tạo user bằng CMD: net user <tên> <pass> /add.",
     "isNew": true,
     "origId": 49,
-    "sourceTag": "Mới thêm · 100 Bảo mật #049"
+    "sourceTag": "Mới thêm · 100 Bảo mật #049",
+    "batch": "p1"
   },
   {
     "id": 256,
@@ -4481,7 +4486,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Nhớ phân biệt Local vs AD: nhóm cục bộ dùng Add-LocalGroupMember (không phải Add-ADGroupMember!).",
     "isNew": true,
     "origId": 15,
-    "sourceTag": "Mới thêm · 100 Bảo mật #015"
+    "sourceTag": "Mới thêm · 100 Bảo mật #015",
+    "batch": "p1"
   },
   {
     "id": 257,
@@ -4501,7 +4507,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Đổi tên local user bằng PowerShell = Rename-LocalUser (RID 500 & SID vẫn giữ nguyên).",
     "isNew": true,
     "origId": 79,
-    "sourceTag": "Mới thêm · 100 Bảo mật #079"
+    "sourceTag": "Mới thêm · 100 Bảo mật #079",
+    "batch": "p1"
   },
   {
     "id": 258,
@@ -4521,7 +4528,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Giới hạn khung giờ đăng nhập = /times (còn /expires là ngày hết hạn tài khoản!).",
     "isNew": true,
     "origId": 74,
-    "sourceTag": "Mới thêm · 100 Bảo mật #074"
+    "sourceTag": "Mới thêm · 100 Bảo mật #074",
+    "batch": "p1"
   },
   {
     "id": 259,
@@ -4541,7 +4549,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Vào RDP (màn hình đồ họa) = Remote Desktop Users; vào WinRM = Remote Management Users.",
     "isNew": true,
     "origId": 34,
-    "sourceTag": "Mới thêm · 100 Bảo mật #034"
+    "sourceTag": "Mới thêm · 100 Bảo mật #034",
+    "batch": "p1"
   },
   {
     "id": 260,
@@ -4561,7 +4570,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Remote Management = WinRM / PowerShell Remoting (KHÔNG phải RDP đồ họa!).",
     "isNew": true,
     "origId": 41,
-    "sourceTag": "Mới thêm · 100 Bảo mật #041"
+    "sourceTag": "Mới thêm · 100 Bảo mật #041",
+    "batch": "p1"
   },
   {
     "id": 261,
@@ -4581,7 +4591,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Không xóa ngay kẻo mất dữ liệu/log/SID đối chiếu → Disable trước, để lắng rồi mới xóa.",
     "isNew": true,
     "origId": 44,
-    "sourceTag": "Mới thêm · 100 Bảo mật #044"
+    "sourceTag": "Mới thêm · 100 Bảo mật #044",
+    "batch": "p1"
   },
   {
     "id": 262,
@@ -4601,7 +4612,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Tạo lại cùng tên = cấp CCCD (SID) mới tinh → Mọi quyền cũ gắn theo SID cũ đều mất sạch!",
     "isNew": true,
     "origId": 94,
-    "sourceTag": "Mới thêm · 100 Bảo mật #094"
+    "sourceTag": "Mới thêm · 100 Bảo mật #094",
+    "batch": "p1"
   },
   {
     "id": 263,
@@ -4621,7 +4633,8 @@ window.STUDY_QUESTIONS = [
     "tip": "secpol.msc thực chất là đường tắt mở nhanh nhánh Computer → Windows Settings → Security Settings.",
     "isNew": true,
     "origId": 24,
-    "sourceTag": "Mới thêm · 100 Bảo mật #024"
+    "sourceTag": "Mới thêm · 100 Bảo mật #024",
+    "batch": "p1"
   },
   {
     "id": 264,
@@ -4641,7 +4654,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Local GPO nằm ở System32\\GroupPolicy (còn Domain GPO nằm ở SYSVOL\\...\\Policies!).",
     "isNew": true,
     "origId": 54,
-    "sourceTag": "Mới thêm · 100 Bảo mật #054"
+    "sourceTag": "Mới thêm · 100 Bảo mật #054",
+    "batch": "p1"
   },
   {
     "id": 265,
@@ -4661,7 +4675,8 @@ window.STUDY_QUESTIONS = [
     "tip": "L đứng đầu LSDOU → áp đầu tiên nên yếu nhất, luôn bị Site/Domain/OU ghi đè.",
     "isNew": true,
     "origId": 58,
-    "sourceTag": "Mới thêm · 100 Bảo mật #058"
+    "sourceTag": "Mới thêm · 100 Bảo mật #058",
+    "batch": "p1"
   },
   {
     "id": 266,
@@ -4681,7 +4696,8 @@ window.STUDY_QUESTIONS = [
     "tip": "LSDOU: Local áp trước, OU áp cuối cùng → OU luôn thắng Local!",
     "isNew": true,
     "origId": 33,
-    "sourceTag": "Mới thêm · 100 Bảo mật #033"
+    "sourceTag": "Mới thêm · 100 Bảo mật #033",
+    "batch": "p1"
   },
   {
     "id": 267,
@@ -4701,7 +4717,8 @@ window.STUDY_QUESTIONS = [
     "tip": "MLGPO đi từ rộng đến hẹp: Cả máy → Nhóm (Admin/Non-Admin) → Từng user riêng.",
     "isNew": true,
     "origId": 97,
-    "sourceTag": "Mới thêm · 100 Bảo mật #097"
+    "sourceTag": "Mới thêm · 100 Bảo mật #097",
+    "batch": "p1"
   },
   {
     "id": 268,
@@ -4721,7 +4738,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Muốn khóa user thường mà chừa Admin trên máy Workgroup → dùng lớp MLGPO Non-Administrators.",
     "isNew": true,
     "origId": 68,
-    "sourceTag": "Mới thêm · 100 Bảo mật #068"
+    "sourceTag": "Mới thêm · 100 Bảo mật #068",
+    "batch": "p1"
   },
   {
     "id": 269,
@@ -4741,7 +4759,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Admin Templates = Tự động ghi khóa Registry vào nhánh Software\\Policies (Computer=HKLM, User=HKCU).",
     "isNew": true,
     "origId": 17,
-    "sourceTag": "Mới thêm · 100 Bảo mật #017"
+    "sourceTag": "Mới thêm · 100 Bảo mật #017",
+    "batch": "p1"
   },
   {
     "id": 270,
@@ -4761,7 +4780,8 @@ window.STUDY_QUESTIONS = [
     "tip": "ADMX = cấu trúc chính sách (XML) · ADML = ngôn ngữ hiển thị (Language).",
     "isNew": true,
     "origId": 86,
-    "sourceTag": "Mới thêm · 100 Bảo mật #086"
+    "sourceTag": "Mới thêm · 100 Bảo mật #086",
+    "batch": "p1"
   },
   {
     "id": 271,
@@ -4781,7 +4801,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Cấm user mở CMD là hạn chế theo người dùng → User Configuration → Administrative Templates → System.",
     "isNew": true,
     "origId": 61,
-    "sourceTag": "Mới thêm · 100 Bảo mật #061"
+    "sourceTag": "Mới thêm · 100 Bảo mật #061",
+    "batch": "p1"
   },
   {
     "id": 272,
@@ -4801,7 +4822,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Startup/Shutdown thuộc Máy (Computer → Scripts); Logon/Logoff thuộc Người (User → Scripts).",
     "isNew": true,
     "origId": 77,
-    "sourceTag": "Mới thêm · 100 Bảo mật #077"
+    "sourceTag": "Mới thêm · 100 Bảo mật #077",
+    "batch": "p1"
   },
   {
     "id": 273,
@@ -4821,7 +4843,8 @@ window.STUDY_QUESTIONS = [
     "tip": "H = HTML → gpresult /h C:\\rsop.html (còn /r là tóm tắt nhanh trên màn hình CMD).",
     "isNew": true,
     "origId": 11,
-    "sourceTag": "Mới thêm · 100 Bảo mật #011"
+    "sourceTag": "Mới thêm · 100 Bảo mật #011",
+    "batch": "p1"
   },
   {
     "id": 274,
@@ -4841,7 +4864,8 @@ window.STUDY_QUESTIONS = [
     "tip": "gpresult /r (Result summary) = xem tóm tắt nhanh GPO đang áp ngay trong cửa sổ CMD.",
     "isNew": true,
     "origId": 32,
-    "sourceTag": "Mới thêm · 100 Bảo mật #032"
+    "sourceTag": "Mới thêm · 100 Bảo mật #032",
+    "batch": "p1"
   },
   {
     "id": 275,
@@ -4861,7 +4885,8 @@ window.STUDY_QUESTIONS = [
     "tip": "LGPO.exe (Local GPO tool) trong Microsoft Security Compliance Toolkit dùng sao lưu/nhập Local GPO.",
     "isNew": true,
     "origId": 12,
-    "sourceTag": "Mới thêm · 100 Bảo mật #012"
+    "sourceTag": "Mới thêm · 100 Bảo mật #012",
+    "batch": "p1"
   },
   {
     "id": 276,
@@ -4881,7 +4906,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Xóa 2 thư mục GroupPolicy + GroupPolicyUsers trong System32 rồi chạy gpupdate /force để làm sạch.",
     "isNew": true,
     "origId": 4,
-    "sourceTag": "Mới thêm · 100 Bảo mật #004"
+    "sourceTag": "Mới thêm · 100 Bảo mật #004",
+    "batch": "p1"
   },
   {
     "id": 277,
@@ -4901,7 +4927,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Đừng nhầm Domain (7 ký tự) với Stand-alone server (mặc định Minimum password length = 0 ký tự!).",
     "isNew": true,
     "origId": 65,
-    "sourceTag": "Mới thêm · 100 Bảo mật #065"
+    "sourceTag": "Mới thêm · 100 Bảo mật #065",
+    "batch": "p1"
   },
   {
     "id": 278,
@@ -4921,7 +4948,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Reversible = giải mã ngược lại thành bản rõ được (gần như lưu pass trần) → luôn để Disabled!",
     "isNew": true,
     "origId": 36,
-    "sourceTag": "Mới thêm · 100 Bảo mật #036"
+    "sourceTag": "Mới thêm · 100 Bảo mật #036",
+    "batch": "p1"
   },
   {
     "id": 279,
@@ -4941,7 +4969,8 @@ window.STUDY_QUESTIONS = [
     "tip": "LAPS (Local Administrator Password Solution) = tự động đổi & lưu mật khẩu Admin local từng máy.",
     "isNew": true,
     "origId": 2,
-    "sourceTag": "Mới thêm · 100 Bảo mật #002"
+    "sourceTag": "Mới thêm · 100 Bảo mật #002",
+    "batch": "p1"
   },
   {
     "id": 280,
@@ -4961,7 +4990,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Ô 'Account is locked out' chỉ là đèn báo khi bị khóa lockout → Admin chỉ gỡ tích để mở, không tích để khóa!",
     "isNew": true,
     "origId": 21,
-    "sourceTag": "Mới thêm · 100 Bảo mật #021"
+    "sourceTag": "Mới thêm · 100 Bảo mật #021",
+    "batch": "p1"
   },
   {
     "id": 281,
@@ -4981,7 +5011,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Bẫy kinh điển: Password Policy đặt ở OU CHỈ tác dụng lên Local account của máy đó; Domain User phải chỉnh ở Default Domain Policy hoặc PSO!",
     "isNew": true,
     "origId": 39,
-    "sourceTag": "Mới thêm · 100 Bảo mật #039"
+    "sourceTag": "Mới thêm · 100 Bảo mật #039",
+    "batch": "p1"
   },
   {
     "id": 282,
@@ -5001,7 +5032,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Debug programs (SeDebugPrivilege) cho phép đọc bộ nhớ tiến trình khác (như LSASS) để dump mật khẩu!",
     "isNew": true,
     "origId": 1,
-    "sourceTag": "Mới thêm · 100 Bảo mật #001"
+    "sourceTag": "Mới thêm · 100 Bảo mật #001",
+    "batch": "p1"
   },
   {
     "id": 283,
@@ -5021,7 +5053,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Trong Windows, quyền Deny luôn phủ quyết Allow ở mọi mặt trận!",
     "isNew": true,
     "origId": 9,
-    "sourceTag": "Mới thêm · 100 Bảo mật #009"
+    "sourceTag": "Mới thêm · 100 Bảo mật #009",
+    "batch": "p1"
   },
   {
     "id": 284,
@@ -5041,7 +5074,8 @@ window.STUDY_QUESTIONS = [
     "tip": "SeBackupPrivilege = chỉ ĐỌC xuyên qua mọi quyền NTFS để sao lưu (còn ghi đè phục hồi là Restore!).",
     "isNew": true,
     "origId": 10,
-    "sourceTag": "Mới thêm · 100 Bảo mật #010"
+    "sourceTag": "Mới thêm · 100 Bảo mật #010",
+    "batch": "p1"
   },
   {
     "id": 285,
@@ -5061,7 +5095,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Backup Operators có cặp quyền Backup + Restore → đọc/ghi dữ liệu bỏ qua NTFS nhưng không toàn quyền như Admin.",
     "isNew": true,
     "origId": 91,
-    "sourceTag": "Mới thêm · 100 Bảo mật #091"
+    "sourceTag": "Mới thêm · 100 Bảo mật #091",
+    "batch": "p1"
   },
   {
     "id": 286,
@@ -5081,7 +5116,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Luôn chốt mức an toàn nhất: Chỉ gửi NTLMv2 và từ chối sạch LM & NTLM cũ!",
     "isNew": true,
     "origId": 3,
-    "sourceTag": "Mới thêm · 100 Bảo mật #003"
+    "sourceTag": "Mới thêm · 100 Bảo mật #003",
+    "batch": "p1"
   },
   {
     "id": 287,
@@ -5101,7 +5137,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Lệch giờ > 5 phút làm Kerberos lỗi đăng nhập và làm sai lệch mốc thời gian điều tra nhật ký (Audit log)!",
     "isNew": true,
     "origId": 35,
-    "sourceTag": "Mới thêm · 100 Bảo mật #035"
+    "sourceTag": "Mới thêm · 100 Bảo mật #035",
+    "batch": "p1"
   },
   {
     "id": 288,
@@ -5121,7 +5158,8 @@ window.STUDY_QUESTIONS = [
     "tip": "AppLocker cần dịch vụ AppIDSvc (Application Identity) chạy mới nhận diện và chặn ứng dụng được!",
     "isNew": true,
     "origId": 59,
-    "sourceTag": "Mới thêm · 100 Bảo mật #059"
+    "sourceTag": "Mới thêm · 100 Bảo mật #059",
+    "batch": "p1"
   },
   {
     "id": 289,
@@ -5141,7 +5179,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Chặn USB lưu trữ = Removable Storage Access → All Removable Storage classes: Deny all access.",
     "isNew": true,
     "origId": 89,
-    "sourceTag": "Mới thêm · 100 Bảo mật #089"
+    "sourceTag": "Mới thêm · 100 Bảo mật #089",
+    "batch": "p1"
   },
   {
     "id": 290,
@@ -5161,7 +5200,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Best practice: Mở rộng Share (Authenticated Users Full/Change), rồi khóa chi tiết chuẩn xác bằng NTFS!",
     "isNew": true,
     "origId": 6,
-    "sourceTag": "Mới thêm · 100 Bảo mật #006"
+    "sourceTag": "Mới thêm · 100 Bảo mật #006",
+    "batch": "p1"
   },
   {
     "id": 291,
@@ -5181,7 +5221,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Cùng loại (nhiều group Share hoặc nhiều group NTFS) → CỘNG DỒN; khác loại (Share vs NTFS) → LẤY CHẶT HƠN!",
     "isNew": true,
     "origId": 78,
-    "sourceTag": "Mới thêm · 100 Bảo mật #078"
+    "sourceTag": "Mới thêm · 100 Bảo mật #078",
+    "batch": "p1"
   },
   {
     "id": 292,
@@ -5201,7 +5242,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Qua mạng lấy giao (chặt hơn) giữa Full Control và Read → chốt Read!",
     "isNew": true,
     "origId": 43,
-    "sourceTag": "Mới thêm · 100 Bảo mật #043"
+    "sourceTag": "Mới thêm · 100 Bảo mật #043",
+    "batch": "p1"
   },
   {
     "id": 293,
@@ -5221,7 +5263,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Qua mạng lấy chặt hơn giữa Share Read và NTFS Modify → chốt Read!",
     "isNew": true,
     "origId": 57,
-    "sourceTag": "Mới thêm · 100 Bảo mật #057"
+    "sourceTag": "Mới thêm · 100 Bảo mật #057",
+    "batch": "p1"
   },
   {
     "id": 294,
@@ -5241,7 +5284,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Bẫy kinh điển: Ngồi trực tiếp (Local) mở D:\\Data thì KHÔNG tính Share permission → ăn trọn NTFS Modify!",
     "isNew": true,
     "origId": 81,
-    "sourceTag": "Mới thêm · 100 Bảo mật #081"
+    "sourceTag": "Mới thêm · 100 Bảo mật #081",
+    "batch": "p1"
   },
   {
     "id": 295,
@@ -5261,7 +5305,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Trong cùng lớp Share (không có Deny), quyền từ nhiều nhóm được CỘNG DỒN: Read + Change = Change.",
     "isNew": true,
     "origId": 88,
-    "sourceTag": "Mới thêm · 100 Bảo mật #088"
+    "sourceTag": "Mới thêm · 100 Bảo mật #088",
+    "batch": "p1"
   },
   {
     "id": 296,
@@ -5281,7 +5326,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Chỉ máy DC mới chia sẻ sẵn bộ đôi SYSVOL (GPO/scripts) và NETLOGON (logon scripts).",
     "isNew": true,
     "origId": 84,
-    "sourceTag": "Mới thêm · 100 Bảo mật #084"
+    "sourceTag": "Mới thêm · 100 Bảo mật #084",
+    "batch": "p1"
   },
   {
     "id": 297,
@@ -5301,7 +5347,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Khi vừa bật Advanced Sharing, Windows gán mặc định Everyone – Read (rất hay quên nâng lên Change!).",
     "isNew": true,
     "origId": 55,
-    "sourceTag": "Mới thêm · 100 Bảo mật #055"
+    "sourceTag": "Mới thêm · 100 Bảo mật #055",
+    "batch": "p1"
   },
   {
     "id": 298,
@@ -5321,7 +5368,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Tạo share bật ABE bằng PowerShell = New-SmbShare ... -FolderEnumerationMode AccessBased.",
     "isNew": true,
     "origId": 76,
-    "sourceTag": "Mới thêm · 100 Bảo mật #076"
+    "sourceTag": "Mới thêm · 100 Bảo mật #076",
+    "batch": "p1"
   },
   {
     "id": 299,
@@ -5341,7 +5389,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Đóng file đang bị chiếm giữ qua mạng: Computer Management → Open Files hoặc lệnh Close-SmbOpenFile.",
     "isNew": true,
     "origId": 92,
-    "sourceTag": "Mới thêm · 100 Bảo mật #092"
+    "sourceTag": "Mới thêm · 100 Bảo mật #092",
+    "batch": "p1"
   },
   {
     "id": 300,
@@ -5361,7 +5410,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Tắt SMBv1 (chống mã độc kiểu WannaCry) = Set-SmbServerConfiguration -EnableSMB1Protocol $false.",
     "isNew": true,
     "origId": 40,
-    "sourceTag": "Mới thêm · 100 Bảo mật #040"
+    "sourceTag": "Mới thêm · 100 Bảo mật #040",
+    "batch": "p1"
   },
   {
     "id": 301,
@@ -5381,7 +5431,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Cặp bẫy đối ngược: Null DACL (không có ổ khóa) = Ai cũng toàn quyền ≠ Empty DACL (khóa trắng) = Cấm sạch!",
     "isNew": true,
     "origId": 37,
-    "sourceTag": "Mới thêm · 100 Bảo mật #037"
+    "sourceTag": "Mới thêm · 100 Bảo mật #037",
+    "batch": "p1"
   },
   {
     "id": 302,
@@ -5401,7 +5452,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Empty DACL = Có danh sách khách mời nhưng không ghi tên ai → Cấm sạch mọi người (trừ Owner sửa khóa).",
     "isNew": true,
     "origId": 38,
-    "sourceTag": "Mới thêm · 100 Bảo mật #038"
+    "sourceTag": "Mới thêm · 100 Bảo mật #038",
+    "batch": "p1"
   },
   {
     "id": 303,
@@ -5421,7 +5473,8 @@ window.STUDY_QUESTIONS = [
     "tip": "NTFS có 6 quyền Basic và 14 quyền Special (tính cả Synchronize).",
     "isNew": true,
     "origId": 8,
-    "sourceTag": "Mới thêm · 100 Bảo mật #008"
+    "sourceTag": "Mới thêm · 100 Bảo mật #008",
+    "batch": "p1"
   },
   {
     "id": 304,
@@ -5441,7 +5494,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Gán trực tiếp (Explicit) LUÔN thắng Kế thừa (Inherited)! Thứ tự: Trực tiếp Cấm → Trực tiếp Cho → Kế thừa Cấm → Kế thừa Cho.",
     "isNew": true,
     "origId": 64,
-    "sourceTag": "Mới thêm · 100 Bảo mật #064"
+    "sourceTag": "Mới thêm · 100 Bảo mật #064",
+    "batch": "p1"
   },
   {
     "id": 305,
@@ -5461,7 +5515,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Đừng nhầm 'Deny luôn thắng'! Deny KẾ THỪA vẫn THUA Allow GÁN TRỰC TIẾP (Explicit Allow > Inherited Deny)!",
     "isNew": true,
     "origId": 30,
-    "sourceTag": "Mới thêm · 100 Bảo mật #030"
+    "sourceTag": "Mới thêm · 100 Bảo mật #030",
+    "batch": "p1"
   },
   {
     "id": 306,
@@ -5481,7 +5536,8 @@ window.STUDY_QUESTIONS = [
     "tip": "OI = Object Inherit (file) · CI = Container Inherit (thư mục con) · M = Modify.",
     "isNew": true,
     "origId": 83,
-    "sourceTag": "Mới thêm · 100 Bảo mật #083"
+    "sourceTag": "Mới thêm · 100 Bảo mật #083",
+    "batch": "p1"
   },
   {
     "id": 307,
@@ -5501,7 +5557,8 @@ window.STUDY_QUESTIONS = [
     "tip": "NP = No Propagate (chỉ truyền 1 đời con trực tiếp rồi dừng; khác với IO = Inherit Only chỉ cho con, bỏ qua cha!).",
     "isNew": true,
     "origId": 27,
-    "sourceTag": "Mới thêm · 100 Bảo mật #027"
+    "sourceTag": "Mới thêm · 100 Bảo mật #027",
+    "batch": "p1"
   },
   {
     "id": 308,
@@ -5521,7 +5578,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Nhớ 3 cờ icacls: :e = Enable · :d = Disable + Copy/Convert (giữ lại) · :r = Remove sạch quyền kế thừa!",
     "isNew": true,
     "origId": 90,
-    "sourceTag": "Mới thêm · 100 Bảo mật #090"
+    "sourceTag": "Mới thêm · 100 Bảo mật #090",
+    "batch": "p1"
   },
   {
     "id": 309,
@@ -5541,7 +5599,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Bẫy siêu khó: Quyền FILE_DELETE_CHILD (Delete subfolders and files) trên thư mục cha cho phép xóa cả file con đang bị Deny Delete!",
     "isNew": true,
     "origId": 48,
-    "sourceTag": "Mới thêm · 100 Bảo mật #048"
+    "sourceTag": "Mới thêm · 100 Bảo mật #048",
+    "batch": "p1"
   },
   {
     "id": 310,
@@ -5561,7 +5620,8 @@ window.STUDY_QUESTIONS = [
     "tip": "Bài toán hòm thư NopBai kinh điển: Users chỉ tạo ở thư mục gốc + CREATOR OWNER có Modify trên file do chính mình tạo!",
     "isNew": true,
     "origId": 87,
-    "sourceTag": "Mới thêm · 100 Bảo mật #087"
+    "sourceTag": "Mới thêm · 100 Bảo mật #087",
+    "batch": "p1"
   },
   {
     "id": 311,
@@ -5581,6 +5641,1351 @@ window.STUDY_QUESTIONS = [
     "tip": "Copy bình thường sẽ mất quyền cũ → dùng robocopy /E /COPYALL để chép trọn cả thư mục con lẫn ACL/Owner/Audit!",
     "isNew": true,
     "origId": 66,
-    "sourceTag": "Mới thêm · 100 Bảo mật #066"
+    "sourceTag": "Mới thêm · 100 Bảo mật #066",
+    "batch": "p1"
+  },
+  {
+    "id": 312,
+    "topic": 7,
+    "q": "FSRM gồm bao nhiêu nhóm chức năng chính?",
+    "hl": "bao nhiêu nhóm chức năng chính",
+    "cue": "FSRM gồm mấy nhóm chức năng chính?",
+    "anchor": "5 nhóm chức năng",
+    "opts": {
+      "A": "3",
+      "B": "4",
+      "C": "5",
+      "D": "6"
+    },
+    "ans": "C",
+    "explain": "FSRM gồm 5 nhóm chức năng chính: Quota Management, File Screening Management, Storage Reports Management, Classification Management và File Management Tasks.",
+    "tip": "FSRM = 5 nhóm: Quota · Screening · Reports · Classification · File Management Tasks.",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 2,
+    "sourceTag": "Mới thêm · Ảnh P2 #002"
+  },
+  {
+    "id": 313,
+    "topic": 7,
+    "q": "Chức năng Classification của FSRM là nền tảng của công nghệ nào?",
+    "hl": "Classification của FSRM",
+    "cue": "Classification của FSRM là nền tảng công nghệ nào?",
+    "anchor": "Dynamic Access Control (DAC)",
+    "opts": {
+      "A": "Windows Server Update Services",
+      "B": "Distributed File System Replication",
+      "C": "Dynamic Access Control",
+      "D": "BitLocker Drive Encryption"
+    },
+    "ans": "C",
+    "explain": "File Classification Infrastructure (Classification) gắn nhãn phân loại tài liệu (VD: Confidential) làm cơ sở để Dynamic Access Control (DAC) tự động kiểm soát truy cập.",
+    "tip": "Classification (phân loại file) → nền tảng của Dynamic Access Control!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 4,
+    "sourceTag": "Mới thêm · Ảnh P2 #004"
+  },
+  {
+    "id": 314,
+    "topic": 7,
+    "q": "Trong FSRM, Quota Template được dùng để làm gì?",
+    "hl": "Quota Template",
+    "cue": "Quota Template trong FSRM dùng để làm gì?",
+    "anchor": "Tạo mẫu quota áp dụng lại nhiều lần",
+    "opts": {
+      "A": "Tạo mẫu thiết lập quota để áp dụng lại nhiều lần",
+      "B": "Sao lưu dữ liệu của thư mục có quota",
+      "C": "Chặn các loại file theo phần mở rộng",
+      "D": "Tạo báo cáo file trùng lặp"
+    },
+    "ans": "A",
+    "explain": "Quota Template đóng gói sẵn giới hạn dung lượng, chế độ Hard/Soft và các ngưỡng cảnh báo để áp nhanh, đồng bộ cho nhiều thư mục mà không phải cấu hình lặp lại.",
+    "tip": "Template = Khuôn mẫu → tạo 1 lần, áp cho hàng loạt thư mục!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 6,
+    "sourceTag": "Mới thêm · Ảnh P2 #006"
+  },
+  {
+    "id": 315,
+    "topic": 7,
+    "q": "Báo cáo Duplicate Files xác định tập tin trùng lặp dựa trên tiêu chí nào?",
+    "hl": "Duplicate Files xác định",
+    "cue": "Duplicate Files nhận diện file trùng theo tiêu chí nào?",
+    "anchor": "Kích thước & thời điểm sửa đổi cuối",
+    "opts": {
+      "A": "Chủ sở hữu và quyền NTFS",
+      "B": "Phần mở rộng và thư mục chứa",
+      "C": "Kích thước và thời điểm sửa đổi cuối",
+      "D": "Ngày tạo và thuộc tính ẩn"
+    },
+    "ans": "C",
+    "explain": "Báo cáo Duplicate Files của FSRM đối chiếu các tập tin có cùng kích thước (size) và cùng thời điểm sửa đổi cuối (last modified time) để phát hiện bản sao trùng lặp.",
+    "tip": "Duplicate Files = Trùng Kích thước (Size) + Thời điểm sửa cuối (Last Modified).",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 9,
+    "sourceTag": "Mới thêm · Ảnh P2 #009"
+  },
+  {
+    "id": 316,
+    "topic": 7,
+    "q": "Theo tài liệu, sự khác biệt cốt lõi giữa Quota và File Screening là gì?",
+    "hl": "sự khác biệt cốt lõi giữa Quota và File Screening",
+    "cue": "Khác biệt cốt lõi Quota vs File Screening",
+    "anchor": "Quota = bao nhiêu dung lượng · Screening = loại file nào",
+    "opts": {
+      "A": "Cả hai đều chỉ dùng để tạo báo cáo",
+      "B": "Quota quản lý loại file, File Screening quản lý dung lượng",
+      "C": "Quota chỉ dùng cho volume, File Screening chỉ dùng cho user",
+      "D": "Quota quản lý “được lưu bao nhiêu”, File Screening quản lý “được lưu những loại file nào”"
+    },
+    "ans": "D",
+    "explain": "Quota kiểm soát dung lượng tối đa ('lưu được bao nhiêu MB/GB'), còn File Screening sàng lọc phần mở rộng ('được phép lưu loại file gì').",
+    "tip": "Quota = Bao nhiêu (Size) · Screening = Loại gì (Extension).",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 12,
+    "sourceTag": "Mới thêm · Ảnh P2 #012"
+  },
+  {
+    "id": 317,
+    "topic": 7,
+    "q": "Thư mục D:\\Data có quota template “200 MB with 50 MB Extension”. Ý nghĩa hợp lý nhất của template này là gì?",
+    "hl": "200 MB with 50 MB Extension",
+    "cue": "Template '200 MB with 50 MB Extension' nghĩa là gì?",
+    "anchor": "Giới hạn 200 MB, chạm ngưỡng tự nới thêm 50 MB (1 lần)",
+    "opts": {
+      "A": "Giới hạn 200 MB, khi chạm ngưỡng có thể tự nới thêm 50 MB một lần",
+      "B": "Mỗi user được 200 MB, mỗi file tối đa 50 MB",
+      "C": "Giới hạn 50 MB, cảnh báo ở mức 200 MB",
+      "D": "Giới hạn 250 MB cố định ngay từ đầu, không thông báo"
+    },
+    "ans": "A",
+    "explain": "Template có sẵn của FSRM '200 MB Limit Reports to User' / 'with 50 MB Extension' đặt trần ban đầu 200 MB và khi đạt ngưỡng sẽ tự động mở rộng thêm 50 MB một lần để tránh gián đoạn công việc.",
+    "tip": "200 MB with 50 MB Extension = Trần 200 MB + tự nới thêm 50 MB một lần!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 16,
+    "sourceTag": "Mới thêm · Ảnh P2 #016"
+  },
+  {
+    "id": 318,
+    "topic": 7,
+    "q": "Một thư mục được đặt ngưỡng thông báo 85%, 95%, 100%. Với mỗi ngưỡng, hành động nào KHÔNG nằm trong các hành động FSRM hỗ trợ theo tài liệu?",
+    "hl": "KHÔNG nằm trong các hành động FSRM",
+    "cue": "Hành động KHÔNG có tại ngưỡng quota FSRM?",
+    "anchor": "Tự động xóa file lớn nhất",
+    "opts": {
+      "A": "Ghi Event log",
+      "B": "Gửi email",
+      "C": "Chạy Command/Script",
+      "D": "Tự động xóa file lớn nhất"
+    },
+    "ans": "D",
+    "explain": "Tại mỗi ngưỡng quota, FSRM hỗ trợ đúng 4 hành động: gửi Email, ghi Event log, chạy Command/Script và tạo Storage Report — KHÔNG có tính năng tự xóa file lớn nhất.",
+    "tip": "4 hành động FSRM: Email · Event log · Script · Report (KHÔNG tự xóa file!).",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 17,
+    "sourceTag": "Mới thêm · Ảnh P2 #017"
+  },
+  {
+    "id": 319,
+    "topic": 7,
+    "q": "Trong ô “Default administrator recipients” của FSRM, nhiều địa chỉ email được phân tách bằng ký tự nào?",
+    "hl": "Default administrator recipients",
+    "cue": "Phân tách nhiều email trong FSRM bằng ký tự nào?",
+    "anchor": "Dấu chấm phẩy (;)",
+    "opts": {
+      "A": "Dấu chấm phẩy (;)",
+      "B": "Khoảng trắng",
+      "C": "Dấu phẩy (,)",
+      "D": "Dấu gạch đứng (|)"
+    },
+    "ans": "A",
+    "explain": "Giống chuẩn Microsoft Outlook/Windows Server, danh sách nhiều email trong ô Default administrator recipients của FSRM được ngăn cách bằng dấu chấm phẩy (;).",
+    "tip": "Nhiều email trong FSRM → cách nhau bằng dấu chấm phẩy (;).",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 18,
+    "sourceTag": "Mới thêm · Ảnh P2 #018"
+  },
+  {
+    "id": 320,
+    "topic": 7,
+    "q": "Nhược điểm lớn nhất của File Screening được nêu trong tài liệu là gì?",
+    "hl": "Nhược điểm lớn nhất của File Screening",
+    "cue": "Nhược điểm lớn nhất của File Screening?",
+    "anchor": "Đổi đuôi file là vượt qua được!",
+    "opts": {
+      "A": "Đổi đuôi file sẽ vượt qua được File Screening",
+      "B": "Chỉ áp dụng được trên ổ FAT32",
+      "C": "Không thể gửi email cảnh báo",
+      "D": "Không áp dụng được cho thư mục con"
+    },
+    "ans": "A",
+    "explain": "File Screening chỉ kiểm tra dựa theo mẫu tên/phần mở rộng (VD: *.mp4, *.exe) chứ không phân tích nội dung thật bên trong file, nên user chỉ cần đổi đuôi (VD: .mp4 → .dat) là qua mặt được.",
+    "tip": "File Screening chỉ nhìn 'vỏ' (đuôi file) → đổi đuôi là lọt qua!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 19,
+    "sourceTag": "Mới thêm · Ảnh P2 #019"
+  },
+  {
+    "id": 321,
+    "topic": 7,
+    "q": "Để dùng FSRM hỗ trợ chống ransomware, cách triển khai đúng theo tài liệu là gì?",
+    "hl": "chống ransomware",
+    "cue": "Cách dùng FSRM hỗ trợ chống ransomware",
+    "anchor": "Tạo File Group đuôi mã độc + gán hành động chặn user",
+    "opts": {
+      "A": "Tạo báo cáo Files by Owner hằng ngày",
+      "B": "Tạo File Group chứa đuôi file mã độc và gán hành động (ví dụ chặn user) khi phát hiện",
+      "C": "Tạo Hard quota 0 MB cho toàn bộ ổ đĩa hệ thống",
+      "D": "Chỉ dùng Passive Screening và tắt toàn bộ hành động thông báo"
+    },
+    "ans": "B",
+    "explain": "Khi ransomware mã hóa file sẽ tạo ra các phần mở rộng đặc trưng (.locked, .encrypted...). Ta tạo File Group chứa các đuôi mã độc đó và gắn Active File Screen kèm Command/Script để lập tức chặn quyền share của user bị nhiễm!",
+    "tip": "Chống ransomware bằng FSRM = File Group đuôi mã độc + Script chặn user ngay!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 20,
+    "sourceTag": "Mới thêm · Ảnh P2 #020"
+  },
+  {
+    "id": 322,
+    "topic": 7,
+    "q": "Lệnh PowerShell nào cài đặt vai trò FSRM kèm công cụ quản trị trên Windows Server?",
+    "hl": "cài đặt vai trò FSRM",
+    "cue": "PowerShell cài FSRM kèm công cụ quản trị",
+    "anchor": "Install-WindowsFeature FS-Resource-Manager -IncludeManagementTools",
+    "opts": {
+      "A": "Install-WindowsFeature FS-Resource-Manager -IncludeManagementTools",
+      "B": "Install-WindowsFeature AD-Domain-Services -IncludeManagementTools",
+      "C": "Enable-FsrmFeature -All",
+      "D": "Add-WindowsCapability -Name FSRM -Online"
+    },
+    "ans": "A",
+    "explain": "Tên tính năng của FSRM trong Windows Server là FS-Resource-Manager; cài bằng Install-WindowsFeature kèm cờ -IncludeManagementTools để có luôn giao diện quản lý.",
+    "tip": "Cài FSRM = Install-WindowsFeature FS-Resource-Manager -IncludeManagementTools.",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 21,
+    "sourceTag": "Mới thêm · Ảnh P2 #021"
+  },
+  {
+    "id": 323,
+    "topic": 7,
+    "q": "Đoạn lệnh sau tạo loại quota nào trên thư mục D:\\Share\\KeToan? New-FsrmQuota -Path \"D:\\Share\\KeToan\" -Size 500MB -SoftLimit",
+    "hl": "-SoftLimit",
+    "cue": "New-FsrmQuota ... -Size 500MB -SoftLimit tạo gì?",
+    "anchor": "Soft quota 500 MB (cho vượt, chỉ cảnh báo)",
+    "opts": {
+      "A": "Quota 500 MB áp cho từng user trên volume",
+      "B": "Auto apply quota 500 MB cho mọi thư mục con",
+      "C": "Hard quota 500 MB: chặn ghi khi vượt",
+      "D": "Soft quota 500 MB: cho vượt, chỉ cảnh báo"
+    },
+    "ans": "D",
+    "explain": "Mặc định New-FsrmQuota tạo Hard quota; khi thêm tham số -SoftLimit sẽ biến thành Soft quota (cho phép ghi vượt 500 MB, chỉ cảnh báo để giám sát).",
+    "tip": "Thấy cờ -SoftLimit = Soft quota (cho vượt, chỉ cảnh báo)!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 22,
+    "sourceTag": "Mới thêm · Ảnh P2 #022"
+  },
+  {
+    "id": 324,
+    "topic": 7,
+    "q": "Lệnh nào áp dụng Auto apply quota theo template “2 GB Limit” cho thư mục D:\\Home để mỗi thư mục con có quota riêng?",
+    "hl": "Auto apply quota",
+    "cue": "PowerShell tạo Auto apply quota cho D:\\Home",
+    "anchor": "New-FsrmAutoQuota -Path \"D:\\Home\" -Template \"2 GB Limit\"",
+    "opts": {
+      "A": "New-FsrmAutoQuota -Path \"D:\\Home\" -Template \"2 GB Limit\"",
+      "B": "New-FsrmQuotaTemplate -Path \"D:\\Home\" -Size 2GB",
+      "C": "New-FsrmQuota -Path \"D:\\Home\" -Template \"2 GB Limit\"",
+      "D": "Set-FsrmSetting -AutoQuota \"D:\\Home\" -Size 2GB"
+    },
+    "ans": "A",
+    "explain": "New-FsrmQuota chỉ áp 1 quota chung cho chính thư mục đó, còn muốn Auto apply quota cho từng thư mục con phải dùng cmdlet New-FsrmAutoQuota.",
+    "tip": "Auto apply quota → nhớ đúng chữ Auto: New-FsrmAutoQuota!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 23,
+    "sourceTag": "Mới thêm · Ảnh P2 #023"
+  },
+  {
+    "id": 325,
+    "topic": 7,
+    "q": "Lệnh nào cấu hình máy chủ SMTP, email quản trị và địa chỉ người gửi mặc định của FSRM?",
+    "hl": "cấu hình máy chủ SMTP",
+    "cue": "PowerShell cấu hình SMTP & email mặc định FSRM",
+    "anchor": "Set-FsrmSetting -SmtpServer ... -AdminEmailAddress ... -FromEmailAddress ...",
+    "opts": {
+      "A": "New-FsrmAction -Type Email -SmtpServer \"mail.congty.vn\"",
+      "B": "Set-FsrmSetting -SmtpServer \"mail.congty.vn\" -AdminEmailAddress \"admin@congty.vn\" -FromEmailAddress \"fsrm@congty.vn\"",
+      "C": "Set-FsrmQuota -SmtpServer \"mail.congty.vn\"",
+      "D": "Send-MailMessage -SmtpServer \"mail.congty.vn\" -To \"admin@congty.vn\""
+    },
+    "ans": "B",
+    "explain": "Set-FsrmSetting tương ứng với hộp thoại Configure Options của FSRM, dùng để thiết lập SMTP server, email quản trị và địa chỉ gửi đi mặc định.",
+    "tip": "Cấu hình chung FSRM (SMTP/Email) = Set-FsrmSetting!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 24,
+    "sourceTag": "Mới thêm · Ảnh P2 #024"
+  },
+  {
+    "id": 326,
+    "topic": 7,
+    "q": "Sau khi cấu hình SMTP, lệnh PowerShell nào tương đương nút “Send Test E-mail”?",
+    "hl": "Send Test E-mail",
+    "cue": "PowerShell tương đương nút 'Send Test E-mail'",
+    "anchor": "Send-FsrmTestEmail -ToEmailAddress ...",
+    "opts": {
+      "A": "Get-FsrmSetting -Test",
+      "B": "Send-FsrmTestEmail -ToEmailAddress \"admin@congty.vn\"",
+      "C": "Test-FsrmSmtp -Address \"admin@congty.vn\"",
+      "D": "Invoke-FsrmEmail -Test"
+    },
+    "ans": "B",
+    "explain": "Cmdlet Send-FsrmTestEmail gửi ngay một email thử nghiệm qua SMTP đã cấu hình trong FSRM để kiểm tra kết nối mail.",
+    "tip": "Send Test E-mail → đọc đúng tiếng Anh: Send-FsrmTestEmail!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 25,
+    "sourceTag": "Mới thêm · Ảnh P2 #025"
+  },
+  {
+    "id": 327,
+    "topic": 7,
+    "q": "Đoạn lệnh sau tạo đối tượng gì? New-FsrmFileGroup -Name \"Video\" -IncludePattern @(\"*.mp4\",\"*.avi\",\"*.mkv\")",
+    "hl": "New-FsrmFileGroup",
+    "cue": "New-FsrmFileGroup -Name 'Video' -IncludePattern ... tạo gì?",
+    "anchor": "File Group 'Video' gồm các mẫu tên tệp video",
+    "opts": {
+      "A": "Một File Screen chặn file video",
+      "B": "Một báo cáo Large Files cho file video",
+      "C": "Một quota template tên “Video”",
+      "D": "Một File Group tên “Video” gồm các mẫu tên tệp video"
+    },
+    "ans": "D",
+    "explain": "New-FsrmFileGroup chỉ định nghĩa nhóm mẫu đuôi file (File Group); để thực sự chặn/giám sát ta phải gắn nhóm này vào một File Screen bằng New-FsrmFileScreen.",
+    "tip": "New-FsrmFileGroup = tạo Nhóm đuôi file (chưa phải File Screen!).",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 26,
+    "sourceTag": "Mới thêm · Ảnh P2 #026"
+  },
+  {
+    "id": 328,
+    "topic": 7,
+    "q": "Đoạn lệnh sau tạo File Screen ở chế độ nào? New-FsrmFileScreen -Path \"D:\\TaiLieu\" -IncludeGroup \"Video\" -Active",
+    "hl": "-Active",
+    "cue": "New-FsrmFileScreen ... -IncludeGroup 'Video' -Active",
+    "anchor": "Active Screening (chặn không cho lưu file video)",
+    "opts": {
+      "A": "Passive Screening: cho lưu nhưng thông báo",
+      "B": "Hard quota cho file video",
+      "C": "File Screen Exception cho file video",
+      "D": "Active Screening: không cho lưu file video vào D:\\TaiLieu"
+    },
+    "ans": "D",
+    "explain": "Cờ -Active kích hoạt Active Screening: ngăn chặn trực tiếp không cho người dùng lưu các file thuộc File Group 'Video' vào D:\\TaiLieu.",
+    "tip": "Có cờ -Active = Active Screening (chặn thẳng tay!).",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 27,
+    "sourceTag": "Mới thêm · Ảnh P2 #027"
+  },
+  {
+    "id": 329,
+    "topic": 7,
+    "q": "Quản trị viên muốn gửi email cho quản trị viên mặc định khi quota đạt 85%. Đoạn lệnh nào đúng?",
+    "hl": "khi quota đạt 85%",
+    "cue": "Chuỗi 3 lệnh PowerShell gắn cảnh báo Email ở ngưỡng 85%",
+    "anchor": "New-FsrmAction → New-FsrmQuotaThreshold → New-FsrmQuota",
+    "opts": {
+      "A": "$t = New-FsrmQuotaThreshold -Email \"admin\" -Size 85; New-FsrmQuota -Path \"D:\\Data\" -Threshold $t",
+      "B": "Set-FsrmSetting -Threshold 85 -MailTo \"[Admin Email]\"",
+      "C": "New-FsrmQuota -Path \"D:\\Data\" -Size 1GB -Email 85%",
+      "D": "$a = New-FsrmAction -Type Email -MailTo \"[Admin Email]\" -Subject \"Quota [Quota Path] đạt [Quota Threshold]%\"; $t = New-FsrmQuotaThreshold -Percentage 85 -Action $a; New-FsrmQuota -Path \"D:\\Data\" -Size 1GB -Threshold $t"
+    },
+    "ans": "D",
+    "explain": "Trong PowerShell FSRM, cấu hình ngưỡng cảnh báo đi theo đúng chuỗi 3 bước lồng nhau: tạo Action (New-FsrmAction) → gắn vào Threshold (New-FsrmQuotaThreshold -Percentage 85) → gắn vào Quota (New-FsrmQuota).",
+    "tip": "Luồng 3 bước chuẩn: Action ($a) → Threshold ($t) → Quota!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 28,
+    "sourceTag": "Mới thêm · Ảnh P2 #028"
+  },
+  {
+    "id": 330,
+    "topic": 7,
+    "q": "Hành động FSRM nào cho phép tự động chạy script chặn user khi phát hiện file mã độc (ứng dụng chống ransomware)?",
+    "hl": "tự động chạy script chặn user",
+    "cue": "Action FSRM chạy script chặn user (chống ransomware)",
+    "anchor": "New-FsrmAction -Type Command ... [Source Io Owner] -SecurityLevel LocalSystem",
+    "opts": {
+      "A": "New-FsrmAction -Type Command -Command \"C:\\Windows\\System32\\cmd.exe\" -CommandParameters \"/c C:\\Scripts\\block.cmd [Source Io Owner]\" -SecurityLevel LocalSystem",
+      "B": "New-FsrmAction -Type Report -ReportTypes DuplicateFiles",
+      "C": "New-FsrmAction -Type Email -MailTo \"[Admin Email]\"",
+      "D": "New-FsrmAction -Type Event -EventType Warning"
+    },
+    "ans": "A",
+    "explain": "Để chạy script chặn user (VD: thu hồi quyền share), ta dùng New-FsrmAction -Type Command truyền biến [Source Io Owner] và chạy dưới mức quyền -SecurityLevel LocalSystem.",
+    "tip": "Chạy script tự động = New-FsrmAction -Type Command + [Source Io Owner]!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 30,
+    "sourceTag": "Mới thêm · Ảnh P2 #030"
+  },
+  {
+    "id": 331,
+    "topic": 7,
+    "q": "Lệnh nào tạo ngay một báo cáo liệt kê file lớn và file trùng lặp trên D:\\Share?",
+    "hl": "tạo ngay một báo cáo",
+    "cue": "PowerShell tạo ngay báo cáo LargeFiles & DuplicateFiles",
+    "anchor": "New-FsrmStorageReport ... -ReportType @('LargeFiles','DuplicateFiles') -Interactive",
+    "opts": {
+      "A": "New-FsrmStorageReport -Name \"BaoCao\" -Namespace @(\"D:\\Share\") -ReportType @(\"LargeFiles\",\"DuplicateFiles\") -Interactive",
+      "B": "Get-FsrmFileScreen -Path \"D:\\Share\" -ReportType DuplicateFiles",
+      "C": "New-FsrmFileGroup -Name \"BaoCao\" -IncludePattern \"*.*\"",
+      "D": "New-FsrmQuota -Path \"D:\\Share\" -Report LargeFiles"
+    },
+    "ans": "A",
+    "explain": "New-FsrmStorageReport tạo tác vụ báo cáo lưu trữ; cờ -Interactive yêu cầu chạy tạo báo cáo ngay lập tức thay vì đợi lịch định kỳ.",
+    "tip": "Báo cáo lưu trữ = New-FsrmStorageReport (có -Interactive để chạy ngay!).",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 31,
+    "sourceTag": "Mới thêm · Ảnh P2 #031"
+  },
+  {
+    "id": 332,
+    "topic": 7,
+    "q": "Đoạn lệnh sau dùng để làm gì? Get-FsrmQuota | Where-Object { $_.Usage -ge 0.9 * $_.Size } | Select-Object Path, Size, Usage",
+    "hl": "0.9 * $_.Size",
+    "cue": "Get-FsrmQuota | Where { $_.Usage -ge 0.9 * $_.Size }",
+    "anchor": "Liệt kê các quota đã dùng ≥ 90% giới hạn",
+    "opts": {
+      "A": "Tăng giới hạn quota lên 90%",
+      "B": "Xóa các quota vượt 90%",
+      "C": "Tạo ngưỡng thông báo 90% cho mọi quota",
+      "D": "Liệt kê các quota đã dùng từ 90% giới hạn trở lên"
+    },
+    "ans": "D",
+    "explain": "Get-FsrmQuota lấy danh sách quota, Where-Object lọc các mục có Usage lớn hơn hoặc bằng (-ge) 0.9 * Size (tức ≥ 90%), rồi Select-Object chỉ in ra 3 cột Path, Size, Usage.",
+    "tip": "Get + Where (-ge 0.9) + Select = Liệt kê quota đã dùng từ 90% trở lên!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 32,
+    "sourceTag": "Mới thêm · Ảnh P2 #032"
+  },
+  {
+    "id": 333,
+    "topic": 7,
+    "q": "Để thiết lập Disk quota, người thực hiện cần điều kiện gì?",
+    "hl": "cần điều kiện gì",
+    "cue": "Điều kiện để thiết lập NTFS Disk Quota",
+    "anchor": "Quyền Admin + Ổ đĩa NTFS + Cấu hình theo từng ổ đĩa",
+    "opts": {
+      "A": "Ổ đĩa phải định dạng FAT32",
+      "B": "Có quyền admin, trên ổ NTFS và cấu hình theo từng ổ đĩa",
+      "C": "Chỉ cần là Domain User",
+      "D": "Phải cài vai trò FSRM trước"
+    },
+    "ans": "B",
+    "explain": "NTFS Disk Quota có sẵn trên mọi ổ NTFS (không cần cài FSRM), nhưng bắt buộc có quyền Administrator và phải bật/cấu hình riêng trên từng phân vùng ổ đĩa.",
+    "tip": "3 điều kiện Disk Quota: Admin + NTFS + Từng ổ đĩa (Volume).",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 35,
+    "sourceTag": "Mới thêm · Ảnh P2 #035"
+  },
+  {
+    "id": 334,
+    "topic": 7,
+    "q": "Trong NTFS Disk Quota, tùy chọn nào xác định chế độ hard hoặc soft?",
+    "hl": "xác định chế độ hard hoặc soft",
+    "cue": "Ô tích quyết định Hard vs Soft trong NTFS Disk Quota",
+    "anchor": "Deny disk space to users exceeding quota limit",
+    "opts": {
+      "A": "Deny disk space to users exceeding quota limit",
+      "B": "Log event when a user exceeds quota limit",
+      "C": "Quota Entries",
+      "D": "Enable quota management"
+    },
+    "ans": "A",
+    "explain": "Tích chọn 'Deny disk space to users exceeding quota limit' = Hard quota (chặn không cho ghi thêm); bỏ tích = Soft quota (chỉ theo dõi/ghi log, vẫn cho ghi vượt).",
+    "tip": "Tích 'Deny disk space...' = Hard (chặn); bỏ tích = Soft (cho vượt)!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 37,
+    "sourceTag": "Mới thêm · Ảnh P2 #037"
+  },
+  {
+    "id": 335,
+    "topic": 7,
+    "q": "User A di chuyển (move) file 100 MB của mình sang thư mục khác trong CÙNG ổ đĩa đã bật quota. Dung lượng quota của A thay đổi thế nào?",
+    "hl": "di chuyển (move) file 100 MB",
+    "cue": "Move file 100 MB trong CÙNG ổ có Disk Quota → quota đổi sao?",
+    "anchor": "Không đổi",
+    "opts": {
+      "A": "Tăng thêm 100 MB",
+      "B": "Tăng gấp ba",
+      "C": "Giảm 100 MB",
+      "D": "Không đổi"
+    },
+    "ans": "D",
+    "explain": "NTFS Disk Quota tính trên toàn bộ ổ đĩa theo quyền sở hữu. Di chuyển file trong cùng ổ đĩa không tạo thêm bản sao và không đổi Owner nên dung lượng quota giữ nguyên.",
+    "tip": "Move cùng ổ = Vẫn 1 file đó, vẫn chủ đó → Quota KHÔNG đổi!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 39,
+    "sourceTag": "Mới thêm · Ảnh P2 #039"
+  },
+  {
+    "id": 336,
+    "topic": 7,
+    "q": "User A copy file 100 MB của mình sang thư mục khác trong CÙNG ổ đĩa đã bật quota. Dung lượng A sử dụng cho file này là bao nhiêu?",
+    "hl": "copy file 100 MB",
+    "cue": "Copy file 100 MB trong CÙNG ổ có Disk Quota → dung lượng dùng?",
+    "anchor": "200 MB (tăng gấp đôi)",
+    "opts": {
+      "A": "0 MB vì copy không tính quota",
+      "B": "100 MB (không đổi)",
+      "C": "50 MB do NTFS nén",
+      "D": "200 MB (tăng gấp đôi)"
+    },
+    "ans": "D",
+    "explain": "Copy tạo ra thêm 1 bản sao 100 MB nữa và A cũng là Owner của bản copy mới → tổng cộng A đang sở hữu 2 file × 100 MB = 200 MB trên ổ đĩa đó.",
+    "tip": "Copy cùng ổ = Thành 2 file giống nhau của cùng chủ → Gấp đôi (200 MB)!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 40,
+    "sourceTag": "Mới thêm · Ảnh P2 #040"
+  },
+  {
+    "id": 337,
+    "topic": 7,
+    "q": "Quản trị viên thực hiện Take ownership một file 1 GB của user B trên ổ có Disk quota. Kết quả nào đúng?",
+    "hl": "Take ownership một file 1 GB",
+    "cue": "Admin Take ownership file 1 GB của user B → quota ra sao?",
+    "anchor": "Tính sang quota Admin · Quota của B giảm 1 GB",
+    "opts": {
+      "A": "Dung lượng file được tính sang quota của quản trị viên, quota của B giảm 1 GB",
+      "B": "Quota của cả hai cùng tăng 1 GB",
+      "C": "Quota của B không đổi vì file vẫn nằm trong thư mục của B",
+      "D": "File bị xóa khỏi quota của mọi user"
+    },
+    "ans": "A",
+    "explain": "Vì NTFS Disk Quota tính chặt theo Owner (chủ sở hữu) chứ không theo vị trí thư mục, khi Admin chiếm quyền sở hữu (Take ownership), 1 GB đó lập tức chuyển từ quota của B sang Admin.",
+    "tip": "Đổi chủ (Take ownership) = Chuyển hóa đơn quota sang chủ mới!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 41,
+    "sourceTag": "Mới thêm · Ảnh P2 #041"
+  },
+  {
+    "id": 338,
+    "topic": 7,
+    "q": "Yêu cầu: giới hạn mỗi thư mục phòng ban 5 GB, không phân biệt user, có gửi email khi đạt 90%. Giải pháp phù hợp nhất?",
+    "hl": "mỗi thư mục phòng ban 5 GB",
+    "cue": "Giới hạn theo THƯ MỤC + gửi Email 90% → chọn gì?",
+    "anchor": "FSRM Quota",
+    "opts": {
+      "A": "File Screening Passive",
+      "B": "Quota Entries",
+      "C": "FSRM Quota",
+      "D": "NTFS Disk Quota"
+    },
+    "ans": "C",
+    "explain": "NTFS Disk Quota chỉ áp theo toàn volume + theo user và không gửi được email. Yêu cầu giới hạn theo từng thư mục + gửi email cảnh báo chính là thế mạnh độc quyền của FSRM Quota.",
+    "tip": "Theo Thư mục + Gửi Email = Chốt ngay FSRM Quota!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 43,
+    "sourceTag": "Mới thêm · Ảnh P2 #043"
+  },
+  {
+    "id": 339,
+    "topic": 7,
+    "q": "Nhận định nào ĐÚNG khi so sánh NTFS Disk Quota và FSRM Quota?",
+    "hl": "so sánh NTFS Disk Quota và FSRM Quota",
+    "cue": "Điểm đúng khi so sánh NTFS Disk Quota vs FSRM Quota",
+    "anchor": "Cả 2 đều có Soft & Hard · Chỉ FSRM có Template / Auto apply",
+    "opts": {
+      "A": "FSRM quota tính theo ownership của user",
+      "B": "NTFS Disk Quota có template nhưng không có soft quota",
+      "C": "Cả hai đều hỗ trợ soft và hard; chỉ FSRM có template/auto apply",
+      "D": "Chỉ FSRM hỗ trợ hard quota"
+    },
+    "ans": "C",
+    "explain": "Cả NTFS Disk Quota lẫn FSRM đều hỗ trợ Soft và Hard limit, nhưng chỉ FSRM mới quản lý ở mức thư mục, có Quota Template, Auto apply quota và gửi email/chạy script.",
+    "tip": "Cả 2 đều có Soft/Hard — chỉ FSRM có Template & Auto apply!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 44,
+    "sourceTag": "Mới thêm · Ảnh P2 #044"
+  },
+  {
+    "id": 340,
+    "topic": 7,
+    "q": "Lệnh nào bật VÀ thực thi (enforce) Disk quota trên ổ D: bằng dòng lệnh?",
+    "hl": "bật VÀ thực thi (enforce)",
+    "cue": "Lệnh CMD bật VÀ thực thi (Hard) Disk Quota ổ D:",
+    "anchor": "fsutil quota enforce D:",
+    "opts": {
+      "A": "fsutil quota disable D:",
+      "B": "fsutil quota track D:",
+      "C": "fsutil quota query D:",
+      "D": "fsutil quota enforce D:"
+    },
+    "ans": "D",
+    "explain": "fsutil quota track D: chỉ bật theo dõi (Soft), còn fsutil quota enforce D: bật và cưỡng chế chặn ghi vượt hạn mức (Hard).",
+    "tip": "track = chỉ theo dõi (Soft) · enforce = bật + chặn cứng (Hard)!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 45,
+    "sourceTag": "Mới thêm · Ảnh P2 #045"
+  },
+  {
+    "id": 341,
+    "topic": 7,
+    "q": "Lệnh dưới đây đặt mức cảnh báo và giới hạn cho user CONGTY\\an. Giá trị nào là giới hạn (limit)? fsutil quota modify D: 900000000 1000000000 CONGTY\\an",
+    "hl": "Giá trị nào là giới hạn (limit)",
+    "cue": "fsutil quota modify D: <threshold> <limit> <user>",
+    "anchor": "Số đứng SAU (1000000000 byte ≈ 1 GB) là Limit",
+    "opts": {
+      "A": "Không có giới hạn, chỉ ghi log",
+      "B": "Cả hai đều là mức cảnh báo",
+      "C": "900000000 byte (khoảng 900 MB)",
+      "D": "1000000000 byte (khoảng 1 GB)"
+    },
+    "ans": "D",
+    "explain": "Cú pháp chuẩn là: fsutil quota modify <ổ> <mức_cảnh_báo> <giới_hạn_limit> <user>. Số nhỏ đứng trước (900 MB) là ngưỡng cảnh báo, số lớn đứng sau (1 GB) là giới hạn tối đa.",
+    "tip": "Cảnh báo trước (nhỏ), Giới hạn sau (lớn): 900M cảnh báo → 1G giới hạn!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 46,
+    "sourceTag": "Mới thêm · Ảnh P2 #046"
+  },
+  {
+    "id": 342,
+    "topic": 7,
+    "q": "Để quota của user B được giải phóng khi chuyển file cho quản trị viên, lệnh nào thực hiện Take ownership file D:\\Data\\baocao.docx?",
+    "hl": "Take ownership file",
+    "cue": "Lệnh CMD chiếm quyền sở hữu (Take ownership) file",
+    "anchor": "takeown /f D:\\Data\\baocao.docx",
+    "opts": {
+      "A": "icacls D:\\Data\\baocao.docx /grant B:F",
+      "B": "takeown /f D:\\Data\\baocao.docx",
+      "C": "cacls D:\\Data\\baocao.docx /e /r B",
+      "D": "attrib +r D:\\Data\\baocao.docx"
+    },
+    "ans": "B",
+    "explain": "Lệnh takeown /f <đường_dẫn_file> cho phép quản trị viên chiếm quyền sở hữu tập tin (có thể thêm /a để gán chủ sở hữu cho nhóm Administrators).",
+    "tip": "Take ownership = takeown /f <file>!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 47,
+    "sourceTag": "Mới thêm · Ảnh P2 #047"
+  },
+  {
+    "id": 343,
+    "topic": 8,
+    "q": "Account, OU, Site trong domain được gọi chung là gì?",
+    "hl": "Account, OU, Site",
+    "cue": "Account, OU, Site trong Domain gọi chung là gì?",
+    "anchor": "Đối tượng (Object)",
+    "opts": {
+      "A": "Đối tượng (Object)",
+      "B": "Phân vùng (Partition)",
+      "C": "Thuộc tính (Attribute)",
+      "D": "Vai trò (Role)"
+    },
+    "ans": "A",
+    "explain": "Trong Active Directory, mọi thực thể được lưu trữ và quản lý (User, Group, Computer, Printer, OU, Site...) đều được gọi chung là Đối tượng (Object).",
+    "tip": "Mọi thứ trong AD (User, OU, Site...) đều gọi là Đối tượng (Object).",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 50,
+    "sourceTag": "Mới thêm · Ảnh P2 #050"
+  },
+  {
+    "id": 344,
+    "topic": 8,
+    "q": "Trong mô hình Workgroup, tài khoản người dùng được lưu ở đâu?",
+    "hl": "mô hình Workgroup",
+    "cue": "Trong Workgroup, tài khoản người dùng lưu ở đâu?",
+    "anchor": "Trong file SAM trên từng máy riêng lẻ",
+    "opts": {
+      "A": "Tập trung trên Domain Controller",
+      "B": "Trong Global Catalog",
+      "C": "Trong SAM trên từng máy",
+      "D": "Trên DNS server"
+    },
+    "ans": "C",
+    "explain": "Workgroup không có máy chủ quản lý tập trung; mỗi máy tự lưu danh sách user cục bộ trong cơ sở dữ liệu SAM của riêng mình.",
+    "tip": "Workgroup = Mạnh máy nào máy nấy tự giữ SAM!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 53,
+    "sourceTag": "Mới thêm · Ảnh P2 #053"
+  },
+  {
+    "id": 345,
+    "topic": 8,
+    "q": "Workgroup phù hợp với quy mô khoảng bao nhiêu máy theo tài liệu?",
+    "hl": "quy mô khoảng bao nhiêu máy",
+    "cue": "Workgroup phù hợp quy mô bao nhiêu máy?",
+    "anchor": "Dưới 10–20 máy",
+    "opts": {
+      "A": "Không giới hạn",
+      "B": "Dưới 100–200 máy",
+      "C": "Dưới 10–20 máy",
+      "D": "Dưới 1.000 máy"
+    },
+    "ans": "C",
+    "explain": "Vì phải tạo tài khoản và phân quyền thủ công trên từng máy, mô hình Workgroup chỉ phù hợp mạng nhỏ khoảng dưới 10–20 máy tính.",
+    "tip": "Workgroup chỉ hợp quy mô nhỏ: dưới 10–20 máy!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 54,
+    "sourceTag": "Mới thêm · Ảnh P2 #054"
+  },
+  {
+    "id": 346,
+    "topic": 8,
+    "q": "Tính năng nào chỉ có trong môi trường Domain mà Workgroup không có?",
+    "hl": "chỉ có trong môi trường Domain",
+    "cue": "Tính năng chỉ Domain mới có (Workgroup không có)",
+    "anchor": "Group Policy (Domain), Single Sign-On & Kerberos",
+    "opts": {
+      "A": "Kết nối peer-to-peer",
+      "B": "Tài khoản local",
+      "C": "Group Policy, Single Sign-On, Kerberos",
+      "D": "Chia sẻ thư mục qua mạng"
+    },
+    "ans": "C",
+    "explain": "Workgroup vẫn có tài khoản local và chia sẻ file, nhưng chỉ môi trường Domain mới cung cấp xác thực tập trung Kerberos, đăng nhập 1 lần (SSO) và triển khai Domain Group Policy tập trung.",
+    "tip": "Đặc sản riêng của Domain: Group Policy tập trung + SSO + Kerberos!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 55,
+    "sourceTag": "Mới thêm · Ảnh P2 #055"
+  },
+  {
+    "id": 347,
+    "topic": 8,
+    "q": "Mô hình mạng của Workgroup và Domain lần lượt là gì?",
+    "hl": "Mô hình mạng của Workgroup và Domain",
+    "cue": "Mô hình mạng của Workgroup vs Domain lần lượt",
+    "anchor": "Workgroup = Peer-to-peer · Domain = Client/server tập trung",
+    "opts": {
+      "A": "Client/server; Peer-to-peer",
+      "B": "Peer-to-peer cho cả hai",
+      "C": "Peer-to-peer; Client/server quản lý tập trung",
+      "D": "Client/server cho cả hai"
+    },
+    "ans": "C",
+    "explain": "Workgroup là mạng ngang hàng (Peer-to-peer) mọi máy bình đẳng tự quản; Domain là mô hình Client/server quản lý tập trung qua Domain Controller.",
+    "tip": "Workgroup = Ngang hàng (Peer-to-peer) · Domain = Client/server tập trung.",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 56,
+    "sourceTag": "Mới thêm · Ảnh P2 #056"
+  },
+  {
+    "id": 348,
+    "topic": 8,
+    "q": "Trong sơ đồ, congty.vn và sanpham.vn cùng một forest. Nhận định nào đúng?",
+    "hl": "congty.vn và sanpham.vn cùng một forest",
+    "cue": "2 domain khác họ (congty.vn & sanpham.vn) cùng 1 Forest",
+    "anchor": "Thuộc 2 Tree khác nhau · Có Trust 2 chiều bắc cầu tự động",
+    "opts": {
+      "A": "Chúng thuộc hai tree khác nhau, có trust hai chiều bắc cầu trong forest",
+      "B": "Chúng không thể truy cập nhau vì khác tên miền",
+      "C": "Chúng thuộc cùng một tree",
+      "D": "Cần tạo Forest Trust giữa hai domain này"
+    },
+    "ans": "A",
+    "explain": "Hai tên miền không kế thừa nhau → nằm ở 2 Tree khác nhau. Nhưng vì ở chung 1 Forest nên Active Directory tự động thiết lập quan hệ tin cậy (trust) 2 chiều bắc cầu giữa tất cả các domain trong forest.",
+    "tip": "Khác họ tên miền = Khác Tree · Cùng Forest = Tự có Trust 2 chiều bắc cầu!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 59,
+    "sourceTag": "Mới thêm · Ảnh P2 #059"
+  },
+  {
+    "id": 349,
+    "topic": 8,
+    "q": "Theo sơ đồ quan hệ AD, các domain trong cùng forest dùng chung thành phần nào?",
+    "hl": "dùng chung thành phần nào",
+    "cue": "Các domain cùng 1 Forest dùng chung thành phần nào?",
+    "anchor": "Schema & Configuration (+ Global Catalog tra cứu toàn forest)",
+    "opts": {
+      "A": "Cùng một cơ sở dữ liệu SAM",
+      "B": "Cùng một OU gốc",
+      "C": "Schema và Configuration; GC tra cứu toàn forest",
+      "D": "Cùng một mật khẩu Administrator"
+    },
+    "ans": "C",
+    "explain": "Mọi domain trong cùng 1 Forest đều chia sẻ chung phân vùng Schema (định nghĩa đối tượng/thuộc tính), Configuration (cấu trúc site/dịch vụ) và dùng Global Catalog (GC) để tìm kiếm toàn forest.",
+    "tip": "Cùng Forest = Chung Schema + Configuration + tra cứu bằng Global Catalog (GC)!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 60,
+    "sourceTag": "Mới thêm · Ảnh P2 #060"
+  },
+  {
+    "id": 350,
+    "topic": 8,
+    "q": "Để congty.vn và doitac.vn (forest khác) truy cập tài nguyên của nhau, cần thiết lập gì?",
+    "hl": "forest khác",
+    "cue": "2 domain ở 2 Forest KHÁC nhau muốn truy cập tài nguyên nhau",
+    "anchor": "Thiết lập Forest Trust",
+    "opts": {
+      "A": "Không cần gì, trust tự động bắc cầu",
+      "B": "Đổi tên doitac.vn thành doitac.congty.vn",
+      "C": "Gộp hai domain vào cùng OU",
+      "D": "Forest Trust (tùy cấu hình)"
+    },
+    "ans": "D",
+    "explain": "Forest là ranh giới bảo mật mặc định — không tự có trust giữa 2 forest khác nhau. Muốn xác thực chéo giữa 2 forest phải tạo Forest Trust (1 chiều hoặc 2 chiều).",
+    "tip": "Khác Forest = Không tự tin nhau → phải tạo Forest Trust!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 61,
+    "sourceTag": "Mới thêm · Ảnh P2 #061"
+  },
+  {
+    "id": 351,
+    "topic": 9,
+    "q": "Theo sơ đồ, OU (Organizational Unit) được dùng để làm gì?",
+    "hl": "OU (Organizational Unit) được dùng",
+    "cue": "3 công dụng chính của OU (Organizational Unit)",
+    "anchor": "Tổ chức đối tượng · Link GPO · Ủy quyền quản trị",
+    "opts": {
+      "A": "Tổ chức đối tượng, liên kết GPO, ủy quyền quản trị",
+      "B": "Nhân bản dữ liệu giữa các forest",
+      "C": "Cấp RID cho Domain Controller",
+      "D": "Làm ranh giới bảo mật của forest"
+    },
+    "ans": "A",
+    "explain": "OU là thùng chứa nhỏ nhất có thể gắn GPO và ủy quyền quản trị (Delegate Control), đồng thời giúp phân loại User/Computer/Group ngăn nắp theo phòng ban hoặc chi nhánh.",
+    "tip": "3 việc vàng của OU: Gom đối tượng + Gắn GPO + Ủy quyền (Delegate)!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 62,
+    "sourceTag": "Mới thêm · Ảnh P2 #062"
+  },
+  {
+    "id": 352,
+    "topic": 8,
+    "q": "Nhận định nào ĐÚNG về trust trong cùng forest?",
+    "hl": "trust trong cùng forest",
+    "cue": "Bản chất đúng về Trust trong Active Directory",
+    "anchor": "Trust chỉ phục vụ XÁC THỰC · Quyền truy cập phải cấp riêng",
+    "opts": {
+      "A": "Trust thay thế cho quyền NTFS",
+      "B": "Trust phục vụ xác thực; quyền truy cập tài nguyên vẫn phải được cấp riêng",
+      "C": "Có trust là user tự động có toàn quyền trên domain kia",
+      "D": "Trust chỉ là một chiều và không bắc cầu"
+    },
+    "ans": "B",
+    "explain": "Trust giống như 'hộ chiếu được công nhận' giúp domain B tin danh tính của user từ domain A (xác thực), nhưng user A muốn đọc file ở domain B thì vẫn phải được phân quyền NTFS/Share cụ thể!",
+    "tip": "Trust = Chỉ XÁC THỰC danh tính, KHÔNG tự tặng quyền truy cập tài nguyên!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 63,
+    "sourceTag": "Mới thêm · Ảnh P2 #063"
+  },
+  {
+    "id": 353,
+    "topic": 9,
+    "q": "Distinguished Name (DN) nào đúng cho user An nằm trong OU KeToan của domain hcm.congty.vn?",
+    "hl": "Distinguished Name (DN)",
+    "cue": "Cú pháp Distinguished Name (DN) cho An / KeToan / hcm.congty.vn",
+    "anchor": "CN=An,OU=KeToan,DC=hcm,DC=congty,DC=vn",
+    "opts": {
+      "A": "DC=vn,DC=congty,DC=hcm,OU=KeToan,CN=An",
+      "B": "CN=An,OU=KeToan,DC=hcm,DC=congty,DC=vn",
+      "C": "OU=An,CN=KeToan,DC=hcm,DC=congty,DC=vn",
+      "D": "CN=An,OU=KeToan,DC=hcm.congty.vn"
+    },
+    "ans": "B",
+    "explain": "DN luôn viết từ NHỎ nhất (tên đối tượng CN) ra LỚN nhất (OU rồi tách từng nhãn tên miền thành DC=): CN=An,OU=KeToan,DC=hcm,DC=congty,DC=vn.",
+    "tip": "DN đi từ trong ra ngoài: CN (tên) → OU (phòng) → từng DC tách dấu chấm!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 64,
+    "sourceTag": "Mới thêm · Ảnh P2 #064"
+  },
+  {
+    "id": 354,
+    "topic": 9,
+    "q": "Đoạn PowerShell sau thực hiện công việc gì? New-ADOrganizationalUnit -Name \"NhanSu\" -Path \"DC=hcm,DC=congty,DC=vn\" ; New-ADUser -Name \"Binh\" -SamAccountName \"binh\" -Path \"OU=NhanSu,DC=hcm,DC=congty,DC=vn\" -AccountPassword (Read-Host -AsSecureString \"Mat khau\") -Enabled $true",
+    "hl": "New-ADOrganizationalUnit",
+    "cue": "New-ADOrganizationalUnit + New-ADUser làm gì?",
+    "anchor": "Tạo OU NhanSu trong hcm.congty.vn và tạo user binh trong OU đó",
+    "opts": {
+      "A": "Tạo local user binh trên máy hcm",
+      "B": "Tạo group NhanSu và thêm binh vào group",
+      "C": "Tạo OU NhanSu trong hcm.congty.vn và tạo domain user binh trong OU đó",
+      "D": "Tạo domain con nhansu.hcm.congty.vn"
+    },
+    "ans": "C",
+    "explain": "Lệnh 1 (New-ADOrganizationalUnit) tạo OU NhanSu trong domain hcm.congty.vn; lệnh 2 (New-ADUser) tạo domain user binh, đặt mật khẩu, bật trạng thái Enabled và đặt ngay bên trong OU NhanSu.",
+    "tip": "New-ADOrganizationalUnit = Tạo OU · New-ADUser = Tạo Domain User bên trong!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 65,
+    "sourceTag": "Mới thêm · Ảnh P2 #065"
+  },
+  {
+    "id": 355,
+    "topic": 8,
+    "q": "Lệnh nào liệt kê toàn bộ domain và các Global Catalog trong forest hiện tại?",
+    "hl": "toàn bộ domain và các Global Catalog",
+    "cue": "PowerShell liệt kê tất cả Domain & Global Catalog trong Forest",
+    "anchor": "Get-ADForest | Select-Object Domains, GlobalCatalogs",
+    "opts": {
+      "A": "Get-ADDomain | Select-Object Forest",
+      "B": "Get-ADForest | Select-Object Domains, GlobalCatalogs",
+      "C": "Get-ADUser -Filter * | Select-Object Domain",
+      "D": "Get-LocalGroup | Select-Object Domains"
+    },
+    "ans": "B",
+    "explain": "Get-ADForest trả về thông tin cấp Forest gồm thuộc tính Domains (danh sách domain) và GlobalCatalogs (danh sách DC làm Global Catalog).",
+    "tip": "Thông tin toàn Forest (Domains, GlobalCatalogs) → Get-ADForest!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 66,
+    "sourceTag": "Mới thêm · Ảnh P2 #066"
+  },
+  {
+    "id": 356,
+    "topic": 8,
+    "q": "Lệnh nào kiểm tra các quan hệ trust của domain hiện tại?",
+    "hl": "quan hệ trust",
+    "cue": "PowerShell kiểm tra các quan hệ Trust của domain",
+    "anchor": "Get-ADTrust -Filter *",
+    "opts": {
+      "A": "Test-Connection -Trust",
+      "B": "Get-ADTrust -Filter *",
+      "C": "Get-ADForest -Trust",
+      "D": "Get-ADOrganizationalUnit -Filter *"
+    },
+    "ans": "B",
+    "explain": "Cmdlet Get-ADTrust -Filter * trong module ActiveDirectory liệt kê toàn bộ các quan hệ tin cậy (trust) mà domain hiện tại đang có.",
+    "tip": "Xem Trust của AD = Get-ADTrust -Filter *!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 67,
+    "sourceTag": "Mới thêm · Ảnh P2 #067"
+  },
+  {
+    "id": 357,
+    "topic": 8,
+    "q": "Vì sao Active Directory cần FSMO dù đã dùng cơ chế multi-master?",
+    "hl": "cần FSMO dù đã dùng cơ chế multi-master",
+    "cue": "Vì sao AD có Multi-master rồi vẫn cần 5 FSMO?",
+    "anchor": "Một số thao tác nhạy cảm cần 1 đầu mối duy nhất để tránh xung đột",
+    "opts": {
+      "A": "Để tăng tốc độ đăng nhập cho user",
+      "B": "Một số thao tác cần một đầu mối duy nhất tại một thời điểm để tránh xung đột",
+      "C": "FSMO thay thế hoàn toàn multi-master",
+      "D": "Multi-master không cho phép nhân bản dữ liệu"
+    },
+    "ans": "B",
+    "explain": "Phần lớn tác vụ AD cho phép sửa ở bất kỳ DC nào (multi-master), nhưng 5 tác vụ nhạy cảm (sửa Schema, thêm Domain, cấp RID...) nếu 2 DC làm cùng lúc sẽ gây xung đột nghiêm trọng nên phải giao độc quyền cho 1 DC chủ (FSMO).",
+    "tip": "Multi-master cho phép nhiều DC ghi, nhưng 5 việc nhạy cảm cần 1 'trọng tài' FSMO tránh đụng độ!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 73,
+    "sourceTag": "Mới thêm · Ảnh P2 #073"
+  },
+  {
+    "id": 358,
+    "topic": 8,
+    "q": "Theo tài liệu, công thức hình thành SID của một đối tượng bảo mật là gì?",
+    "hl": "công thức hình thành SID",
+    "cue": "Công thức tạo SID của một đối tượng trong Domain",
+    "anchor": "SID đối tượng = SID của Domain + RID",
+    "opts": {
+      "A": "SID của đối tượng = SID của DC + mật khẩu",
+      "B": "SID của đối tượng = GUID + tên đăng nhập",
+      "C": "SID của đối tượng = DN + RID",
+      "D": "SID của đối tượng = SID của domain + RID"
+    },
+    "ans": "D",
+    "explain": "Mỗi đối tượng bảo mật trong domain có SID gồm 2 phần ghép lại: phần đầu là SID duy nhất của Domain (S-1-5-21-...), phần đuôi là số RID do DC lấy từ khối RID của RID Master.",
+    "tip": "Công thức vàng: SID đối tượng = SID Domain + RID!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 74,
+    "sourceTag": "Mới thêm · Ảnh P2 #074"
+  },
+  {
+    "id": 359,
+    "topic": 8,
+    "q": "RID Master đang offline. Một DC vẫn còn RID trong khối đã được cấp. Điều gì xảy ra khi tạo user mới trên DC đó?",
+    "hl": "vẫn còn RID trong khối đã được cấp",
+    "cue": "RID Master offline nhưng DC vẫn còn RID pool → tạo user được?",
+    "anchor": "Vẫn tạo được user bình thường!",
+    "opts": {
+      "A": "DC tự động trở thành RID Master",
+      "B": "Không tạo được user nào",
+      "C": "User được tạo nhưng không có SID",
+      "D": "Vẫn tạo được user bình thường"
+    },
+    "ans": "D",
+    "explain": "Mỗi DC được RID Master cấp sẵn một khối dự trữ (mặc định 500 RID). Miễn là DC chưa dùng cạn khối RID dự trữ đó thì vẫn tạo user/group mới bình thường dù RID Master đang tắt!",
+    "tip": "Còn 'đạn' (RID pool) trong kho thì DC vẫn tạo user bình thường dù RID Master offline!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 75,
+    "sourceTag": "Mới thêm · Ảnh P2 #075"
+  },
+  {
+    "id": 360,
+    "topic": 8,
+    "q": "Khi nào việc RID Master không liên lạc được gây ảnh hưởng thực sự?",
+    "hl": "RID Master không liên lạc được",
+    "cue": "RID Master offline gây sự cố thực sự khi nào?",
+    "anchor": "Khi DC dùng hết pool và cần xin khối RID mới",
+    "opts": {
+      "A": "Khi DC cần khối RID mới để tạo thêm đối tượng bảo mật",
+      "B": "Khi sửa Schema",
+      "C": "Khi user đổi mật khẩu",
+      "D": "Khi máy trạm đồng bộ thời gian"
+    },
+    "ans": "A",
+    "explain": "Chỉ khi DC tiêu hết số RID dự trữ đã được cấp trước đó và cần xin thêm khối RID mới để tạo user/group/computer mới thì việc mất RID Master mới gây lỗi không tạo được đối tượng.",
+    "tip": "Hết RID pool cần xin thêm → lúc đó mất RID Master mới 'tắc'!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 76,
+    "sourceTag": "Mới thêm · Ảnh P2 #076"
+  },
+  {
+    "id": 361,
+    "topic": 8,
+    "q": "User vừa đổi mật khẩu trên DC1, sau đó đăng nhập qua DC2 chưa kịp nhân bản. DC2 xử lý thế nào trước khi kết luận mật khẩu sai?",
+    "hl": "chưa kịp nhân bản",
+    "cue": "Vừa đổi pass trên DC1, đăng nhập DC2 chưa kịp đồng bộ → DC2 làm gì?",
+    "anchor": "Kiểm tra lại với PDC Emulator",
+    "opts": {
+      "A": "Hỏi RID Master",
+      "B": "Hỏi Schema Master",
+      "C": "Hỏi Infrastructure Master",
+      "D": "Kiểm tra với PDC Emulator"
+    },
+    "ans": "D",
+    "explain": "Khi đổi mật khẩu, DC1 lập tức đẩy gấp mật khẩu mới lên PDC Emulator. Nếu DC2 thấy sai mật khẩu, DC2 sẽ hỏi xác nhận lại với PDC Emulator trước khi từ chối đăng nhập!",
+    "tip": "Đổi mật khẩu khẩn cấp & xác nhận lại khi sai pass → luôn hỏi PDC Emulator!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 77,
+    "sourceTag": "Mới thêm · Ảnh P2 #077"
+  },
+  {
+    "id": 362,
+    "topic": 8,
+    "q": "Nhận định nào về Domain Naming Master là ĐÚNG?",
+    "hl": "Domain Naming Master",
+    "cue": "Bản chất đúng của Domain Naming Master",
+    "anchor": "Bảo đảm duy nhất tên Domain trong Forest (KHÔNG phải DNS server)",
+    "opts": {
+      "A": "Có một bản trong mỗi domain",
+      "B": "Cấp SID cho các domain mới",
+      "C": "Bảo đảm tính duy nhất của tên domain trong forest, không phải máy quản lý mọi bản ghi DNS",
+      "D": "Là máy chủ quản lý toàn bộ bản ghi DNS"
+    },
+    "ans": "C",
+    "explain": "Domain Naming Master (phạm vi toàn Forest) chỉ kiểm soát việc thêm/xóa domain và phân vùng ứng dụng để tránh trùng tên trong Forest — đừng nhầm với máy chủ DNS quản lý bản ghi!",
+    "tip": "Domain Naming Master ≠ DNS Server! Nó chỉ kiểm soát thêm/xóa domain duy nhất trong Forest.",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 79,
+    "sourceTag": "Mới thêm · Ảnh P2 #079"
+  },
+  {
+    "id": 363,
+    "topic": 8,
+    "q": "Forest congty.vn có 3 domain: congty.vn, hcm.congty.vn, sanpham.vn. Tổng số vai trò FSMO trong forest là bao nhiêu?",
+    "hl": "3 domain",
+    "cue": "Forest có 3 Domain → tổng cộng bao nhiêu vai trò FSMO?",
+    "anchor": "11 vai trò (2 Forest + 3 × 3 Domain = 11)",
+    "opts": {
+      "A": "9",
+      "B": "15",
+      "C": "11",
+      "D": "5"
+    },
+    "ans": "C",
+    "explain": "Công thức tính tổng FSMO cho Forest có N domain: 2 vai trò cấp Forest (Schema + Domain Naming) + 3 × N vai trò cấp Domain (RID + PDC + Infrastructure). Với N = 3 → 2 + 3×3 = 11!",
+    "tip": "Công thức siêu hay thi: Tổng FSMO = 2 + (3 × số domain) → 3 domain = 2 + 9 = 11!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 80,
+    "sourceTag": "Mới thêm · Ảnh P2 #080"
+  },
+  {
+    "id": 364,
+    "topic": 8,
+    "q": "Domain có nhiều DC nhưng không phải DC nào cũng là Global Catalog. Khuyến nghị đặt Infrastructure Master thế nào?",
+    "hl": "đặt Infrastructure Master",
+    "cue": "Quy tắc đặt Infrastructure Master khi có nhiều DC (chỉ 1 số là GC)",
+    "anchor": "KHÔNG đặt chung trên DC là Global Catalog (trừ khi MỌI DC đều là GC)",
+    "opts": {
+      "A": "Không đặt trên DC là Global Catalog (trừ khi mọi DC đều là GC)",
+      "B": "Bắt buộc đặt trên DC là Global Catalog",
+      "C": "Đặt trên DC ở forest khác",
+      "D": "Đặt trên máy Member Server"
+    },
+    "ans": "A",
+    "explain": "Vì Global Catalog đã giữ sẵn bản sao đối tượng toàn forest nên nếu Infrastructure Master nằm chung trên GC, nó sẽ nghĩ mọi thứ đều đầy đủ và KHÔNG đi cập nhật tham chiếu sang các DC thường khác (chỉ đặt chung được nếu MỌI DC đều là GC).",
+    "tip": "Infrastructure Master 'kỵ' ở chung với Global Catalog (trừ khi tất cả DC đều là GC)!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 81,
+    "sourceTag": "Mới thêm · Ảnh P2 #081"
+  },
+  {
+    "id": 365,
+    "topic": 8,
+    "q": "Lệnh nào hiển thị nhanh DC đang giữ cả 5 vai trò FSMO?",
+    "hl": "giữ cả 5 vai trò FSMO",
+    "cue": "Lệnh CMD xem nhanh DC nào đang giữ 5 vai trò FSMO",
+    "anchor": "netdom query fsmo",
+    "opts": {
+      "A": "dcdiag /test:dns",
+      "B": "nltest /dclist",
+      "C": "repadmin /showrepl",
+      "D": "netdom query fsmo"
+    },
+    "ans": "D",
+    "explain": "Chạy lệnh netdom query fsmo trong CMD sẽ in gọn cả 5 dòng: Schema master, Domain naming master, PDC, RID pool manager và Infrastructure master.",
+    "tip": "Hỏi nhanh 5 vai trò FSMO → netdom query fsmo!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 82,
+    "sourceTag": "Mới thêm · Ảnh P2 #082"
+  },
+  {
+    "id": 366,
+    "topic": 8,
+    "q": "Đoạn lệnh nào trả về đúng ba vai trò FSMO phạm vi domain?",
+    "hl": "ba vai trò FSMO phạm vi domain",
+    "cue": "PowerShell lấy 3 vai trò FSMO cấp Domain",
+    "anchor": "Get-ADDomain | Select-Object RIDMaster, PDCEmulator, InfrastructureMaster",
+    "opts": {
+      "A": "Get-ADForest | Select-Object SchemaMaster, DomainNamingMaster",
+      "B": "Get-ADForest | Select-Object RIDMaster, PDCEmulator, InfrastructureMaster",
+      "C": "Get-ADDomainController | Select-Object SchemaMaster",
+      "D": "Get-ADDomain | Select-Object RIDMaster, PDCEmulator, InfrastructureMaster"
+    },
+    "ans": "D",
+    "explain": "2 vai trò cấp Forest lấy từ Get-ADForest; còn 3 vai trò cấp Domain (RIDMaster, PDCEmulator, InfrastructureMaster) phải lấy từ cmdlet Get-ADDomain.",
+    "tip": "Forest FSMO → Get-ADForest · Domain FSMO → Get-ADDomain!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 83,
+    "sourceTag": "Mới thêm · Ảnh P2 #083"
+  },
+  {
+    "id": 367,
+    "topic": 8,
+    "q": "Lệnh sau thực hiện gì? Move-ADDirectoryServerOperationMasterRole -Identity \"DC02\" -OperationMasterRole PDCEmulator, RIDMaster",
+    "hl": "Move-ADDirectoryServerOperationMasterRole",
+    "cue": "Move-ADDirectoryServerOperationMasterRole (không có -Force)",
+    "anchor": "Chuyển (Transfer) vai trò FSMO sang DC02",
+    "opts": {
+      "A": "Nâng cấp DC02 thành Global Catalog",
+      "B": "Chuyển vai trò PDC Emulator và RID Master sang DC02",
+      "C": "Tạo DC02 mới với vai trò PDC",
+      "D": "Xóa vai trò PDC Emulator khỏi DC02"
+    },
+    "ans": "B",
+    "explain": "Move-ADDirectoryServerOperationMasterRole (không kèm -Force) thực hiện chuyển giao êm đẹp (Transfer) các vai trò FSMO được liệt kê sang DC02 khi DC cũ vẫn đang hoạt động.",
+    "tip": "Không có -Force = Transfer (chuyển êm) · Có -Force = Seize (cưỡng đoạt khi DC cũ chết)!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 84,
+    "sourceTag": "Mới thêm · Ảnh P2 #084"
+  },
+  {
+    "id": 368,
+    "topic": 8,
+    "q": "DC giữ Schema Master hỏng vĩnh viễn, không thể khởi động lại. Thao tác đúng là gì?",
+    "hl": "hỏng vĩnh viễn",
+    "cue": "DC giữ FSMO chết hẳn vĩnh viễn → thao tác gì?",
+    "anchor": "Seize vai trò bằng thêm cờ -Force",
+    "opts": {
+      "A": "Chạy gpupdate /force trên mọi DC",
+      "B": "Seize vai trò sang DC khác: Move-ADDirectoryServerOperationMasterRole -Identity DC02 -OperationMasterRole SchemaMaster -Force",
+      "C": "Chờ DC cũ online để transfer bình thường",
+      "D": "Tạo forest mới vì mất Schema"
+    },
+    "ans": "B",
+    "explain": "Khi DC giữ FSMO hỏng vĩnh viễn không thể bật lại để Transfer, ta bắt buộc phải cưỡng đoạt (Seize) vai trò sang DC sống bằng cách thêm tham số -Force (và không bao giờ được cắm DC cũ quay lại mạng!).",
+    "tip": "DC cũ chết hẳn = Seize (thêm -Force vào lệnh Move-ADDirectoryServerOperationMasterRole)!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 85,
+    "sourceTag": "Mới thêm · Ảnh P2 #085"
+  },
+  {
+    "id": 369,
+    "topic": 8,
+    "q": "Lệnh sau chạy trên PDC Emulator của domain gốc forest có mục đích gì? w32tm /config /manualpeerlist:\"pool.ntp.org\" /syncfromflags:manual /reliable:yes /update",
+    "hl": "w32tm /config",
+    "cue": "w32tm /config ... /manualpeerlist:'pool.ntp.org' /reliable:yes",
+    "anchor": "Cấu hình PDC Emulator lấy giờ NTP ngoài làm chuẩn cho domain",
+    "opts": {
+      "A": "Đồng bộ mật khẩu với nguồn ngoài",
+      "B": "Cấu hình PDC Emulator lấy giờ từ nguồn NTP bên ngoài, làm nguồn thời gian tin cậy cho domain",
+      "C": "Tắt đồng bộ thời gian trên toàn domain",
+      "D": "Đặt máy trạm đồng bộ giờ từ PDC"
+    },
+    "ans": "B",
+    "explain": "PDC Emulator ở domain gốc forest là đỉnh của cây đồng bộ thời gian AD. Lệnh w32tm trên trỏ nó ra máy chủ NTP chuẩn (pool.ntp.org) và đánh dấu /reliable:yes để toàn bộ DC và máy trạm trong domain đồng bộ giờ theo.",
+    "tip": "w32tm + pool.ntp.org + /reliable:yes = PDC lấy giờ chuẩn ngoài cho cả Domain!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 86,
+    "sourceTag": "Mới thêm · Ảnh P2 #086"
+  },
+  {
+    "id": 370,
+    "topic": 8,
+    "q": "Đoạn PowerShell sau dùng để làm gì? Search-ADAccount -LockedOut | Unlock-ADAccount",
+    "hl": "Search-ADAccount -LockedOut | Unlock-ADAccount",
+    "cue": "Search-ADAccount -LockedOut | Unlock-ADAccount",
+    "anchor": "Tìm & mở khóa tất cả tài khoản đang bị Lockout",
+    "opts": {
+      "A": "Tìm và mở khóa tất cả tài khoản đang bị lockout",
+      "B": "Khóa toàn bộ tài khoản trong domain",
+      "C": "Liệt kê tài khoản hết hạn và xóa đi",
+      "D": "Đặt lại mật khẩu cho user bị khóa"
+    },
+    "ans": "A",
+    "explain": "Search-ADAccount -LockedOut tìm mọi tài khoản AD đang ở trạng thái bị khóa (lockout), rồi chuyển qua đường ống (|) cho Unlock-ADAccount mở khóa hàng loạt.",
+    "tip": "Search -LockedOut | Unlock = Tìm và mở khóa sạch mọi tài khoản đang bị lockout!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 88,
+    "sourceTag": "Mới thêm · Ảnh P2 #088"
+  },
+  {
+    "id": 371,
+    "topic": 8,
+    "q": "Vì sao DC bắt buộc phải có DNS?",
+    "hl": "DC bắt buộc phải có DNS",
+    "cue": "Vì sao Domain Controller bắt buộc phải có DNS?",
+    "anchor": "Máy trạm dùng DNS (bản ghi SRV) để định vị DC",
+    "opts": {
+      "A": "DNS dùng để cấp phát địa chỉ IP",
+      "B": "Máy trạm dùng DNS (bản ghi SRV) để định vị Domain Controller",
+      "C": "DNS thay thế cho Kerberos",
+      "D": "DNS lưu trữ mật khẩu của user"
+    },
+    "ans": "B",
+    "explain": "Active Directory đăng ký các dịch vụ của DC (LDAP, Kerberos, GC...) dưới dạng bản ghi SRV trong DNS. Máy trạm truy vấn bản ghi SRV để biết địa chỉ IP của DC khi đăng nhập hoặc join domain.",
+    "tip": "Không có DNS (bản ghi SRV) → Máy trạm mù đường, không tìm thấy DC!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 96,
+    "sourceTag": "Mới thêm · Ảnh P2 #096"
+  },
+  {
+    "id": 372,
+    "topic": 8,
+    "q": "Lệnh PowerShell nào tạo forest mới congty.vn kèm DNS (thay cho DCPROMO trên Windows Server 2012 trở lên)?",
+    "hl": "tạo forest mới",
+    "cue": "PowerShell tạo Forest mới kèm DNS (Server 2012+)",
+    "anchor": "Install-ADDSForest -DomainName 'congty.vn' ... -InstallDns",
+    "opts": {
+      "A": "Add-Computer -DomainName \"congty.vn\" -Restart",
+      "B": "Install-ADDSForest -DomainName \"congty.vn\" -DomainNetbiosName \"CONGTY\" -InstallDns",
+      "C": "Install-ADDSDomain -NewDomainName \"congty.vn\" -DomainType ChildDomain",
+      "D": "New-ADDomain -Name \"congty.vn\""
+    },
+    "ans": "B",
+    "explain": "Từ Windows Server 2012 trở lên, lệnh DCPROMO đã bị thay thế bằng bộ cmdlet ADDSDeployment: tạo forest mới dùng Install-ADDSForest (kèm -InstallDns).",
+    "tip": "Tạo Forest mới = Install-ADDSForest · Tạo Domain con = Install-ADDSDomain!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 97,
+    "sourceTag": "Mới thêm · Ảnh P2 #097"
+  },
+  {
+    "id": 373,
+    "topic": 8,
+    "q": "Lệnh nào tạo domain con hcm.congty.vn dưới domain cha congty.vn?",
+    "hl": "tạo domain con hcm.congty.vn",
+    "cue": "PowerShell tạo Domain con hcm.congty.vn dưới congty.vn",
+    "anchor": "Install-ADDSDomain -NewDomainName 'hcm' -ParentDomainName 'congty.vn' -DomainType ChildDomain",
+    "opts": {
+      "A": "Install-ADDSDomainController -DomainName \"hcm\"",
+      "B": "Install-ADDSDomain -NewDomainName \"sanpham.vn\" -DomainType TreeDomain",
+      "C": "Install-ADDSForest -DomainName \"hcm.congty.vn\"",
+      "D": "Install-ADDSDomain -NewDomainName \"hcm\" -ParentDomainName \"congty.vn\" -DomainType ChildDomain -InstallDns"
+    },
+    "ans": "D",
+    "explain": "Để dựng domain con trong forest có sẵn, ta dùng Install-ADDSDomain với -DomainType ChildDomain, chỉ rõ tên con (-NewDomainName) và tên domain cha (-ParentDomainName).",
+    "tip": "Domain con = Install-ADDSDomain + -ParentDomainName + -DomainType ChildDomain!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 98,
+    "sourceTag": "Mới thêm · Ảnh P2 #098"
+  },
+  {
+    "id": 374,
+    "topic": 8,
+    "q": "Đoạn lệnh sau chạy trên máy trạm thực hiện các bước nào trong quy trình join domain? Set-DnsClientServerAddress -InterfaceAlias \"Ethernet\" -ServerAddresses 192.168.1.10 ; Add-Computer -DomainName \"congty.vn\" -Credential CONGTY\\Administrator -Restart",
+    "hl": "Set-DnsClientServerAddress",
+    "cue": "Set-DnsClientServerAddress + Add-Computer -DomainName ... -Restart",
+    "anchor": "Trỏ DNS về DC → Join domain → Khởi động lại",
+    "opts": {
+      "A": "Chỉ kiểm tra kết nối tới DNS server",
+      "B": "Đặt Preferred DNS về DNS của domain, join domain bằng tài khoản domain rồi khởi động lại",
+      "C": "Tạo DC mới và cài DNS",
+      "D": "Đổi tên máy và join workgroup"
+    },
+    "ans": "B",
+    "explain": "Đúng chuẩn 3 bước join domain bằng PowerShell: (1) Set-DnsClientServerAddress trỏ Preferred DNS về IP của DNS domain, (2) Add-Computer gia nhập domain congty.vn, (3) -Restart tự động khởi động lại.",
+    "tip": "3 bước Join Domain bằng PowerShell: Trỏ DNS → Add-Computer → -Restart!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 99,
+    "sourceTag": "Mới thêm · Ảnh P2 #099"
+  },
+  {
+    "id": 375,
+    "topic": 8,
+    "q": "Lệnh nào kiểm tra giới hạn số máy mà một domain user được phép join (mặc định 10)?",
+    "hl": "giới hạn số máy mà một domain user được phép join",
+    "cue": "Thuộc tính & lệnh xem giới hạn 10 máy join domain của User",
+    "anchor": "ms-DS-MachineAccountQuota (Get-ADObject ... -Properties ms-DS-MachineAccountQuota)",
+    "opts": {
+      "A": "Get-ADComputer -Filter * | Measure-Object",
+      "B": "Get-ADDefaultDomainPasswordPolicy",
+      "C": "Get-ADObject (Get-ADDomain).DistinguishedName -Properties ms-DS-MachineAccountQuota",
+      "D": "Get-ADUser -Filter * -Properties MaxComputers"
+    },
+    "ans": "C",
+    "explain": "Giới hạn số máy tính một Domain User thường được join vào domain (mặc định 10) được lưu trong thuộc tính ms-DS-MachineAccountQuota trên đối tượng gốc của Domain.",
+    "tip": "Thuộc tính giới hạn 10 máy join domain = ms-DS-MachineAccountQuota!",
+    "isNew": true,
+    "batch": "p2",
+    "origId": 100,
+    "sourceTag": "Mới thêm · Ảnh P2 #100"
   }
 ];
