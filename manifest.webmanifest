@@ -1,7 +1,7 @@
 {
-  "name": "Ôn Tập 250 Câu Windows Server & AD",
-  "short_name": "Ôn AD 250",
-  "description": "Web ôn tập 250 câu trắc nghiệm Windows Server & Active Directory kèm giải thích dễ hiểu và mẹo nhớ nhanh.",
+  "name": "Ôn Tập 311 Câu Windows Server & AD",
+  "short_name": "Ôn AD 311",
+  "description": "Web ôn tập 311 câu trắc nghiệm Windows Server & Active Directory (250 gốc + 61 câu Bảo mật nâng cao) kèm giải thích, khóa nhớ và đồng bộ 2 chiều.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

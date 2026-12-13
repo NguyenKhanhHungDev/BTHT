@@ -2882,6 +2882,31 @@ button:disabled {
   color: var(--color-err);
 }
 
+.meta-new-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font-size: 11px;
+  font-weight: 800;
+  padding: 2px 8px;
+  border-radius: var(--radius-pill);
+  background: var(--color-tip-bg);
+  color: var(--color-tip-ink);
+  border: 1px solid var(--color-tip-border);
+  white-space: nowrap;
+}
+
+.map-cell.is-new::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--color-star);
+}
+
 .sprint-dots.is-dense {
   gap: 2px;
 }

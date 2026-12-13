@@ -6,11 +6,11 @@
   <meta name="theme-color" content="#f1f5fb" id="metaThemeColor" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="Ôn AD 250" />
+  <meta name="apple-mobile-web-app-title" content="Ôn AD 311" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="icon" type="image/svg+xml" href="icon.svg" />
   <link rel="apple-touch-icon" href="icon.svg" />
-  <title>Ôn Tập 250 Câu Windows Server & Active Directory</title>
+  <title>Ôn Tập 311 Câu Windows Server & Active Directory</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;600;700&family=Noto+Serif:wght@400;600;700&display=swap" rel="stylesheet" />
@@ -23,7 +23,7 @@
       <div class="topbar-inner">
         <div class="brand">
           <span class="brand-mark" aria-hidden="true">AD</span>
-          <h1 class="brand-title">Ôn AD 250</h1>
+          <h1 class="brand-title">Ôn AD 311</h1>
         </div>
 
         <!-- 4 Clean Purposeful Modes (Zero Emoji Clutter) -->
@@ -39,7 +39,7 @@
             <span class="sync-dot" id="syncDot" aria-hidden="true"></span>
             <span aria-hidden="true">☁</span>
           </button>
-          <button class="icon-btn" id="btnOpenMap" title="Bản đồ 250 câu" aria-label="Mở bản đồ 250 câu">
+          <button class="icon-btn" id="btnOpenMap" title="Bản đồ 311 câu" aria-label="Mở bản đồ 311 câu">
             <span aria-hidden="true">☰</span>
           </button>
           <button class="icon-btn is-on" id="btnToggleSound" title="Bật/tắt âm thanh" aria-label="Bật hoặc tắt âm thanh">
@@ -52,7 +52,7 @@
       </div>
 
       <!-- Quiet 3px Mastery Progress Hairline -->
-      <div class="master-bar" role="progressbar" aria-valuemin="0" aria-valuemax="250" aria-valuenow="0" id="progressTrack">
+      <div class="master-bar" role="progressbar" aria-valuemin="0" aria-valuemax="311" aria-valuenow="0" id="progressTrack">
         <div class="master-seg seg-solid" id="progressSolid"></div>
         <div class="master-seg seg-learning" id="progressLearning"></div>
         <div class="master-seg seg-wrong" id="progressWrong"></div>
@@ -71,6 +71,7 @@
           <label class="select-wrap" id="filterSelectWrap" aria-label="Lọc câu hỏi">
             <select id="filterSelect" class="clean-select">
               <option value="all">Tất cả</option>
+              <option value="added">✨ Mới thêm (61)</option>
               <option value="unseen">Chưa học</option>
               <option value="learning">Đang nhớ (1/2)</option>
               <option value="wrong">Cần nhồi lại</option>
@@ -87,7 +88,7 @@
           </label>
           <button type="button" class="progress-btn" id="btnOpenProgress" title="Xem chi tiết tiến trình & sao lưu giữa các máy">
             <span class="saved-dot" aria-hidden="true"></span>
-            <span id="progressSummary">0/250</span>
+            <span id="progressSummary">0/311</span>
           </button>
         </div>
       </div>
@@ -139,6 +140,7 @@
               <span class="meta-topic" id="quizTopicTag">Users &amp; LSASS</span>
               <span class="meta-sep" id="quizMasterySep">·</span>
               <span class="meta-state" id="quizMasteryBadge">Mới</span>
+              <span class="meta-new-badge" id="quizNewBadge" hidden>✨ Mới thêm</span>
               <span class="meta-requeue" id="quizRequeueBadge" hidden>Ôn lại câu vừa sai</span>
             </div>
             <div class="card-head-actions">
@@ -211,6 +213,7 @@
             <span class="meta-topic" id="flashTopicTag">Chủ đề 1</span>
             <span class="meta-sep">·</span>
             <span class="meta-state" id="flashMasteryBadge">Mới</span>
+            <span class="meta-new-badge" id="flashNewBadge" hidden>✨ Mới thêm</span>
           </div>
           <div class="card-head-actions">
             <label class="inline-check">
@@ -278,7 +281,7 @@
     <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="mapTitle">
       <div class="drawer-head">
         <div>
-          <h2 id="mapTitle">Bản đồ 250 câu hỏi</h2>
+          <h2 id="mapTitle">Bản đồ 311 câu hỏi (250 gốc + 61 mới)</h2>
           <p class="drawer-sub">
             <span class="dot dot-solid"></span>Thuộc chắc ·
             <span class="dot dot-learn"></span>Đang nhớ ·
@@ -416,7 +419,7 @@
         <div class="sync-pane" id="syncPaneQuick" hidden>
           <div class="qr-card">
             <div class="qr-card-head">
-              <strong>⚡ Quét QR chuyển ngay tiến độ 250 câu (không cần Token)</strong>
+              <strong>⚡ Quét QR chuyển ngay tiến độ 311 câu (không cần Token)</strong>
               <span>Quét bằng điện thoại sẽ tự gộp tiến độ hiện tại sang máy kia trong 2 giây.</span>
             </div>
             <div class="qr-box" id="snapQrBox"></div>

@@ -127,6 +127,7 @@
     quizCounter: document.getElementById("quizCounter"),
     quizTopicTag: document.getElementById("quizTopicTag"),
     quizMasteryBadge: document.getElementById("quizMasteryBadge"),
+    quizNewBadge: document.getElementById("quizNewBadge"),
     quizRequeueBadge: document.getElementById("quizRequeueBadge"),
     btnSpeakQuiz: document.getElementById("btnSpeakQuiz"),
     quizStarBtn: document.getElementById("quizStarBtn"),
@@ -158,6 +159,7 @@
     flashCounter: document.getElementById("flashCounter"),
     flashTopicTag: document.getElementById("flashTopicTag"),
     flashMasteryBadge: document.getElementById("flashMasteryBadge"),
+    flashNewBadge: document.getElementById("flashNewBadge"),
     chkFlashShowOpts: document.getElementById("chkFlashShowOpts"),
     btnSpeakFlash: document.getElementById("btnSpeakFlash"),
     flashStarBtn: document.getElementById("flashStarBtn"),
@@ -230,7 +232,7 @@
         if (saved.memorySub === "pairs" || saved.memorySub === "flashcard") state.memorySub = saved.memorySub;
         if (saved.guideSub === "cheatsheet" || saved.guideSub === "list") state.guideSub = saved.guideSub;
         if (typeof saved.topicId === "number" && saved.topicId >= 0 && saved.topicId <= 10) state.topicId = saved.topicId;
-        if (["all", "unseen", "learning", "wrong", "starred"].includes(saved.filter)) state.filter = saved.filter;
+        if (["all", "added", "unseen", "learning", "wrong", "starred"].includes(saved.filter)) state.filter = saved.filter;
         if (typeof saved.shuffle === "boolean") state.shuffle = saved.shuffle;
         if (Array.isArray(saved.shuffledOrder) && saved.shuffledOrder.length === ALL_QUESTIONS.length) {
           state.shuffledOrder = saved.shuffledOrder;
@@ -445,6 +447,7 @@
     let list = ALL_QUESTIONS.filter(item => {
       if (state.topicId !== 0 && item.topic !== state.topicId) return false;
       const lv = getMastery(item.id);
+      if (state.filter === "added" && !item.isNew) return false;
       if (state.filter === "unseen" && lv !== 0) return false;
       if (state.filter === "learning" && lv !== 1) return false;
       if (state.filter === "wrong" && lv !== -1) return false;
@@ -577,9 +580,11 @@
       if (state.starred[q.id]) star++;
     }
     const total = ALL_QUESTIONS.length || 1;
+    const totalNew = ALL_QUESTIONS.filter(q => q.isNew).length;
     el.progressSolid.style.width = `${(solid / total) * 100}%`;
     el.progressLearning.style.width = `${(learn / total) * 100}%`;
     el.progressWrong.style.width = `${(wrong / total) * 100}%`;
+    el.progressTrack.setAttribute("aria-valuemax", String(total));
     el.progressTrack.setAttribute("aria-valuenow", String(solid + learn));
 
     el.progressSummary.textContent = wrong > 0
@@ -589,12 +594,14 @@
     // Populate clean Topic Dropdown options
     const curTopic = String(state.topicId);
     const opts = [
-      `<option value="0">Tất cả 10 chủ đề (${solid + learn}/${total})</option>`
+      `<option value="0">Tất cả 10 chủ đề (${solid + learn}/${total} · +${totalNew} mới)</option>`
     ];
     for (const t of TOPICS) {
       const qs = ALL_QUESTIONS.filter(q => q.topic === t.id);
       const done = qs.filter(q => getMastery(q.id) >= 1).length;
-      opts.push(`<option value="${t.id}">CĐ ${t.id}: ${escapeHtml(t.short)} (${done}/${qs.length})</option>`);
+      const nc = qs.filter(q => q.isNew).length;
+      const newPart = nc > 0 ? ` · +${nc} mới` : "";
+      opts.push(`<option value="${t.id}">CĐ ${t.id}: ${escapeHtml(t.short)} (${done}/${qs.length}${newPart})</option>`);
     }
     el.topicSelect.innerHTML = opts.join("");
     el.topicSelect.value = curTopic;
@@ -602,7 +609,8 @@
     // Update filter labels with live counts
     const unseen = total - solid - learn - wrong;
     el.filterSelect.innerHTML = `
-      <option value="all">Tất cả</option>
+      <option value="all">Tất cả (${total})</option>
+      <option value="added">✨ Mới thêm (${totalNew})</option>
       <option value="unseen">Chưa học (${unseen})</option>
       <option value="learning">Đang nhớ (${learn})</option>
       <option value="wrong">Cần nhồi (${wrong})</option>
@@ -648,7 +656,7 @@
       el.subviewBar.hidden = false;
       el.subviewSegmented.innerHTML = `
         <button type="button" class="seg-btn${state.guideSub === "cheatsheet" ? " is-active" : ""}" data-sub="cheatsheet">Tóm tắt &amp; Bẫy hay sai</button>
-        <button type="button" class="seg-btn${state.guideSub === "list" ? " is-active" : ""}" data-sub="list">Tra cứu 250 câu</button>
+        <button type="button" class="seg-btn${state.guideSub === "list" ? " is-active" : ""}" data-sub="list">Tra cứu ${ALL_QUESTIONS.length} câu</button>
       `;
       el.subviewRight.innerHTML = state.guideSub === "cheatsheet" && state.topicId === 0
         ? `<button type="button" class="quiet-btn" id="btnMaskCheat">${state.maskCheat ? "Hiện lại số & lệnh" : "Che số & lệnh để tự dò"}</button>`
@@ -831,6 +839,10 @@
     el.quizCounter.textContent = `Câu #${item.id} (${state.sprintPos + 1}/${state.sprintQueue.length})`;
     el.quizTopicTag.textContent = `CĐ ${topic.id}: ${topic.short}`;
     renderMasteryText(el.quizMasteryBadge, item.id);
+    if (el.quizNewBadge) {
+      el.quizNewBadge.hidden = !item.isNew;
+      if (item.isNew) el.quizNewBadge.textContent = `✨ ${item.sourceTag || "Mới thêm"}`;
+    }
     el.quizRequeueBadge.hidden = !entry.isRequeue;
     updateStarBtn(el.quizStarBtn, item.id);
 
@@ -976,9 +988,10 @@
       const lv = getMastery(item.id);
       const row = document.createElement("div");
       row.className = "pair-row";
+      const newBadge = item.isNew ? ` <span class="meta-new-badge">✨ Mới #${String(item.origId || "").padStart(3, "0")}</span>` : "";
       row.innerHTML = `
         <span class="pair-id">#${item.id}</span>
-        <div class="pair-cue">${highlightKw(item.cue)}</div>
+        <div class="pair-cue">${highlightKw(item.cue)}${newBadge}</div>
         <span class="pair-arrow" aria-hidden="true">→</span>
         <div class="pair-anchor-wrap" role="button" tabindex="0">
           <span class="pair-anchor-text">${highlightKw(item.anchor)}</span>
@@ -1017,6 +1030,10 @@
     el.flashCounter.textContent = `Thẻ #${item.id} (${state.flashIdx + 1}/${deck.length})`;
     el.flashTopicTag.textContent = `CĐ ${topic.id}: ${topic.short}`;
     renderMasteryText(el.flashMasteryBadge, item.id);
+    if (el.flashNewBadge) {
+      el.flashNewBadge.hidden = !item.isNew;
+      if (item.isNew) el.flashNewBadge.textContent = `✨ ${item.sourceTag || "Mới thêm"}`;
+    }
     updateStarBtn(el.flashStarBtn, item.id);
 
     if (state.flashShuffle.id !== item.id) {
@@ -1220,6 +1237,7 @@
             <span class="meta-id">#${item.id}</span>
             <span class="meta-sep">·</span>
             <span>CĐ ${topic.id}: ${escapeHtml(topic.short)}</span>
+            ${item.isNew ? `<span class="meta-new-badge">✨ ${escapeHtml(item.sourceTag || "Mới thêm")}</span>` : ""}
           </div>
           <button type="button" class="ghost-ic${state.starred[item.id] ? " is-starred" : ""}" data-star-id="${item.id}">
             ${state.starred[item.id] ? "★" : "☆"}
@@ -1576,7 +1594,7 @@
             <input type="radio" name="examSampling" value="pure" ${state.exam.sampling === "pure" ? "checked" : ""} />
             <span>
               <strong>Ngẫu nhiên hoàn toàn</strong>
-              <span>Bốc bất kỳ 50/250 câu không ràng buộc chương.</span>
+              <span>Bốc bất kỳ 50/${ALL_QUESTIONS.length} câu không ràng buộc chương.</span>
             </span>
           </label>
         </div>
@@ -1981,10 +1999,13 @@
       else if (lv === 1) cls.push("is-learn");
       else if (lv === -1) cls.push("is-wrong");
       if (state.starred[q.id]) cls.push("is-starred");
+      if (q.isNew) cls.push("is-new");
       if (q.id === curId) cls.push("is-current");
       cell.className = cls.join(" ");
       cell.textContent = String(q.id);
-      cell.title = `Câu #${q.id}: ${q.cue}`;
+      cell.title = q.isNew
+        ? `Câu #${q.id} [✨ ${q.sourceTag}]: ${q.cue}`
+        : `Câu #${q.id}: ${q.cue}`;
       cell.addEventListener("click", () => {
         if (state.mode !== "sprint" && !(state.mode === "memory" && state.memorySub === "flashcard")) {
           state.mode = "sprint";

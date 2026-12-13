@@ -4,8 +4,10 @@
 
   const CFG_KEY = "win_ad_sync_cfg_v1";
   const GIST_FILENAME = "btht-ad250-progress.json";
-  const GIST_DESC = "BTHT Ôn Tập 250 Câu AD — Tiến độ đồng bộ tự động (Secret)";
-  const TOTAL_QS = 250;
+  const GIST_DESC = "BTHT Ôn Tập Windows Server & AD — Tiến độ đồng bộ tự động (Secret)";
+  function getTotalQs() {
+    return (window.STUDY_QUESTIONS && window.STUDY_QUESTIONS.length) || 311;
+  }
 
   const el = {
     btnOpenSync: document.getElementById("btnOpenSync"),
@@ -132,30 +134,27 @@
     return new TextDecoder().decode(b64UrlToBytes(str));
   }
 
-  // --- Compact Binary Snapshot Encoding (250 Qs in ~132 chars for instant QR!) ---
-  // Layout: [version=1 (1B), streakHi, streakLo (2B), mastery (63B = 250 * 2bits), starred (32B = 250 * 1bit)] = 98 bytes
+  // --- Compact Binary Snapshot Encoding (v2: supports any question count, e.g. 311 Qs in ~164 chars!) ---
+  // v2 layout: [ver=2 (1B), countHi, countLo (2B), streakHi, streakLo (2B), masteryBytes, starBytes]
   function encodeCompactSnapshot(snap) {
-    const buf = new Uint8Array(98);
-    buf[0] = 1;
+    const total = getTotalQs();
+    const mBytes = Math.ceil(total / 4);
+    const sBytes = Math.ceil(total / 8);
+    const buf = new Uint8Array(5 + mBytes + sBytes);
+    buf[0] = 2;
+    buf[1] = (total >>> 8) & 0xff;
+    buf[2] = total & 0xff;
     const streak = Math.max(0, Math.min(65535, snap.streak || 0));
-    buf[1] = (streak >>> 8) & 0xff;
-    buf[2] = streak & 0xff;
+    buf[3] = (streak >>> 8) & 0xff;
+    buf[4] = streak & 0xff;
 
-    // 2 bits per question: 0=unseen, 1=learning(1), 2=solid(2), 3=wrong(-1)
-    for (let q = 1; q <= TOTAL_QS; q++) {
+    for (let q = 1; q <= total; q++) {
       const lv = snap.mastery?.[q] || 0;
       const code = lv >= 2 ? 2 : lv === 1 ? 1 : lv === -1 ? 3 : 0;
       const idx = q - 1;
-      const bytePos = 3 + (idx >>> 2);
-      const shift = (idx & 3) * 2;
-      buf[bytePos] |= (code << shift);
-    }
-
-    // 1 bit per question for starred
-    for (let q = 1; q <= TOTAL_QS; q++) {
+      buf[5 + (idx >>> 2)] |= (code << ((idx & 3) * 2));
       if (snap.starred?.[q]) {
-        const idx = q - 1;
-        buf[66 + (idx >>> 3)] |= (1 << (idx & 7));
+        buf[5 + mBytes + (idx >>> 3)] |= (1 << (idx & 7));
       }
     }
     return bytesToB64Url(buf);
@@ -163,22 +162,41 @@
 
   function decodeCompactSnapshot(codeStr) {
     const bytes = b64UrlToBytes(codeStr.trim());
-    if (bytes.length < 98 || bytes[0] !== 1) throw new Error("Mã tiến độ không hợp lệ.");
-    const streak = (bytes[1] << 8) | bytes[2];
+    if (bytes.length < 10) throw new Error("Mã tiến độ không hợp lệ.");
+    const ver = bytes[0];
+    let total, streak, mOff, sOff;
+    if (ver === 1) {
+      if (bytes.length < 98) throw new Error("Mã tiến độ v1 không đầy đủ.");
+      total = 250;
+      streak = (bytes[1] << 8) | bytes[2];
+      mOff = 3;
+      sOff = 66;
+    } else if (ver === 2) {
+      total = (bytes[1] << 8) | bytes[2];
+      streak = (bytes[3] << 8) | bytes[4];
+      const mBytes = Math.ceil(total / 4);
+      const sBytes = Math.ceil(total / 8);
+      if (bytes.length < 5 + mBytes + sBytes) throw new Error("Mã tiến độ v2 không đầy đủ.");
+      mOff = 5;
+      sOff = 5 + mBytes;
+    } else {
+      throw new Error("Phiên bản mã tiến độ không hỗ trợ.");
+    }
+
     const mastery = {};
     const masteryTs = {};
     const starred = {};
     const starredTs = {};
     const now = Date.now();
 
-    for (let q = 1; q <= TOTAL_QS; q++) {
+    for (let q = 1; q <= total; q++) {
       const idx = q - 1;
-      const code = (bytes[3 + (idx >>> 2)] >>> ((idx & 3) * 2)) & 0x3;
+      const code = (bytes[mOff + (idx >>> 2)] >>> ((idx & 3) * 2)) & 0x3;
       if (code === 1) { mastery[q] = 1; masteryTs[q] = now; }
       else if (code === 2) { mastery[q] = 2; masteryTs[q] = now; }
       else if (code === 3) { mastery[q] = -1; masteryTs[q] = now; }
 
-      if ((bytes[66 + (idx >>> 3)] >>> (idx & 7)) & 1) {
+      if ((bytes[sOff + (idx >>> 3)] >>> (idx & 7)) & 1) {
         starred[q] = true;
         starredTs[q] = now;
       }
@@ -190,6 +208,7 @@
   function mergeSnapshots(local, remote) {
     if (!remote || typeof remote !== "object") return { merged: local, changedLocal: false, changedRemote: true };
 
+    const total = getTotalQs();
     const mastery = {};
     const masteryTs = {};
     const starred = {};
@@ -204,7 +223,7 @@
 
     const mRank = v => (v >= 2 ? 3 : v === 1 ? 2 : v === -1 ? 1 : 0);
 
-    for (let id = 1; id <= TOTAL_QS; id++) {
+    for (let id = 1; id <= total; id++) {
       const k = String(id);
       const lv = lM[k] || 0;
       const rv = rM[k] || 0;
@@ -239,7 +258,7 @@
     const lST = local.starredTs || {};
     const rST = remote.starredTs || {};
 
-    for (let id = 1; id <= TOTAL_QS; id++) {
+    for (let id = 1; id <= total; id++) {
       const k = String(id);
       const ls = Boolean(lS[k]);
       const rs = Boolean(rS[k]);
