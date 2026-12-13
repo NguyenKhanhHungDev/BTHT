@@ -232,7 +232,7 @@
         if (saved.memorySub === "pairs" || saved.memorySub === "flashcard") state.memorySub = saved.memorySub;
         if (saved.guideSub === "cheatsheet" || saved.guideSub === "list") state.guideSub = saved.guideSub;
         if (typeof saved.topicId === "number" && saved.topicId >= 0 && saved.topicId <= 10) state.topicId = saved.topicId;
-        if (["all", "added", "unseen", "learning", "wrong", "starred"].includes(saved.filter)) state.filter = saved.filter;
+        if (["all", "added", "added_p1", "added_p2", "unseen", "learning", "wrong", "starred"].includes(saved.filter)) state.filter = saved.filter;
         if (typeof saved.shuffle === "boolean") state.shuffle = saved.shuffle;
         if (Array.isArray(saved.shuffledOrder) && saved.shuffledOrder.length === ALL_QUESTIONS.length) {
           state.shuffledOrder = saved.shuffledOrder;
@@ -448,6 +448,8 @@
       if (state.topicId !== 0 && item.topic !== state.topicId) return false;
       const lv = getMastery(item.id);
       if (state.filter === "added" && !item.isNew) return false;
+      if (state.filter === "added_p1" && item.batch !== "p1") return false;
+      if (state.filter === "added_p2" && item.batch !== "p2") return false;
       if (state.filter === "unseen" && lv !== 0) return false;
       if (state.filter === "learning" && lv !== 1) return false;
       if (state.filter === "wrong" && lv !== -1) return false;
@@ -608,9 +610,13 @@
 
     // Update filter labels with live counts
     const unseen = total - solid - learn - wrong;
+    const totalP1 = ALL_QUESTIONS.filter(q => q.batch === "p1").length;
+    const totalP2 = ALL_QUESTIONS.filter(q => q.batch === "p2").length;
     el.filterSelect.innerHTML = `
       <option value="all">Tất cả (${total})</option>
-      <option value="added">✨ Mới thêm (${totalNew})</option>
+      <option value="added_p2">✨ Mới Ảnh P2 (${totalP2})</option>
+      <option value="added_p1">✨ Mới Bảo mật P1 (${totalP1})</option>
+      <option value="added">✨ Tất cả câu mới (${totalNew})</option>
       <option value="unseen">Chưa học (${unseen})</option>
       <option value="learning">Đang nhớ (${learn})</option>
       <option value="wrong">Cần nhồi (${wrong})</option>
@@ -988,7 +994,8 @@
       const lv = getMastery(item.id);
       const row = document.createElement("div");
       row.className = "pair-row";
-      const newBadge = item.isNew ? ` <span class="meta-new-badge">✨ Mới #${String(item.origId || "").padStart(3, "0")}</span>` : "";
+      const bLabel = item.batch === "p2" ? "Ảnh P2" : "P1";
+      const newBadge = item.isNew ? ` <span class="meta-new-badge">✨ ${bLabel} #${String(item.origId || "").padStart(3, "0")}</span>` : "";
       row.innerHTML = `
         <span class="pair-id">#${item.id}</span>
         <div class="pair-cue">${highlightKw(item.cue)}${newBadge}</div>
