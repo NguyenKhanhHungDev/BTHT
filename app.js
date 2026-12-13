@@ -56,6 +56,7 @@
     // Mock Exam (50 questions / 60 min closed-book paper)
     exam: {
       phase: "idle",          // "idle" | "active" | "finished"
+      pool: "base",           // "base" (250 câu gốc) | "all" (375 câu)
       sampling: "stratified", // "stratified" | "pure"
       shuffleOpts: true,
       view: "paper",          // "paper" | "single"
@@ -232,7 +233,7 @@
         if (saved.memorySub === "pairs" || saved.memorySub === "flashcard") state.memorySub = saved.memorySub;
         if (saved.guideSub === "cheatsheet" || saved.guideSub === "list") state.guideSub = saved.guideSub;
         if (typeof saved.topicId === "number" && saved.topicId >= 0 && saved.topicId <= 10) state.topicId = saved.topicId;
-        if (["all", "added", "added_p1", "added_p2", "unseen", "learning", "wrong", "starred"].includes(saved.filter)) state.filter = saved.filter;
+        if (["all", "base", "added", "added_p1", "added_p2", "unseen", "learning", "wrong", "starred"].includes(saved.filter)) state.filter = saved.filter;
         if (typeof saved.shuffle === "boolean") state.shuffle = saved.shuffle;
         if (Array.isArray(saved.shuffledOrder) && saved.shuffledOrder.length === ALL_QUESTIONS.length) {
           state.shuffledOrder = saved.shuffledOrder;
@@ -447,6 +448,7 @@
     let list = ALL_QUESTIONS.filter(item => {
       if (state.topicId !== 0 && item.topic !== state.topicId) return false;
       const lv = getMastery(item.id);
+      if (state.filter === "base" && item.isNew) return false;
       if (state.filter === "added" && !item.isNew) return false;
       if (state.filter === "added_p1" && item.batch !== "p1") return false;
       if (state.filter === "added_p2" && item.batch !== "p2") return false;
@@ -573,35 +575,52 @@
   }
 
   function renderTopStats() {
+    const isBaseOnly = state.filter === "base";
+    const scopeQs = isBaseOnly ? ALL_QUESTIONS.filter(q => !q.isNew) : ALL_QUESTIONS;
     let solid = 0, learn = 0, wrong = 0, star = 0;
-    for (const q of ALL_QUESTIONS) {
+    for (const q of scopeQs) {
       const lv = getMastery(q.id);
       if (lv >= 2) solid++;
       else if (lv === 1) learn++;
       else if (lv === -1) wrong++;
       if (state.starred[q.id]) star++;
     }
-    const total = ALL_QUESTIONS.length || 1;
-    const totalNew = ALL_QUESTIONS.filter(q => q.isNew).length;
-    el.progressSolid.style.width = `${(solid / total) * 100}%`;
-    el.progressLearning.style.width = `${(learn / total) * 100}%`;
-    el.progressWrong.style.width = `${(wrong / total) * 100}%`;
-    el.progressTrack.setAttribute("aria-valuemax", String(total));
+    const scopeTotal = scopeQs.length || 1;
+    el.progressSolid.style.width = `${(solid / scopeTotal) * 100}%`;
+    el.progressLearning.style.width = `${(learn / scopeTotal) * 100}%`;
+    el.progressWrong.style.width = `${(wrong / scopeTotal) * 100}%`;
+    el.progressTrack.setAttribute("aria-valuemax", String(scopeTotal));
     el.progressTrack.setAttribute("aria-valuenow", String(solid + learn));
 
+    const scopeLabel = isBaseOnly ? " (gốc)" : "";
     el.progressSummary.textContent = wrong > 0
-      ? `${solid + learn}/${total} · ${wrong} sai`
-      : `${solid + learn}/${total}`;
+      ? `${solid + learn}/${scopeTotal}${scopeLabel} · ${wrong} sai`
+      : `${solid + learn}/${scopeTotal}${scopeLabel}`;
+
+    // Full-bank counts for filter options
+    let allSolid = 0, allLearn = 0, allWrong = 0, allStar = 0;
+    for (const q of ALL_QUESTIONS) {
+      const lv = getMastery(q.id);
+      if (lv >= 2) allSolid++;
+      else if (lv === 1) allLearn++;
+      else if (lv === -1) allWrong++;
+      if (state.starred[q.id]) allStar++;
+    }
+    const total = ALL_QUESTIONS.length || 1;
+    const totalBase = ALL_QUESTIONS.filter(q => !q.isNew).length;
+    const totalNew = total - totalBase;
 
     // Populate clean Topic Dropdown options
     const curTopic = String(state.topicId);
     const opts = [
-      `<option value="0">Tất cả 10 chủ đề (${solid + learn}/${total} · +${totalNew} mới)</option>`
+      isBaseOnly
+        ? `<option value="0">📘 Tất cả 10 chủ đề · Bộ gốc (${solid + learn}/${scopeTotal})</option>`
+        : `<option value="0">Tất cả 10 chủ đề (${allSolid + allLearn}/${total} · +${totalNew} mới)</option>`
     ];
     for (const t of TOPICS) {
-      const qs = ALL_QUESTIONS.filter(q => q.topic === t.id);
+      const qs = scopeQs.filter(q => q.topic === t.id);
       const done = qs.filter(q => getMastery(q.id) >= 1).length;
-      const nc = qs.filter(q => q.isNew).length;
+      const nc = isBaseOnly ? 0 : qs.filter(q => q.isNew).length;
       const newPart = nc > 0 ? ` · +${nc} mới` : "";
       opts.push(`<option value="${t.id}">CĐ ${t.id}: ${escapeHtml(t.short)} (${done}/${qs.length}${newPart})</option>`);
     }
@@ -609,18 +628,19 @@
     el.topicSelect.value = curTopic;
 
     // Update filter labels with live counts
-    const unseen = total - solid - learn - wrong;
+    const unseen = total - allSolid - allLearn - allWrong;
     const totalP1 = ALL_QUESTIONS.filter(q => q.batch === "p1").length;
     const totalP2 = ALL_QUESTIONS.filter(q => q.batch === "p2").length;
     el.filterSelect.innerHTML = `
       <option value="all">Tất cả (${total})</option>
+      <option value="base">📘 Bộ gốc (${totalBase})</option>
       <option value="added_p2">✨ Mới Ảnh P2 (${totalP2})</option>
       <option value="added_p1">✨ Mới Bảo mật P1 (${totalP1})</option>
       <option value="added">✨ Tất cả câu mới (${totalNew})</option>
       <option value="unseen">Chưa học (${unseen})</option>
-      <option value="learning">Đang nhớ (${learn})</option>
-      <option value="wrong">Cần nhồi (${wrong})</option>
-      <option value="starred">Đã lưu ★ (${star})</option>
+      <option value="learning">Đang nhớ (${allLearn})</option>
+      <option value="wrong">Cần nhồi (${allWrong})</option>
+      <option value="starred">Đã lưu ★ (${allStar})</option>
     `;
     el.filterSelect.value = state.filter;
   }
@@ -1402,13 +1422,16 @@
     }
   }
 
-  function pickExamQuestions(sampling) {
-    const target = Math.min(EXAM_TOTAL_QS, ALL_QUESTIONS.length);
-    if (sampling === "pure" || !TOPICS.length) return shuffleArray(ALL_QUESTIONS).slice(0, target);
+  function pickExamQuestions(sampling, poolMode) {
+    const sourcePool = poolMode === "base"
+      ? ALL_QUESTIONS.filter(q => !q.isNew)
+      : ALL_QUESTIONS;
+    const target = Math.min(EXAM_TOTAL_QS, sourcePool.length);
+    if (sampling === "pure" || !TOPICS.length) return shuffleArray(sourcePool).slice(0, target);
 
-    const totalPool = ALL_QUESTIONS.length;
+    const totalPool = sourcePool.length;
     const buckets = TOPICS.map(t => {
-      const pool = shuffleArray(ALL_QUESTIONS.filter(q => q.topic === t.id));
+      const pool = shuffleArray(sourcePool.filter(q => q.topic === t.id));
       const exact = (pool.length / totalPool) * target;
       const base = Math.min(pool.length, Math.floor(exact));
       return { pool, count: base, frac: exact - base };
@@ -1424,7 +1447,7 @@
 
   function startNewExam() {
     stopExamTimer();
-    const chosen = pickExamQuestions(state.exam.sampling);
+    const chosen = pickExamQuestions(state.exam.sampling, state.exam.pool);
     const letters = ["A", "B", "C", "D"];
     const items = chosen.map((q, idx) => {
       const order = state.exam.shuffleOpts ? shuffleArray(letters) : letters;
@@ -1590,6 +1613,23 @@
         </div>
 
         <div class="exam-radio-row">
+          <label class="exam-radio-card${state.exam.pool === "base" ? " is-selected" : ""}">
+            <input type="radio" name="examPool" value="base" ${state.exam.pool === "base" ? "checked" : ""} />
+            <span>
+              <strong>📘 Chỉ 250 câu gốc</strong>
+              <span>Tập trung ôn đúng ngân hàng 250 câu gốc trước.</span>
+            </span>
+          </label>
+          <label class="exam-radio-card${state.exam.pool === "all" ? " is-selected" : ""}">
+            <input type="radio" name="examPool" value="all" ${state.exam.pool === "all" ? "checked" : ""} />
+            <span>
+              <strong>Tất cả ${ALL_QUESTIONS.length} câu</strong>
+              <span>Gồm 250 câu gốc + 125 câu mới thêm (P1 &amp; P2).</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="exam-radio-row">
           <label class="exam-radio-card${state.exam.sampling === "stratified" ? " is-selected" : ""}">
             <input type="radio" name="examSampling" value="stratified" ${state.exam.sampling === "stratified" ? "checked" : ""} />
             <span>
@@ -1601,7 +1641,7 @@
             <input type="radio" name="examSampling" value="pure" ${state.exam.sampling === "pure" ? "checked" : ""} />
             <span>
               <strong>Ngẫu nhiên hoàn toàn</strong>
-              <span>Bốc bất kỳ 50/${ALL_QUESTIONS.length} câu không ràng buộc chương.</span>
+              <span>Bốc bất kỳ 50/${state.exam.pool === "base" ? ALL_QUESTIONS.filter(q => !q.isNew).length : ALL_QUESTIONS.length} câu không ràng buộc chương.</span>
             </span>
           </label>
         </div>
@@ -1619,6 +1659,9 @@
       </div>
     `;
 
+    el.examStage.querySelectorAll('input[name="examPool"]').forEach(r => {
+      r.addEventListener("change", () => { state.exam.pool = r.value; renderExamCover(); });
+    });
     el.examStage.querySelectorAll('input[name="examSampling"]').forEach(r => {
       r.addEventListener("change", () => { state.exam.sampling = r.value; renderExamCover(); });
     });
@@ -2037,6 +2080,12 @@
       frag.appendChild(cell);
     });
 
+    const mapTitleEl = document.getElementById("mapTitle");
+    if (mapTitleEl) {
+      mapTitleEl.textContent = state.filter === "base"
+        ? `Bản đồ Bộ gốc (${list.length} câu)`
+        : `Bản đồ câu hỏi (${list.length}/${ALL_QUESTIONS.length} câu)`;
+    }
     el.mapGrid.innerHTML = "";
     el.mapGrid.appendChild(frag);
     el.mapBackdrop.hidden = false;
