@@ -57,6 +57,7 @@
     exam: {
       phase: "idle",          // "idle" | "active" | "finished"
       pool: "base",           // "base" (250 câu gốc) | "all" (375 câu)
+      topics: TOPICS.map(t => t.id), // selected chapter IDs (e.g. [1..5] or [1..10])
       sampling: "stratified", // "stratified" | "pure"
       shuffleOpts: true,
       view: "paper",          // "paper" | "single"
@@ -1422,15 +1423,31 @@
     }
   }
 
-  function pickExamQuestions(sampling, poolMode) {
-    const sourcePool = poolMode === "base"
-      ? ALL_QUESTIONS.filter(q => !q.isNew)
-      : ALL_QUESTIONS;
+  function getExamCandidatePool(poolMode, topicIds) {
+    const allowed = new Set(Array.isArray(topicIds) && topicIds.length ? topicIds : TOPICS.map(t => t.id));
+    return ALL_QUESTIONS.filter(q => {
+      if (poolMode === "base" && q.isNew) return false;
+      return allowed.has(q.topic);
+    });
+  }
+
+  function formatExamScopeLabel(topicIds, poolMode) {
+    const ids = [...new Set(topicIds)].sort((a, b) => a - b);
+    const poolTag = poolMode === "base" ? "250 gốc" : "375 câu";
+    if (!ids.length || ids.length === TOPICS.length) return `10 chương · ${poolTag}`;
+    if (ids.length === 5 && ids[0] === 1 && ids[4] === 5) return `5 chương đầu (CĐ 1–5) · ${poolTag}`;
+    if (ids.length === 5 && ids[0] === 6 && ids[4] === 10) return `5 chương sau (CĐ 6–10) · ${poolTag}`;
+    return `CĐ ${ids.join(", ")} · ${poolTag}`;
+  }
+
+  function pickExamQuestions(sampling, poolMode, topicIds) {
+    const sourcePool = getExamCandidatePool(poolMode, topicIds);
     const target = Math.min(EXAM_TOTAL_QS, sourcePool.length);
-    if (sampling === "pure" || !TOPICS.length) return shuffleArray(sourcePool).slice(0, target);
+    const activeTopics = TOPICS.filter(t => sourcePool.some(q => q.topic === t.id));
+    if (sampling === "pure" || !activeTopics.length) return shuffleArray(sourcePool).slice(0, target);
 
     const totalPool = sourcePool.length;
-    const buckets = TOPICS.map(t => {
+    const buckets = activeTopics.map(t => {
       const pool = shuffleArray(sourcePool.filter(q => q.topic === t.id));
       const exact = (pool.length / totalPool) * target;
       const base = Math.min(pool.length, Math.floor(exact));
@@ -1446,8 +1463,10 @@
   }
 
   function startNewExam() {
+    if (!state.exam.topics.length) return;
     stopExamTimer();
-    const chosen = pickExamQuestions(state.exam.sampling, state.exam.pool);
+    const chosen = pickExamQuestions(state.exam.sampling, state.exam.pool, state.exam.topics);
+    if (!chosen.length) return;
     const letters = ["A", "B", "C", "D"];
     const items = chosen.map((q, idx) => {
       const order = state.exam.shuffleOpts ? shuffleArray(letters) : letters;
@@ -1507,6 +1526,7 @@
     state.examHistory.unshift({
       date: dateStr,
       code: state.exam.code,
+      scope: formatExamScopeLabel(state.exam.topics, state.exam.pool),
       score,
       right,
       total,
@@ -1578,13 +1598,28 @@
   }
 
   function renderExamCover() {
+    const selectedSet = new Set(state.exam.topics);
+    const poolBaseList = state.exam.pool === "base" ? ALL_QUESTIONS.filter(q => !q.isNew) : ALL_QUESTIONS;
+    const candidatePool = poolBaseList.filter(q => selectedSet.has(q.topic));
+    const examTargetCount = Math.min(EXAM_TOTAL_QS, candidatePool.length);
+    const allIds = TOPICS.map(t => t.id);
+    const isAll10 = selectedSet.size === allIds.length;
+    const isFirst5 = selectedSet.size === 5 && [1, 2, 3, 4, 5].every(id => selectedSet.has(id));
+    const isLast5 = selectedSet.size === 5 && [6, 7, 8, 9, 10].every(id => selectedSet.has(id));
+
+    const topicChipsHtml = TOPICS.map(t => {
+      const cnt = poolBaseList.filter(q => q.topic === t.id).length;
+      const active = selectedSet.has(t.id);
+      return `<button type="button" class="exam-topic-chip${active ? " is-selected" : ""}" data-exam-topic="${t.id}" title="CĐ ${t.id}: ${escapeHtml(t.name)}">CĐ ${t.id}: ${escapeHtml(t.short)} (${cnt})</button>`;
+    }).join("");
+
     const histHtml = state.examHistory.length
       ? `
         <div class="exam-history">
           <h3>Lịch sử thi thử gần đây</h3>
           ${state.examHistory.map((h, i) => `
             <div class="history-row">
-              <span>Lần ${state.examHistory.length - i} · Mã đề ${h.code} · ${escapeHtml(h.date)} · ${formatDurationVi(h.elapsedSec)}</span>
+              <span>Lần ${state.examHistory.length - i} · Mã đề ${h.code}${h.scope ? ` · ${escapeHtml(h.scope)}` : ""} · ${escapeHtml(h.date)} · ${formatDurationVi(h.elapsedSec)}</span>
               <span class="history-score ${h.score >= 5 ? "is-pass" : "is-fail"}">${h.score.toFixed(1)}/10 (${h.right}/${h.total})</span>
             </div>
           `).join("")}
@@ -1598,7 +1633,7 @@
           <div class="masthead-col">
             <span class="masthead-org">Bảo Trì Hệ Thống</span>
             <span class="masthead-title">Windows Server &amp; Active Directory</span>
-            <span class="masthead-sub">50 câu trắc nghiệm · Thang điểm 10</span>
+            <span class="masthead-sub">${examTargetCount} câu trắc nghiệm · Thang điểm 10</span>
           </div>
           <div class="masthead-col">
             <span class="masthead-title">Đề thi thử kết thúc học phần</span>
@@ -1608,7 +1643,7 @@
         </div>
 
         <div class="exam-cover-hero">
-          <h2>Thi thử 50 câu trong 60 phút</h2>
+          <h2>Thi thử ${examTargetCount} câu trong 60 phút</h2>
           <p>Ẩn toàn bộ gợi ý, mẹo nhớ và tra cứu giống đề thi giấy thật. Tự lưu tiến độ bài làm ngay cả khi bạn khóa màn hình điện thoại.</p>
         </div>
 
@@ -1629,19 +1664,36 @@
           </label>
         </div>
 
+        <div class="exam-scope-box">
+          <div class="exam-scope-head">
+            <span class="exam-scope-title">Chọn chương thi thử (${selectedSet.size}/${TOPICS.length} chương)</span>
+            <div class="exam-scope-presets">
+              <button type="button" class="exam-preset-btn${isFirst5 ? " is-active" : ""}" data-exam-preset="first5">5 chương đầu (1–5)</button>
+              <button type="button" class="exam-preset-btn${isLast5 ? " is-active" : ""}" data-exam-preset="last5">5 chương sau (6–10)</button>
+              <button type="button" class="exam-preset-btn${isAll10 ? " is-active" : ""}" data-exam-preset="all">Tất cả 10 chương</button>
+            </div>
+          </div>
+          <div class="exam-topic-chips">${topicChipsHtml}</div>
+          <div class="exam-scope-meta">${
+            candidatePool.length
+              ? `Đề thi sẽ bốc <strong>${examTargetCount} câu</strong> từ <strong>${candidatePool.length} câu</strong> trong các chương đã chọn.`
+              : `<strong style="color:var(--color-err)">Hãy chọn ít nhất 1 chương để bắt đầu thi thử.</strong>`
+          }</div>
+        </div>
+
         <div class="exam-radio-row">
           <label class="exam-radio-card${state.exam.sampling === "stratified" ? " is-selected" : ""}">
             <input type="radio" name="examSampling" value="stratified" ${state.exam.sampling === "stratified" ? "checked" : ""} />
             <span>
-              <strong>Phân bổ đều 10 chủ đề</strong>
-              <span>Bốc theo tỷ lệ đề thi thật — đủ tất cả 10 chương.</span>
+              <strong>Phân bổ đều các chương đã chọn</strong>
+              <span>Bốc theo tỷ lệ số câu của ${selectedSet.size || 0} chương đang chọn.</span>
             </span>
           </label>
           <label class="exam-radio-card${state.exam.sampling === "pure" ? " is-selected" : ""}">
             <input type="radio" name="examSampling" value="pure" ${state.exam.sampling === "pure" ? "checked" : ""} />
             <span>
               <strong>Ngẫu nhiên hoàn toàn</strong>
-              <span>Bốc bất kỳ 50/${state.exam.pool === "base" ? ALL_QUESTIONS.filter(q => !q.isNew).length : ALL_QUESTIONS.length} câu không ràng buộc chương.</span>
+              <span>Bốc bất kỳ ${examTargetCount}/${candidatePool.length} câu không ràng buộc tỷ lệ.</span>
             </span>
           </label>
         </div>
@@ -1652,7 +1704,7 @@
         </label>
 
         <div class="exam-cover-cta">
-          <button type="button" class="primary-btn" id="btnStartExam">Bắt đầu làm bài (60:00)</button>
+          <button type="button" class="primary-btn" id="btnStartExam" ${candidatePool.length ? "" : "disabled"}>Bắt đầu làm bài ${examTargetCount} câu (60:00)</button>
         </div>
 
         ${histHtml}
@@ -1661,6 +1713,25 @@
 
     el.examStage.querySelectorAll('input[name="examPool"]').forEach(r => {
       r.addEventListener("change", () => { state.exam.pool = r.value; renderExamCover(); });
+    });
+    el.examStage.querySelectorAll("[data-exam-preset]").forEach(btnPreset => {
+      btnPreset.addEventListener("click", () => {
+        const p = btnPreset.dataset.examPreset;
+        if (p === "first5") state.exam.topics = [1, 2, 3, 4, 5];
+        else if (p === "last5") state.exam.topics = [6, 7, 8, 9, 10];
+        else state.exam.topics = TOPICS.map(t => t.id);
+        renderExamCover();
+      });
+    });
+    el.examStage.querySelectorAll("[data-exam-topic]").forEach(chip => {
+      chip.addEventListener("click", () => {
+        const tid = Number(chip.dataset.examTopic);
+        const set = new Set(state.exam.topics);
+        if (set.has(tid)) set.delete(tid);
+        else set.add(tid);
+        state.exam.topics = [...set].sort((a, b) => a - b);
+        renderExamCover();
+      });
     });
     el.examStage.querySelectorAll('input[name="examSampling"]').forEach(r => {
       r.addEventListener("change", () => { state.exam.sampling = r.value; renderExamCover(); });
