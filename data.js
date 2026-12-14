@@ -2618,7 +2618,7 @@ window.STUDY_QUESTIONS = [
     "q": "U1 thuộc G1 (Allow Read) và G2 (Deny Read) trên folder DATA. Quyền hiệu lực của U1 là gì?",
     "hl": "Deny Read",
     "cue": "U1: G1 (Allow Read) + G2 (Deny Read)",
-    "anchor": "Deny Read (Deny thắng tuyệt đối!)",
+    "anchor": "Deny Read (Cùng cấp: Deny thắng Allow!)",
     "opts": {
       "A": "Deny Read",
       "B": "Allow Read",
@@ -2626,8 +2626,8 @@ window.STUDY_QUESTIONS = [
       "D": "Read + Write"
     },
     "ans": "A",
-    "explain": "Trong Windows, Deny luôn có độ ưu tiên cao nhất và phủ quyết Allow. U1 vừa có Allow Read vừa bị Deny Read → kết quả cuối cùng là Deny Read.",
-    "tip": "Một phiếu Deny bóp chết mọi phiếu Allow!"
+    "explain": "Ở cùng cấp (cùng gán trên folder DATA), Deny luôn có độ ưu tiên cao hơn và phủ quyết Allow (lưu ý: nếu khác cấp thì Explicit Allow thắng Inherited Deny). U1 vừa có Allow Read vừa bị Deny Read trên DATA → kết quả là Deny Read.",
+    "tip": "Cùng cấp thì 1 phiếu Deny phủ quyết Allow (còn khác cấp: Explicit Allow > Inherited Deny)!"
   },
   {
     "id": 149,

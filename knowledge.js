@@ -235,7 +235,7 @@ window.STUDY_KNOWLEDGE = {
       analogyBullets: [
         { key: "Phạm vi", text: "Áp dụng cho CẢ Local và Network · CHỈ tồn tại trên phân vùng NTFS (Properties → tab Security)." },
         { key: "Security Descriptor", text: "Owner (luôn được đổi quyền) · DACL (cấp Allow / chặn Deny) · SACL (ghi nhật ký Audit)." },
-        { key: "Effective Permissions", text: "Allow CỘNG DỒN từ các group · Deny LUÔN THẮNG tuyệt đối mọi Allow!" },
+        { key: "Effective Permissions", text: "Allow CỘNG DỒN từ các group · Thứ tự ưu tiên chuẩn: Explicit Deny > Explicit Allow > Inherited Deny > Inherited Allow." },
         { key: "Modify = ?", text: "Read & Execute + Write + Delete (KHÔNG có Change permissions và Take ownership)." }
       ],
       flowTitle: "Quy tắc Copy & Move (1 câu chốt hạ toàn bộ dạng bài tập!)",
