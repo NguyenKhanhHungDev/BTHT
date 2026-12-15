@@ -1652,6 +1652,209 @@ button:disabled {
   color: var(--color-ink-muted);
 }
 
+/* Speed Challenge (20-minute Blitz) */
+.speed-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  max-width: 780px;
+  margin: 0 auto;
+  width: 100%;
+}
+
+.speed-hud {
+  position: sticky;
+  top: 64px;
+  z-index: 15;
+  display: grid;
+  grid-template-columns: auto repeat(4, minmax(0, 1fr)) auto;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.speed-clock {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 6px 12px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-accent);
+  background: var(--color-accent-soft);
+  min-width: 84px;
+}
+
+.speed-clock-val {
+  font-family: var(--font-mono);
+  font-size: 20px;
+  font-weight: 800;
+  color: var(--color-accent);
+  line-height: 1.1;
+}
+
+.speed-clock.is-warn {
+  border-color: var(--color-warn-border);
+  background: var(--color-warn-bg);
+}
+
+.speed-clock.is-warn .speed-clock-val {
+  color: var(--color-warn);
+}
+
+.speed-clock.is-danger {
+  border-color: var(--color-err);
+  background: var(--color-err-bg);
+}
+
+.speed-clock.is-danger .speed-clock-val {
+  color: var(--color-err);
+}
+
+.speed-stat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.speed-stat strong {
+  font-family: var(--font-mono);
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--color-ink);
+  line-height: 1.15;
+}
+
+.speed-stat span {
+  font-size: 11px;
+  color: var(--color-ink-muted);
+}
+
+.speed-card {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: 20px 22px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-sm);
+}
+
+.speed-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  font-size: 12.5px;
+  color: var(--color-ink-muted);
+}
+
+.speed-q-num {
+  font-weight: 800;
+  color: var(--color-accent);
+}
+
+.speed-q-text {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  color: var(--color-ink);
+  margin: 0;
+}
+
+.speed-feedback-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  font-size: 13.5px;
+  font-weight: 600;
+}
+
+.speed-feedback-bar.is-ok {
+  background: var(--color-ok-bg);
+  color: var(--color-ok);
+  border: 1px solid var(--color-ok-border);
+}
+
+.speed-feedback-bar.is-err {
+  background: var(--color-err-bg);
+  color: var(--color-err);
+  border: 1px solid var(--color-err);
+}
+
+.speed-summary-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.speed-summary-tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  padding: 14px 10px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--color-border);
+  background: var(--color-paper);
+  text-align: center;
+}
+
+.speed-summary-tile strong {
+  font-family: var(--font-mono);
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--color-ink);
+}
+
+.speed-summary-tile span {
+  font-size: 12px;
+  color: var(--color-ink-muted);
+}
+
+.speed-record-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 999px;
+  background: var(--color-ok-bg);
+  color: var(--color-ok);
+  border: 1px solid var(--color-ok-border);
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+@media (max-width: 640px) {
+  .speed-hud {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    top: 56px;
+    padding: 10px;
+  }
+  .speed-hud .speed-stop-btn {
+    grid-column: 1 / -1;
+    width: 100%;
+  }
+  .speed-summary-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .speed-card {
+    padding: 16px;
+  }
+  .speed-q-text {
+    font-size: 16px;
+  }
+}
+
 .exam-check-line {
   display: inline-flex;
   align-items: center;

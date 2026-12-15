@@ -51,10 +51,12 @@
     starred: {},
     starredTs: {},
     examHistory: [],
+    speedHistory: [],
     lastSavedAt: 0,
 
     // Mock Exam (50 questions / 60 min closed-book paper)
     exam: {
+      examType: "mock",       // "mock" (50 câu / 60p) | "speed" (Thử thách tốc độ 20p)
       phase: "idle",          // "idle" | "active" | "finished"
       pool: "base",           // "base" (250 câu gốc) | "all" (375 câu)
       topics: TOPICS.map(t => t.id), // selected chapter IDs (e.g. [1..5] or [1..10])
@@ -73,6 +75,28 @@
       elapsedSec: 0,
       timerId: null,
       omrOpen: false
+    },
+
+    // Speed Challenge (e.g. 20 minutes — how many questions can you answer?)
+    speed: {
+      phase: "idle",          // "idle" | "active" | "finished"
+      durationMin: 20,
+      autoAdvance: true,
+      startedAt: 0,
+      endsAt: 0,
+      remainingSec: 20 * 60,
+      elapsedSec: 0,
+      timerId: null,
+      advanceTimerId: null,
+      queue: [],
+      current: null,
+      log: [],
+      rightCount: 0,
+      streak: 0,
+      maxStreak: 0,
+      isNewRecord: false,
+      reviewFilter: "wrong",
+      scopeLabel: ""
     }
   };
 
@@ -227,6 +251,7 @@
         if (typeof saved.streak === "number") state.streak = saved.streak;
         if (typeof saved.soundOn === "boolean") state.soundOn = saved.soundOn;
         if (Array.isArray(saved.examHistory)) state.examHistory = saved.examHistory.slice(0, 10);
+        if (Array.isArray(saved.speedHistory)) state.speedHistory = saved.speedHistory.slice(0, 10);
         if (typeof saved.lastSavedAt === "number") state.lastSavedAt = saved.lastSavedAt;
 
         // Restore exact study position so reloading lands right where you stopped
@@ -299,6 +324,7 @@
         streak: state.streak,
         soundOn: state.soundOn,
         examHistory: state.examHistory.slice(0, 10),
+        speedHistory: state.speedHistory.slice(0, 10),
         lastSavedAt: state.lastSavedAt,
         mode: state.mode,
         memorySub: state.memorySub,
@@ -722,7 +748,7 @@
     el.btnShuffle.classList.toggle("is-active", state.shuffle);
 
     const isExam = state.mode === "exam";
-    const isExamActive = isExam && state.exam.phase === "active";
+    const isExamActive = isExam && (state.exam.phase === "active" || state.speed.phase === "active");
     const isCheatsheet = state.mode === "guide" && state.guideSub === "cheatsheet";
 
     el.workspace.classList.toggle("is-exam-desk", isExam);
@@ -1591,13 +1617,354 @@
     saveActiveExam();
   }
 
+  // ==========================================
+  // SPEED CHALLENGE (20-MINUTE BLITZ)
+  // ==========================================
+  function stopSpeedTimers() {
+    if (state.speed.timerId) {
+      clearInterval(state.speed.timerId);
+      state.speed.timerId = null;
+    }
+    if (state.speed.advanceTimerId) {
+      clearTimeout(state.speed.advanceTimerId);
+      state.speed.advanceTimerId = null;
+    }
+  }
+
+  function nextSpeedCard() {
+    if (state.speed.advanceTimerId) {
+      clearTimeout(state.speed.advanceTimerId);
+      state.speed.advanceTimerId = null;
+    }
+    if (!state.speed.queue.length) {
+      const pool = getExamCandidatePool(state.exam.pool, state.exam.topics);
+      state.speed.queue = shuffleArray(pool);
+    }
+    const q = state.speed.queue.shift();
+    if (!q) return;
+    const shuf = state.exam.shuffleOpts
+      ? shuffleQuestionOptions(q)
+      : { displayOpts: { ...q.opts }, correctLetter: q.ans };
+    state.speed.current = {
+      q,
+      displayOpts: shuf.displayOpts,
+      correctLetter: shuf.correctLetter,
+      choice: null,
+      isRight: false
+    };
+  }
+
+  function updateSpeedClockDom() {
+    const valEl = document.getElementById("speedClockVal");
+    const boxEl = document.getElementById("speedClockBox");
+    const rateEl = document.getElementById("speedRateVal");
+    if (valEl && boxEl) {
+      valEl.textContent = formatExamClock(state.speed.remainingSec);
+      const isWarn = state.speed.remainingSec <= 180 && state.speed.remainingSec > 60;
+      const isDanger = state.speed.remainingSec <= 60;
+      boxEl.classList.toggle("is-warn", isWarn);
+      boxEl.classList.toggle("is-danger", isDanger);
+    }
+    if (rateEl) {
+      const mins = Math.max(1 / 60, state.speed.elapsedSec / 60);
+      const rate = state.speed.log.length ? (state.speed.log.length / mins).toFixed(1) : "0.0";
+      rateEl.textContent = `${rate}/p`;
+    }
+  }
+
+  function syncSpeedClock() {
+    if (state.speed.phase !== "active" || !state.speed.endsAt) return;
+    const now = Date.now();
+    const totalSec = state.speed.durationMin * 60;
+    state.speed.remainingSec = Math.max(0, Math.ceil((state.speed.endsAt - now) / 1000));
+    state.speed.elapsedSec = Math.min(totalSec, Math.max(1, Math.floor((now - state.speed.startedAt) / 1000)));
+    updateSpeedClockDom();
+    if (state.speed.remainingSec === 0) finishSpeedChallenge(true);
+  }
+
+  function startSpeedChallenge() {
+    const pool = getExamCandidatePool(state.exam.pool, state.exam.topics);
+    if (!pool.length) return;
+    stopExamTimer();
+    stopSpeedTimers();
+
+    const now = Date.now();
+    const durSec = state.speed.durationMin * 60;
+    state.speed.phase = "active";
+    state.speed.startedAt = now;
+    state.speed.endsAt = now + durSec * 1000;
+    state.speed.remainingSec = durSec;
+    state.speed.elapsedSec = 0;
+    state.speed.queue = shuffleArray(pool);
+    state.speed.log = [];
+    state.speed.rightCount = 0;
+    state.speed.streak = 0;
+    state.speed.maxStreak = 0;
+    state.speed.isNewRecord = false;
+    state.speed.reviewFilter = "wrong";
+    state.speed.scopeLabel = formatExamScopeLabel(state.exam.topics, state.exam.pool);
+
+    nextSpeedCard();
+    state.speed.timerId = setInterval(syncSpeedClock, 1000);
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function handleSpeedAnswer(letter) {
+    const cur = state.speed.current;
+    if (!cur || cur.choice !== null || state.speed.phase !== "active") return;
+    cur.choice = letter;
+    cur.isRight = letter === cur.correctLetter;
+
+    state.speed.log.push({ ...cur });
+    if (cur.isRight) {
+      state.speed.rightCount += 1;
+      state.speed.streak += 1;
+      if (state.speed.streak > state.speed.maxStreak) state.speed.maxStreak = state.speed.streak;
+      promoteMastery(cur.q.id);
+      playTone("ok");
+    } else {
+      state.speed.streak = 0;
+      state.mastery[cur.q.id] = -1;
+      playTone("wrong");
+    }
+    saveState();
+    renderSpeedActive();
+
+    if (state.speed.autoAdvance) {
+      const delay = cur.isRight ? 260 : 1050;
+      state.speed.advanceTimerId = setTimeout(() => {
+        if (state.speed.phase !== "active") return;
+        nextSpeedCard();
+        renderSpeedActive();
+      }, delay);
+    }
+  }
+
+  function advanceSpeedNow() {
+    if (state.speed.phase !== "active") return;
+    if (!state.speed.current || state.speed.current.choice === null) return;
+    nextSpeedCard();
+    renderSpeedActive();
+  }
+
+  function finishSpeedChallenge(autoTimeout = false) {
+    if (state.speed.phase !== "active") return;
+    if (!autoTimeout && !confirm(`Dừng thử thách sớm sau ${state.speed.log.length} câu và xem tổng kết?`)) return;
+    stopSpeedTimers();
+    const totalSec = state.speed.durationMin * 60;
+    if (state.speed.startedAt) {
+      state.speed.elapsedSec = autoTimeout
+        ? totalSec
+        : Math.min(totalSec, Math.max(1, Math.floor((Date.now() - state.speed.startedAt) / 1000)));
+    }
+    state.speed.phase = "finished";
+
+    const done = state.speed.log.length;
+    const right = state.speed.rightCount;
+    const pct = done ? Math.round((right / done) * 100) : 0;
+    const rate = Number((done / Math.max(1 / 60, state.speed.elapsedSec / 60)).toFixed(1));
+    const prevBest = state.speedHistory
+      .filter(h => h.durationMin === state.speed.durationMin)
+      .reduce((mx, h) => Math.max(mx, h.right || 0), 0);
+    state.speed.isNewRecord = right > 0 && right > prevBest;
+
+    if (done > 0) {
+      const d = new Date();
+      const dateStr = `${String(d.getDate()).padStart(2, "0")}/${String(d.getMonth() + 1).padStart(2, "0")} ${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+      state.speedHistory.unshift({
+        date: dateStr,
+        durationMin: state.speed.durationMin,
+        scope: state.speed.scopeLabel,
+        done,
+        right,
+        pct,
+        rate,
+        maxStreak: state.speed.maxStreak,
+        elapsedSec: state.speed.elapsedSec
+      });
+      state.speedHistory = state.speedHistory.slice(0, 10);
+      saveState();
+    }
+
+    playTone("win");
+    render();
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+
+  function renderSpeedActive() {
+    const cur = state.speed.current;
+    if (!cur) return;
+    const done = state.speed.log.length;
+    const right = state.speed.rightCount;
+    const pct = done ? Math.round((right / done) * 100) : 100;
+    const mins = Math.max(1 / 60, state.speed.elapsedSec / 60);
+    const rate = done ? (done / mins).toFixed(1) : "0.0";
+    const t = TOPIC_MAP.get(cur.q.topic);
+    const isWarn = state.speed.remainingSec <= 180 && state.speed.remainingSec > 60;
+    const isDanger = state.speed.remainingSec <= 60;
+
+    const optsHtml = ["A", "B", "C", "D"].map(letter => {
+      const cls = ["option-btn"];
+      let badge = "";
+      if (cur.choice !== null) {
+        if (letter === cur.correctLetter) { cls.push("is-correct"); badge = "Đúng"; }
+        else if (letter === cur.choice) { cls.push("is-wrong"); badge = "Sai"; }
+      }
+      return `
+        <button type="button" class="${cls.join(" ")}" data-speed-opt="${letter}" ${cur.choice !== null ? "disabled" : ""}>
+          <span class="option-letter">${letter}</span>
+          <span>${escapeHtml(cur.displayOpts[letter])}</span>
+          <span class="option-badge">${badge}</span>
+        </button>
+      `;
+    }).join("");
+
+    const feedbackHtml = cur.choice !== null
+      ? `
+        <div class="speed-feedback-bar ${cur.isRight ? "is-ok" : "is-err"}">
+          <span>${cur.isRight
+            ? `✓ Chính xác! ${cur.q.anchor ? `· ${escapeHtml(cur.q.anchor)}` : ""}`
+            : `✕ Sai — Đáp án đúng: ${cur.correctLetter}. ${escapeHtml(cur.displayOpts[cur.correctLetter])}`
+          }</span>
+          <button type="button" class="quiet-btn" id="btnSpeedNextNow">Câu tiếp →</button>
+        </div>
+      `
+      : "";
+
+    el.examStage.innerHTML = `
+      <div class="speed-stage">
+        <div class="speed-hud">
+          <div class="speed-clock${isWarn ? " is-warn" : ""}${isDanger ? " is-danger" : ""}" id="speedClockBox">
+            <span class="speed-clock-val" id="speedClockVal">${formatExamClock(state.speed.remainingSec)}</span>
+          </div>
+          <div class="speed-stat">
+            <strong>${done}</strong>
+            <span>Đã làm</span>
+          </div>
+          <div class="speed-stat">
+            <strong>${right} (${pct}%)</strong>
+            <span>Đúng</span>
+          </div>
+          <div class="speed-stat">
+            <strong>🔥 ${state.speed.streak}</strong>
+            <span>Chuỗi đúng</span>
+          </div>
+          <div class="speed-stat">
+            <strong id="speedRateVal">${rate}/p</strong>
+            <span>Tốc độ</span>
+          </div>
+          <button type="button" class="quiet-btn speed-stop-btn" id="btnSpeedStop">Dừng &amp; Chốt</button>
+        </div>
+
+        <article class="speed-card">
+          <div class="speed-card-head">
+            <span><span class="speed-q-num">Câu #${done + (cur.choice === null ? 1 : 0)}</span> · Mã #${cur.q.id} · CĐ ${cur.q.topic}: ${escapeHtml(t ? t.short : "")}</span>
+            <span>${escapeHtml(state.speed.scopeLabel)} · Phím 1–4</span>
+          </div>
+          <h2 class="speed-q-text">${escapeHtml(cur.q.q)}</h2>
+          <div class="options-list">${optsHtml}</div>
+          ${feedbackHtml}
+        </article>
+      </div>
+    `;
+
+    el.examStage.querySelectorAll("[data-speed-opt]").forEach(btn => {
+      btn.addEventListener("click", () => handleSpeedAnswer(btn.dataset.speedOpt));
+    });
+    const nextBtn = document.getElementById("btnSpeedNextNow");
+    if (nextBtn) nextBtn.addEventListener("click", advanceSpeedNow);
+    const stopBtn = document.getElementById("btnSpeedStop");
+    if (stopBtn) stopBtn.addEventListener("click", () => finishSpeedChallenge(false));
+  }
+
+  function renderSpeedFinished() {
+    const done = state.speed.log.length;
+    const right = state.speed.rightCount;
+    const wrongList = state.speed.log.filter(x => !x.isRight);
+    const pct = done ? Math.round((right / done) * 100) : 0;
+    const rate = done ? (done / Math.max(1 / 60, state.speed.elapsedSec / 60)).toFixed(1) : "0.0";
+    const rf = state.speed.reviewFilter;
+    const shown = rf === "wrong" ? wrongList : state.speed.log;
+
+    const reviewHtml = shown.length
+      ? shown.map((it, idx) => `
+          <div class="review-item ${it.isRight ? "is-right" : "is-wrong"}">
+            <div class="review-head">
+              <strong>#${it.q.id} · CĐ ${it.q.topic}</strong>
+              <span class="review-pill ${it.isRight ? "is-ok" : "is-err"}">${it.isRight ? "Đúng" : `Chọn ${it.choice} · Đúng ${it.correctLetter}`}</span>
+            </div>
+            <p class="review-q">${escapeHtml(it.q.q)}</p>
+            <p class="review-ans"><strong>Đáp án đúng (${it.correctLetter}):</strong> ${escapeHtml(it.displayOpts[it.correctLetter])}</p>
+            ${it.q.explain ? `<p class="review-exp">${escapeHtml(it.q.explain)}</p>` : ""}
+          </div>
+        `).join("")
+      : `<p class="exam-scope-meta" style="text-align:center;padding:12px 0;">${rf === "wrong" ? "🎉 Quá đỉnh! Bạn không làm sai câu nào!" : "Chưa có câu hỏi nào được trả lời."}</p>`;
+
+    el.examStage.innerHTML = `
+      <div class="exam-cover">
+        <div class="exam-cover-hero" style="text-align:center">
+          ${state.speed.isNewRecord ? `<div style="margin-bottom:8px"><span class="speed-record-pill">🏆 KỶ LỤC MỚI (${state.speed.durationMin} PHÚT)!</span></div>` : ""}
+          <h2>Tổng kết Thử thách ${state.speed.durationMin} phút</h2>
+          <p>Phạm vi: <strong>${escapeHtml(state.speed.scopeLabel)}</strong> · Thời gian làm: <strong>${formatDurationVi(state.speed.elapsedSec)}</strong></p>
+        </div>
+
+        <div class="speed-summary-grid">
+          <div class="speed-summary-tile">
+            <strong>${done}</strong>
+            <span>Tổng câu đã làm</span>
+          </div>
+          <div class="speed-summary-tile">
+            <strong>${right} (${pct}%)</strong>
+            <span>Câu trả lời đúng</span>
+          </div>
+          <div class="speed-summary-tile">
+            <strong>${rate}</strong>
+            <span>Câu / phút</span>
+          </div>
+          <div class="speed-summary-tile">
+            <strong>🔥 ${state.speed.maxStreak}</strong>
+            <span>Chuỗi đúng dài nhất</span>
+          </div>
+        </div>
+
+        <div class="exam-cover-cta" style="gap:10px;flex-wrap:wrap">
+          <button type="button" class="primary-btn" id="btnSpeedRestart">⚡ Thử thách lại ${state.speed.durationMin} phút</button>
+          <button type="button" class="quiet-btn" id="btnSpeedBackCover">Đổi cấu hình / Thi 50 câu</button>
+        </div>
+
+        <div class="exam-history">
+          <div class="exam-scope-head">
+            <h3>Xem lại bài làm</h3>
+            <div class="exam-scope-presets">
+              <button type="button" class="exam-preset-btn${rf === "wrong" ? " is-active" : ""}" data-speed-rf="wrong">Câu sai (${wrongList.length})</button>
+              <button type="button" class="exam-preset-btn${rf === "all" ? " is-active" : ""}" data-speed-rf="all">Tất cả (${done})</button>
+            </div>
+          </div>
+          <div class="review-list">${reviewHtml}</div>
+        </div>
+      </div>
+    `;
+
+    const btnRe = document.getElementById("btnSpeedRestart");
+    if (btnRe) btnRe.addEventListener("click", startSpeedChallenge);
+    const btnBack = document.getElementById("btnSpeedBackCover");
+    if (btnBack) btnBack.addEventListener("click", () => { state.speed.phase = "idle"; render(); });
+    el.examStage.querySelectorAll("[data-speed-rf]").forEach(b => {
+      b.addEventListener("click", () => { state.speed.reviewFilter = b.dataset.speedRf; renderSpeedFinished(); });
+    });
+  }
+
   function renderExam() {
-    if (state.exam.phase === "idle") renderExamCover();
+    if (state.speed.phase === "active") renderSpeedActive();
+    else if (state.speed.phase === "finished") renderSpeedFinished();
     else if (state.exam.phase === "active") renderExamActive();
-    else renderExamFinished();
+    else if (state.exam.phase === "finished") renderExamFinished();
+    else renderExamCover();
   }
 
   function renderExamCover() {
+    const isSpeed = state.exam.examType === "speed";
     const selectedSet = new Set(state.exam.topics);
     const poolBaseList = state.exam.pool === "base" ? ALL_QUESTIONS.filter(q => !q.isNew) : ALL_QUESTIONS;
     const candidatePool = poolBaseList.filter(q => selectedSet.has(q.topic));
@@ -1612,6 +1979,24 @@
       const active = selectedSet.has(t.id);
       return `<button type="button" class="exam-topic-chip${active ? " is-selected" : ""}" data-exam-topic="${t.id}" title="CĐ ${t.id}: ${escapeHtml(t.name)}">CĐ ${t.id}: ${escapeHtml(t.short)} (${cnt})</button>`;
     }).join("");
+
+    const bestSpeed = state.speedHistory
+      .filter(h => h.durationMin === state.speed.durationMin)
+      .reduce((best, h) => (!best || h.right > best.right ? h : best), null);
+
+    const speedHistHtml = state.speedHistory.length
+      ? `
+        <div class="exam-history">
+          <h3>Lịch sử Thử thách tốc độ gần đây</h3>
+          ${state.speedHistory.map((h, i) => `
+            <div class="history-row">
+              <span>Lần ${state.speedHistory.length - i} · ${h.durationMin}p · ${escapeHtml(h.scope || "")} · ${escapeHtml(h.date)}</span>
+              <span class="history-score ${h.pct >= 70 ? "is-pass" : "is-fail"}">${h.done} câu (đúng ${h.right} · ${h.pct}% · ${h.rate}/p)</span>
+            </div>
+          `).join("")}
+        </div>
+      `
+      : "";
 
     const histHtml = state.examHistory.length
       ? `
@@ -1629,23 +2014,56 @@
 
     el.examStage.innerHTML = `
       <div class="exam-cover">
-        <div class="paper-masthead">
-          <div class="masthead-col">
-            <span class="masthead-org">Bảo Trì Hệ Thống</span>
-            <span class="masthead-title">Windows Server &amp; Active Directory</span>
-            <span class="masthead-sub">${examTargetCount} câu trắc nghiệm · Thang điểm 10</span>
-          </div>
-          <div class="masthead-col">
-            <span class="masthead-title">Đề thi thử kết thúc học phần</span>
-            <span class="masthead-sub">Thời gian: 60 phút · Không sử dụng tài liệu</span>
-            <span class="exam-code-box">MÃ ĐỀ: NGẪU NHIÊN</span>
-          </div>
+        <div class="exam-radio-row">
+          <label class="exam-radio-card${!isSpeed ? " is-selected" : ""}">
+            <input type="radio" name="examType" value="mock" ${!isSpeed ? "checked" : ""} />
+            <span>
+              <strong>📝 Thi thử 50 câu (60 phút)</strong>
+              <span>Đề giấy đóng sách, nộp bài xong mới chấm điểm.</span>
+            </span>
+          </label>
+          <label class="exam-radio-card${isSpeed ? " is-selected" : ""}">
+            <input type="radio" name="examType" value="speed" ${isSpeed ? "checked" : ""} />
+            <span>
+              <strong>⚡ Thử thách tốc độ (${state.speed.durationMin} phút)</strong>
+              <span>Xem trong ${state.speed.durationMin} phút làm được tối đa bao nhiêu câu!</span>
+            </span>
+          </label>
         </div>
 
-        <div class="exam-cover-hero">
-          <h2>Thi thử ${examTargetCount} câu trong 60 phút</h2>
-          <p>Ẩn toàn bộ gợi ý, mẹo nhớ và tra cứu giống đề thi giấy thật. Tự lưu tiến độ bài làm ngay cả khi bạn khóa màn hình điện thoại.</p>
-        </div>
+        ${isSpeed ? `
+          <div class="exam-cover-hero">
+            <h2>⚡ Thử thách tốc độ ${state.speed.durationMin} phút</h2>
+            <p>Bốc câu liên tục không giới hạn, đảo thứ tự đáp án mỗi câu, chấm ngay và tính tốc độ câu/phút.${bestSpeed ? ` <strong>Kỷ lục ${state.speed.durationMin}p hiện tại: ${bestSpeed.done} câu (đúng ${bestSpeed.right} · ${bestSpeed.rate} câu/p).</strong>` : ""}</p>
+          </div>
+
+          <div class="exam-scope-box">
+            <div class="exam-scope-head">
+              <span class="exam-scope-title">Thời gian thử thách</span>
+              <div class="exam-scope-presets">
+                ${[5, 10, 20, 30].map(m => `<button type="button" class="exam-preset-btn${state.speed.durationMin === m ? " is-active" : ""}" data-speed-min="${m}">${m} phút</button>`).join("")}
+              </div>
+            </div>
+          </div>
+        ` : `
+          <div class="paper-masthead">
+            <div class="masthead-col">
+              <span class="masthead-org">Bảo Trì Hệ Thống</span>
+              <span class="masthead-title">Windows Server &amp; Active Directory</span>
+              <span class="masthead-sub">${examTargetCount} câu trắc nghiệm · Thang điểm 10</span>
+            </div>
+            <div class="masthead-col">
+              <span class="masthead-title">Đề thi thử kết thúc học phần</span>
+              <span class="masthead-sub">Thời gian: 60 phút · Không sử dụng tài liệu</span>
+              <span class="exam-code-box">MÃ ĐỀ: NGẪU NHIÊN</span>
+            </div>
+          </div>
+
+          <div class="exam-cover-hero">
+            <h2>Thi thử ${examTargetCount} câu trong 60 phút</h2>
+            <p>Ẩn toàn bộ gợi ý, mẹo nhớ và tra cứu giống đề thi giấy thật. Tự lưu tiến độ bài làm ngay cả khi bạn khóa màn hình điện thoại.</p>
+          </div>
+        `}
 
         <div class="exam-radio-row">
           <label class="exam-radio-card${state.exam.pool === "base" ? " is-selected" : ""}">
@@ -1666,7 +2084,7 @@
 
         <div class="exam-scope-box">
           <div class="exam-scope-head">
-            <span class="exam-scope-title">Chọn chương thi thử (${selectedSet.size}/${TOPICS.length} chương)</span>
+            <span class="exam-scope-title">Chọn phạm vi chương (${selectedSet.size}/${TOPICS.length} chương)</span>
             <div class="exam-scope-presets">
               <button type="button" class="exam-preset-btn${isFirst5 ? " is-active" : ""}" data-exam-preset="first5">5 chương đầu (1–5)</button>
               <button type="button" class="exam-preset-btn${isLast5 ? " is-active" : ""}" data-exam-preset="last5">5 chương sau (6–10)</button>
@@ -1676,27 +2094,36 @@
           <div class="exam-topic-chips">${topicChipsHtml}</div>
           <div class="exam-scope-meta">${
             candidatePool.length
-              ? `Đề thi sẽ bốc <strong>${examTargetCount} câu</strong> từ <strong>${candidatePool.length} câu</strong> trong các chương đã chọn.`
-              : `<strong style="color:var(--color-err)">Hãy chọn ít nhất 1 chương để bắt đầu thi thử.</strong>`
+              ? (isSpeed
+                  ? `Ngân hàng thử thách: <strong>${candidatePool.length} câu</strong> (làm hết vòng tự trộn vòng mới nối tiếp không gián đoạn).`
+                  : `Đề thi sẽ bốc <strong>${examTargetCount} câu</strong> từ <strong>${candidatePool.length} câu</strong> trong các chương đã chọn.`)
+              : `<strong style="color:var(--color-err)">Hãy chọn ít nhất 1 chương để bắt đầu.</strong>`
           }</div>
         </div>
 
-        <div class="exam-radio-row">
-          <label class="exam-radio-card${state.exam.sampling === "stratified" ? " is-selected" : ""}">
-            <input type="radio" name="examSampling" value="stratified" ${state.exam.sampling === "stratified" ? "checked" : ""} />
-            <span>
-              <strong>Phân bổ đều các chương đã chọn</strong>
-              <span>Bốc theo tỷ lệ số câu của ${selectedSet.size || 0} chương đang chọn.</span>
-            </span>
+        ${isSpeed ? `
+          <label class="exam-check-line">
+            <input type="checkbox" id="chkSpeedAutoAdvance" ${state.speed.autoAdvance ? "checked" : ""} />
+            <span>Tự động nhảy sang câu mới ngay sau khi chọn (đúng 0.25s · sai 1s để liếc đáp án)</span>
           </label>
-          <label class="exam-radio-card${state.exam.sampling === "pure" ? " is-selected" : ""}">
-            <input type="radio" name="examSampling" value="pure" ${state.exam.sampling === "pure" ? "checked" : ""} />
-            <span>
-              <strong>Ngẫu nhiên hoàn toàn</strong>
-              <span>Bốc bất kỳ ${examTargetCount}/${candidatePool.length} câu không ràng buộc tỷ lệ.</span>
-            </span>
-          </label>
-        </div>
+        ` : `
+          <div class="exam-radio-row">
+            <label class="exam-radio-card${state.exam.sampling === "stratified" ? " is-selected" : ""}">
+              <input type="radio" name="examSampling" value="stratified" ${state.exam.sampling === "stratified" ? "checked" : ""} />
+              <span>
+                <strong>Phân bổ đều các chương đã chọn</strong>
+                <span>Bốc theo tỷ lệ số câu của ${selectedSet.size || 0} chương đang chọn.</span>
+              </span>
+            </label>
+            <label class="exam-radio-card${state.exam.sampling === "pure" ? " is-selected" : ""}">
+              <input type="radio" name="examSampling" value="pure" ${state.exam.sampling === "pure" ? "checked" : ""} />
+              <span>
+                <strong>Ngẫu nhiên hoàn toàn</strong>
+                <span>Bốc bất kỳ ${examTargetCount}/${candidatePool.length} câu không ràng buộc tỷ lệ.</span>
+              </span>
+            </label>
+          </div>
+        `}
 
         <label class="exam-check-line">
           <input type="checkbox" id="chkExamShuffleOpts" ${state.exam.shuffleOpts ? "checked" : ""} />
@@ -1704,13 +2131,25 @@
         </label>
 
         <div class="exam-cover-cta">
-          <button type="button" class="primary-btn" id="btnStartExam" ${candidatePool.length ? "" : "disabled"}>Bắt đầu làm bài ${examTargetCount} câu (60:00)</button>
+          ${isSpeed
+            ? `<button type="button" class="primary-btn" id="btnStartSpeed" ${candidatePool.length ? "" : "disabled"}>⚡ Bắt đầu Thử thách ${state.speed.durationMin}:00</button>`
+            : `<button type="button" class="primary-btn" id="btnStartExam" ${candidatePool.length ? "" : "disabled"}>Bắt đầu làm bài ${examTargetCount} câu (60:00)</button>`
+          }
         </div>
 
-        ${histHtml}
+        ${isSpeed ? speedHistHtml : histHtml}
       </div>
     `;
 
+    el.examStage.querySelectorAll('input[name="examType"]').forEach(r => {
+      r.addEventListener("change", () => { state.exam.examType = r.value; renderExamCover(); });
+    });
+    el.examStage.querySelectorAll("[data-speed-min]").forEach(b => {
+      b.addEventListener("click", () => {
+        state.speed.durationMin = Number(b.dataset.speedMin);
+        renderExamCover();
+      });
+    });
     el.examStage.querySelectorAll('input[name="examPool"]').forEach(r => {
       r.addEventListener("change", () => { state.exam.pool = r.value; renderExamCover(); });
     });
@@ -1736,10 +2175,14 @@
     el.examStage.querySelectorAll('input[name="examSampling"]').forEach(r => {
       r.addEventListener("change", () => { state.exam.sampling = r.value; renderExamCover(); });
     });
+    const chkAuto = document.getElementById("chkSpeedAutoAdvance");
+    if (chkAuto) chkAuto.addEventListener("change", () => { state.speed.autoAdvance = chkAuto.checked; });
     const chk = document.getElementById("chkExamShuffleOpts");
     if (chk) chk.addEventListener("change", () => { state.exam.shuffleOpts = chk.checked; });
     const btn = document.getElementById("btnStartExam");
     if (btn) btn.addEventListener("click", startNewExam);
+    const btnSpd = document.getElementById("btnStartSpeed");
+    if (btnSpd) btnSpd.addEventListener("click", startSpeedChallenge);
   }
 
   function renderPaperQuestionBlock(it, idx, showPageBreaks) {
@@ -2337,6 +2780,11 @@
   el.modeTabs.forEach(tab => {
     tab.addEventListener("click", () => {
       const next = tab.dataset.mode;
+      if (state.mode === "exam" && state.speed.phase === "active" && next !== "exam") {
+        if (!confirm("Bạn đang trong Thử thách tốc độ! Rời tab sẽ dừng phiên hiện tại?")) return;
+        stopSpeedTimers();
+        state.speed.phase = "idle";
+      }
       if (state.mode === "exam" && state.exam.phase === "active" && next !== "exam") {
         if (!confirm("Bạn đang trong phòng thi đóng sách! Rời tab sẽ hủy bài thi chưa nộp?")) return;
         stopExamTimer();
@@ -2497,6 +2945,12 @@
       if (pickMap[key] && entry.choice === null) { e.preventDefault(); handleSprintAnswer(entry, pickMap[key]); }
       else if (e.key === "ArrowRight" || (e.key === "Enter" && entry.choice !== null)) { e.preventDefault(); stepSprint(1); }
       else if (e.key === "ArrowLeft") { e.preventDefault(); stepSprint(-1); }
+    } else if (state.mode === "exam" && state.speed.phase === "active") {
+      const cur = state.speed.current;
+      if (!cur) return;
+      const pickMap = { "1": "A", "2": "B", "3": "C", "4": "D", a: "A", b: "B", c: "C", d: "D" };
+      if (pickMap[key] && cur.choice === null) { e.preventDefault(); handleSpeedAnswer(pickMap[key]); }
+      else if ((e.key === "Enter" || e.code === "Space" || e.key === "ArrowRight") && cur.choice !== null) { e.preventDefault(); advanceSpeedNow(); }
     } else if (state.mode === "memory" && state.memorySub === "flashcard") {
       const deck = getFilteredQuestions();
       const item = deck[state.flashIdx];
@@ -2515,13 +2969,15 @@
   // Mobile lock-screen / reload resilience
   document.addEventListener("visibilitychange", () => {
     if (!document.hidden && state.exam.phase === "active") syncExamClock();
+    if (!document.hidden && state.speed.phase === "active") syncSpeedClock();
   });
   window.addEventListener("focus", () => {
     if (state.exam.phase === "active") syncExamClock();
+    if (state.speed.phase === "active") syncSpeedClock();
   });
   window.addEventListener("beforeunload", e => {
-    if (state.exam.phase === "active") {
-      saveActiveExam();
+    if (state.exam.phase === "active" || state.speed.phase === "active") {
+      if (state.exam.phase === "active") saveActiveExam();
       e.preventDefault();
       e.returnValue = "";
     }
@@ -2545,6 +3001,7 @@
         starredTs: { ...state.starredTs },
         streak: state.streak,
         examHistory: state.examHistory.slice(0, 10),
+        speedHistory: state.speedHistory.slice(0, 10),
         lastSavedAt: state.lastSavedAt
       };
     },
