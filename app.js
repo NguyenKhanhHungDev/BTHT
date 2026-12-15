@@ -1449,9 +1449,24 @@
     }
   }
 
+  const FOCUS_50_IDS = [
+    21, 22, 25, 27, 32,
+    36, 43, 48, 51, 52,
+    66, 70, 73, 75, 77,
+    84, 86, 89, 104, 293,
+    109, 110, 115, 122, 124,
+    132, 140, 152, 153, 304,
+    157, 166, 168, 172, 174,
+    184, 191, 192, 195, 198,
+    207, 209, 218, 223, 226,
+    235, 238, 239, 242, 245
+  ];
+  const FOCUS_50_SET = new Set(FOCUS_50_IDS);
+
   function getExamCandidatePool(poolMode, topicIds) {
     const allowed = new Set(Array.isArray(topicIds) && topicIds.length ? topicIds : TOPICS.map(t => t.id));
     return ALL_QUESTIONS.filter(q => {
+      if (poolMode === "focus50" && !FOCUS_50_SET.has(q.id)) return false;
       if (poolMode === "base" && q.isNew) return false;
       return allowed.has(q.topic);
     });
@@ -1459,7 +1474,7 @@
 
   function formatExamScopeLabel(topicIds, poolMode) {
     const ids = [...new Set(topicIds)].sort((a, b) => a - b);
-    const poolTag = poolMode === "base" ? "250 gốc" : "375 câu";
+    const poolTag = poolMode === "focus50" ? "Đề Trọng tâm 50" : (poolMode === "base" ? "250 gốc" : "375 câu");
     if (!ids.length || ids.length === TOPICS.length) return `10 chương · ${poolTag}`;
     if (ids.length === 5 && ids[0] === 1 && ids[4] === 5) return `5 chương đầu (CĐ 1–5) · ${poolTag}`;
     if (ids.length === 5 && ids[0] === 6 && ids[4] === 10) return `5 chương sau (CĐ 6–10) · ${poolTag}`;
@@ -1966,7 +1981,9 @@
   function renderExamCover() {
     const isSpeed = state.exam.examType === "speed";
     const selectedSet = new Set(state.exam.topics);
-    const poolBaseList = state.exam.pool === "base" ? ALL_QUESTIONS.filter(q => !q.isNew) : ALL_QUESTIONS;
+    const poolBaseList = state.exam.pool === "focus50"
+      ? ALL_QUESTIONS.filter(q => FOCUS_50_SET.has(q.id))
+      : (state.exam.pool === "base" ? ALL_QUESTIONS.filter(q => !q.isNew) : ALL_QUESTIONS);
     const candidatePool = poolBaseList.filter(q => selectedSet.has(q.topic));
     const examTargetCount = Math.min(EXAM_TOTAL_QS, candidatePool.length);
     const allIds = TOPICS.map(t => t.id);
@@ -2066,6 +2083,13 @@
         `}
 
         <div class="exam-radio-row">
+          <label class="exam-radio-card${state.exam.pool === "focus50" ? " is-selected" : ""}" style="grid-column:1 / -1">
+            <input type="radio" name="examPool" value="focus50" ${state.exam.pool === "focus50" ? "checked" : ""} />
+            <span>
+              <strong>🎯 Đề 50 câu Trọng tâm (5 câu đinh / mỗi chương)</strong>
+              <span>Tuyển chọn đúng 50 câu xác suất ra thi cao nhất trải đều cả 10 chương (từ slide gốc &amp; bẫy hay gặp).</span>
+            </span>
+          </label>
           <label class="exam-radio-card${state.exam.pool === "base" ? " is-selected" : ""}">
             <input type="radio" name="examPool" value="base" ${state.exam.pool === "base" ? "checked" : ""} />
             <span>
