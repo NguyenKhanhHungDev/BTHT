@@ -1463,10 +1463,23 @@
   ];
   const FOCUS_50_SET = new Set(FOCUS_50_IDS);
 
+  const TRAP_50_IDS = [
+    21, 262, 27, 28, 34, 260,
+    48, 53, 265, 268, 272, 274,
+    66, 70, 73, 74, 75, 77, 280, 281,
+    86, 89, 101, 293, 294, 295,
+    110, 115, 122, 123,
+    140, 152, 301, 302, 305, 307, 308, 309,
+    320, 323, 335, 337, 339, 341,
+    352, 359, 363, 364, 353, 242
+  ];
+  const TRAP_50_SET = new Set(TRAP_50_IDS);
+
   function getExamCandidatePool(poolMode, topicIds) {
     const allowed = new Set(Array.isArray(topicIds) && topicIds.length ? topicIds : TOPICS.map(t => t.id));
     return ALL_QUESTIONS.filter(q => {
       if (poolMode === "focus50" && !FOCUS_50_SET.has(q.id)) return false;
+      if (poolMode === "trap50" && !TRAP_50_SET.has(q.id)) return false;
       if (poolMode === "base" && q.isNew) return false;
       return allowed.has(q.topic);
     });
@@ -1474,7 +1487,9 @@
 
   function formatExamScopeLabel(topicIds, poolMode) {
     const ids = [...new Set(topicIds)].sort((a, b) => a - b);
-    const poolTag = poolMode === "focus50" ? "Đề Trọng tâm 50" : (poolMode === "base" ? "250 gốc" : "375 câu");
+    const poolTag = poolMode === "focus50"
+      ? "Đề Trọng tâm 50"
+      : (poolMode === "trap50" ? "Đề Bẫy 50" : (poolMode === "base" ? "250 gốc" : "375 câu"));
     if (!ids.length || ids.length === TOPICS.length) return `10 chương · ${poolTag}`;
     if (ids.length === 5 && ids[0] === 1 && ids[4] === 5) return `5 chương đầu (CĐ 1–5) · ${poolTag}`;
     if (ids.length === 5 && ids[0] === 6 && ids[4] === 10) return `5 chương sau (CĐ 6–10) · ${poolTag}`;
@@ -1983,7 +1998,9 @@
     const selectedSet = new Set(state.exam.topics);
     const poolBaseList = state.exam.pool === "focus50"
       ? ALL_QUESTIONS.filter(q => FOCUS_50_SET.has(q.id))
-      : (state.exam.pool === "base" ? ALL_QUESTIONS.filter(q => !q.isNew) : ALL_QUESTIONS);
+      : (state.exam.pool === "trap50"
+          ? ALL_QUESTIONS.filter(q => TRAP_50_SET.has(q.id))
+          : (state.exam.pool === "base" ? ALL_QUESTIONS.filter(q => !q.isNew) : ALL_QUESTIONS));
     const candidatePool = poolBaseList.filter(q => selectedSet.has(q.topic));
     const examTargetCount = Math.min(EXAM_TOTAL_QS, candidatePool.length);
     const allIds = TOPICS.map(t => t.id);
@@ -2083,11 +2100,18 @@
         `}
 
         <div class="exam-radio-row">
-          <label class="exam-radio-card${state.exam.pool === "focus50" ? " is-selected" : ""}" style="grid-column:1 / -1">
+          <label class="exam-radio-card${state.exam.pool === "focus50" ? " is-selected" : ""}">
             <input type="radio" name="examPool" value="focus50" ${state.exam.pool === "focus50" ? "checked" : ""} />
             <span>
-              <strong>🎯 Đề 50 câu Trọng tâm (5 câu đinh / mỗi chương)</strong>
-              <span>Tuyển chọn đúng 50 câu xác suất ra thi cao nhất trải đều cả 10 chương (từ slide gốc &amp; bẫy hay gặp).</span>
+              <strong>🎯 Đề 50 câu Trọng tâm</strong>
+              <span>5 câu đinh xác suất ra thi cao nhất / mỗi chương (10 CĐ).</span>
+            </span>
+          </label>
+          <label class="exam-radio-card${state.exam.pool === "trap50" ? " is-selected" : ""}">
+            <input type="radio" name="examPool" value="trap50" ${state.exam.pool === "trap50" ? "checked" : ""} />
+            <span>
+              <strong>⚠️ Đề 50 câu Bẫy dễ nhầm</strong>
+              <span>Lọc từ 375 câu những câu hay đánh lừa, dễ mất điểm oan nhất.</span>
             </span>
           </label>
           <label class="exam-radio-card${state.exam.pool === "base" ? " is-selected" : ""}">

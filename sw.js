@@ -1,4 +1,4 @@
-const CACHE_NAME = "btht-ad250-v13";
+const CACHE_NAME = "btht-ad250-v14";
 const ASSETS = [
   "./",
   "./index.html",
