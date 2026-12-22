@@ -6,7 +6,7 @@
   const GIST_FILENAME = "btht-ad250-progress.json";
   const GIST_DESC = "BTHT Ôn Tập Windows Server & AD — Tiến độ đồng bộ tự động (Secret)";
   function getTotalQs() {
-    return (window.STUDY_QUESTIONS && window.STUDY_QUESTIONS.length) || 375;
+    return (window.STUDY_QUESTIONS && window.STUDY_QUESTIONS.length) || 500;
   }
 
   const el = {
