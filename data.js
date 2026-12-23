@@ -1,4 +1,4 @@
-// Verified 500 Windows Server & AD questions (250 gốc + 61 Bảo mật P1 + 64 Ảnh P2 + 125 Thực hành P3)
+// Verified 540 Windows Server & AD questions (250 gốc + 61 Bảo mật P1 + 64 Ảnh P2 + 165 Thực hành P3)
 window.STUDY_TOPICS = [
   {
     "id": 1,
@@ -96,8 +96,8 @@ window.STUDY_TOPICS = [
     "range": "204–230",
     "accent": "ochre",
     "summary": "Xóa OU: bật Advanced Features → tab Object tắt Protect · Home Folder (%username%, homeDirectory) & Roaming Profile (profilePath) · Delegate Control · RSAT.",
-    "newCount": 16,
-    "totalCount": 43
+    "newCount": 36,
+    "totalCount": 63
   },
   {
     "id": 10,
@@ -107,8 +107,8 @@ window.STUDY_TOPICS = [
     "range": "231–250",
     "accent": "slate",
     "summary": "gpmc.msc · GPO lưu tại SYSVOL\\...\\Policies\\<GUID> (Registry.pol) · Block Inheritance (!) bị Enforced đè · Link Order & Precedence số càng NHỎ ưu tiên càng CAO.",
-    "newCount": 12,
-    "totalCount": 32
+    "newCount": 32,
+    "totalCount": 52
   }
 ];
 
@@ -9612,5 +9612,845 @@ window.STUDY_QUESTIONS = [
     "batch": "p3",
     "origId": 125,
     "sourceTag": "Mới thêm · Thực hành P3 #125"
+  },
+  {
+    "id": 501,
+    "topic": 9,
+    "q": "Trong 3 loại Group Scope của Active Directory, nhóm phạm vi Global Group có đặc điểm gì về thành viên và phạm vi được cấp quyền?",
+    "hl": "Global Group",
+    "cue": "Global Group chứa ai & cấp quyền ở đâu?",
+    "anchor": "Chứa tài khoản/Global group CÙNG domain · Cấp quyền ở MỌI domain tin cậy",
+    "opts": {
+      "A": "Chứa tài khoản và Global Group trong cùng domain; có thể được cấp quyền ở bất kỳ domain nào có trust trong forest",
+      "B": "Chứa tài khoản từ mọi domain; chỉ cấp quyền được trong chính domain của nó",
+      "C": "Chỉ dùng trên máy Workgroup, không dùng được trên Domain",
+      "D": "Không thể chứa Domain User, chỉ chứa máy tính"
+    },
+    "ans": "A",
+    "explain": "Trong mô hình phân quyền AD: Global Group gom người dùng cùng vai trò/phòng ban trong CÙNG domain (VD: NhanSu, KeToan), và có thể được lồng vào Domain Local Group để cấp quyền ở mọi domain tin cậy.",
+    "tip": "Global = gom người CÙNG domain → đem đi cấp quyền ở MỌI domain!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 126,
+    "sourceTag": "Mới thêm · Thực hành P3 #126"
+  },
+  {
+    "id": 502,
+    "topic": 9,
+    "q": "Nhóm phạm vi Domain Local Group trong Active Directory được thiết kế chủ yếu cho mục đích nào?",
+    "hl": "Domain Local Group",
+    "cue": "Mục đích chính của Domain Local Group trong AD",
+    "anchor": "Đại diện tài nguyên & gán quyền (NTFS/Share) trong CHÍNH domain của nó",
+    "opts": {
+      "A": "Gán trực tiếp quyền truy cập lên tài nguyên nằm trong CHÍNH domain của nó (có thể chứa thành viên từ mọi domain tin cậy)",
+      "B": "Thay thế hoàn toàn tài khoản Administrator cục bộ trên mọi máy trạm",
+      "C": "Nhân bản danh sách thành viên lên Global Catalog toàn Forest",
+      "D": "Chỉ chứa các tài khoản cục bộ trong file SAM"
+    },
+    "ans": "A",
+    "explain": "Theo nguyên tắc A-G-DL-P: Domain Local Group đại diện cho tài nguyên (VD: DL_Data_Modify) nằm trong CHÍNH domain đó, nhận thành viên (user/Global/Universal group) từ mọi domain tin cậy.",
+    "tip": "Domain Local = nhận từ MỌI domain → chỉ gán quyền cho tài nguyên TRONG domain mình!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 127,
+    "sourceTag": "Mới thêm · Thực hành P3 #127"
+  },
+  {
+    "id": 503,
+    "topic": 9,
+    "q": "Điểm đặc biệt của Universal Group liên quan đến Global Catalog (GC) là gì?",
+    "hl": "Universal Group",
+    "cue": "Đặc điểm Universal Group liên quan tới Global Catalog",
+    "anchor": "Danh sách thành viên được lưu & nhân bản trong Global Catalog toàn Forest",
+    "opts": {
+      "A": "Danh sách thành viên của Universal Group được lưu và nhân bản trong Global Catalog trên toàn Forest",
+      "B": "Universal Group không cần đến Global Catalog khi đăng nhập",
+      "C": "Universal Group chỉ chứa được tài khoản cục bộ",
+      "D": "Universal Group không thể dùng để phân quyền"
+    },
+    "ans": "A",
+    "explain": "Universal Group có thể chứa thành viên từ mọi domain trong Forest và cấp quyền trên toàn Forest. Vì danh sách thành viên được lưu trong Global Catalog nên không nên thay đổi thành viên quá thường xuyên để tránh tốn băng thông nhân bản GC.",
+    "tip": "Universal Group = thành viên nhân bản toàn Forest qua Global Catalog (GC)!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 128,
+    "sourceTag": "Mới thêm · Thực hành P3 #128"
+  },
+  {
+    "id": 504,
+    "topic": 9,
+    "q": "Lệnh gõ trong hộp thoại Run để mở nhanh công cụ Active Directory Users and Computers (ADUC) là gì?",
+    "hl": "mở nhanh công cụ Active Directory Users and Computers",
+    "cue": "Lệnh Run mở nhanh ADUC",
+    "anchor": "dsa.msc",
+    "opts": {
+      "A": "lusrmgr.msc",
+      "B": "dsa.msc",
+      "C": "gpmc.msc",
+      "D": "secpol.msc"
+    },
+    "ans": "B",
+    "explain": "Cặp lệnh cực dễ nhầm: lusrmgr.msc mở Local Users and Groups (máy cục bộ), còn dsa.msc (Directory Service Administration) mở Active Directory Users and Computers (ADUC) trên Domain.",
+    "tip": "Local User = lusrmgr.msc · Domain User (ADUC) = dsa.msc!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 129,
+    "sourceTag": "Mới thêm · Thực hành P3 #129"
+  },
+  {
+    "id": 505,
+    "topic": 9,
+    "q": "Tính năng 'Saved Queries' trong ADUC dùng để làm gì?",
+    "hl": "Saved Queries",
+    "cue": "Công dụng của 'Saved Queries' trong ADUC",
+    "anchor": "Lưu các bộ lọc truy vấn LDAP tái sử dụng (VD tìm nhanh user bị disabled / sắp hết hạn)",
+    "opts": {
+      "A": "Sao lưu toàn bộ tệp NTDS.dit ra ổ đĩa ngoài",
+      "B": "Tạo và lưu các bộ lọc truy vấn tìm kiếm đối tượng AD để dùng lại nhiều lần (VD: tìm mọi user đang bị disable)",
+      "C": "Ghi lại lịch sử mật khẩu cũ của user",
+      "D": "Cấu hình đường dẫn Roaming Profile tự động"
+    },
+    "ans": "B",
+    "explain": "Saved Queries trong ADUC giúp admin tạo các câu truy vấn LDAP (như tất cả tài khoản đang Disabled, tài khoản không đổi mật khẩu 90 ngày...) và lưu lại để bấm xem nhanh bất cứ lúc nào.",
+    "tip": "Saved Queries = bộ lọc tìm kiếm nhanh đối tượng AD dùng lại được nhiều lần.",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 130,
+    "sourceTag": "Mới thêm · Thực hành P3 #130"
+  },
+  {
+    "id": 506,
+    "topic": 9,
+    "q": "Khi tạo mới một tài khoản Domain User trong ADUC, tài khoản đó mặc định được gán vào nhóm chính (Primary Group) nào?",
+    "hl": "Primary Group",
+    "cue": "Domain User mới tạo mặc định thuộc nhóm chính nào?",
+    "anchor": "Domain Users",
+    "opts": {
+      "A": "Users (cục bộ)",
+      "B": "Domain Users",
+      "C": "Domain Admins",
+      "D": "Domain Guests"
+    },
+    "ans": "B",
+    "explain": "Local user mới mặc định vào nhóm Users, còn mọi Domain User mới tạo trong AD mặc định thuộc nhóm Domain Users (là Primary Group).",
+    "tip": "Local user → Users · Domain user → Domain Users!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 131,
+    "sourceTag": "Mới thêm · Thực hành P3 #131"
+  },
+  {
+    "id": 507,
+    "topic": 9,
+    "q": "Khi một máy trạm mới gia nhập Domain theo cách thông thường (không tạo trước tài khoản máy trong OU riêng), đối tượng Computer của máy đó mặc định xuất hiện ở đâu trong ADUC?",
+    "hl": "mặc định xuất hiện ở đâu",
+    "cue": "Máy mới join Domain mặc định nằm ở đâu trong ADUC?",
+    "anchor": "Container mặc định 'Computers'",
+    "opts": {
+      "A": "OU Domain Controllers",
+      "B": "Container mặc định Computers",
+      "C": "Container mặc định Users",
+      "D": "Container Builtin"
+    },
+    "ans": "B",
+    "explain": "Mặc định mọi máy trạm/member server mới join domain sẽ được AD đặt vào container 'Computers'. Vì container này không link GPO được, admin thường phải chuyển máy sang OU phù hợp (hoặc đổi nơi mặc định bằng redircmp).",
+    "tip": "Máy mới join Domain mặc định rơi vào container 'Computers' (chưa gắn GPO được!).",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 132,
+    "sourceTag": "Mới thêm · Thực hành P3 #132"
+  },
+  {
+    "id": 508,
+    "topic": 9,
+    "q": "Lệnh CMD nào trên Domain Controller đổi vị trí lưu mặc định của các máy tính mới join domain từ container 'Computers' sang một OU tự tạo (VD OU=MayTram)?",
+    "hl": "đổi vị trí lưu mặc định của các máy tính mới join domain",
+    "cue": "CMD đổi nơi chứa mặc định cho máy mới join domain sang 1 OU",
+    "anchor": "redircmp OU=MayTram,DC=fit,DC=local",
+    "opts": {
+      "A": "redircmp OU=MayTram,DC=fit,DC=local",
+      "B": "redirusr OU=MayTram,DC=fit,DC=local",
+      "C": "netdom move Computers",
+      "D": "dcpromo /redirect"
+    },
+    "ans": "A",
+    "explain": "redircmp (Redirect Computers) đổi thùng chứa mặc định cho máy tính mới join domain sang một OU để máy tự nhận GPO ngay lập tức sau khi join!",
+    "tip": "Đổi đích mặc định Computer = redircmp · Đổi đích mặc định User = redirusr!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 133,
+    "sourceTag": "Mới thêm · Thực hành P3 #133"
+  },
+  {
+    "id": 509,
+    "topic": 9,
+    "q": "Lệnh CMD nào tương tự redircmp nhưng dùng để đổi vị trí lưu mặc định của các Domain User mới tạo bằng công cụ cũ (như net user /domain) sang một OU chỉ định?",
+    "hl": "vị trí lưu mặc định của các Domain User mới tạo",
+    "cue": "CMD đổi thùng chứa mặc định cho Domain User mới sang 1 OU",
+    "anchor": "redirusr OU=NhanVien,DC=fit,DC=local",
+    "opts": {
+      "A": "redircmp OU=NhanVien,DC=fit,DC=local",
+      "B": "redirusr OU=NhanVien,DC=fit,DC=local",
+      "C": "moveuser OU=NhanVien",
+      "D": "dsadd user /default"
+    },
+    "ans": "B",
+    "explain": "Cặp lệnh song sinh của Windows Server AD: redircmp chuyển hướng container mặc định cho Computers, còn redirusr (Redirect Users) chuyển hướng container mặc định cho Users sang một OU.",
+    "tip": "cmp = Computer (redircmp) · usr = User (redirusr).",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 134,
+    "sourceTag": "Mới thêm · Thực hành P3 #134"
+  },
+  {
+    "id": 510,
+    "topic": 9,
+    "q": "Công cụ quản trị đồ họa hiện đại (có từ Windows Server 2008 R2 trở đi, chạy trên nền PowerShell) giúp quản trị đối tượng AD, bật AD Recycle Bin và tạo Fine-Grained Password Policy (PSO) trực quan là gì?",
+    "hl": "chạy trên nền PowerShell",
+    "cue": "Công cụ đồ họa hiện đại bật AD Recycle Bin & tạo PSO trực quan",
+    "anchor": "Active Directory Administrative Center (ADAC / dsac.exe)",
+    "opts": {
+      "A": "Active Directory Administrative Center (ADAC / dsac.exe)",
+      "B": "Local Users and Groups (lusrmgr.msc)",
+      "C": "Computer Management (compmgmt.msc)",
+      "D": "Disk Management (diskmgmt.msc)"
+    },
+    "ans": "A",
+    "explain": "Active Directory Administrative Center (ADAC, mở bằng dsac.exe) là công cụ quản trị AD thế hệ mới dựa trên PowerShell (có sẵn PowerShell History Viewer), hỗ trợ giao diện đồ họa để bật AD Recycle Bin và tạo PSO rất tiện.",
+    "tip": "Bật AD Recycle Bin / tạo PSO bằng giao diện dễ nhất = ADAC (dsac.exe)!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 135,
+    "sourceTag": "Mới thêm · Thực hành P3 #135"
+  },
+  {
+    "id": 511,
+    "topic": 9,
+    "q": "Khi triển khai Roaming Profile cho máy trạm Windows 7 / Windows 10, vì sao trên Server thư mục profile của user u1 thường tự được gắn thêm hậu tố như 'u1.V2' hoặc 'u1.V6'?",
+    "hl": "hậu tố như 'u1.V2' hoặc 'u1.V6'",
+    "cue": "Vì sao thư mục Roaming Profile trên server có đuôi .V2 / .V6?",
+    "anchor": "Tách phiên bản cấu trúc Profile giữa các đời Windows khác nhau để tránh hỏng/xung đột",
+    "opts": {
+      "A": "Do bị lỗi phân quyền Share nên Windows đổi tên",
+      "B": "Windows tự thêm hậu tố phiên bản để phân tách cấu trúc Profile giữa các đời Windows khác nhau, tránh xung đột/hỏng profile",
+      "C": "Do hệ thống tạo ra nhiều bản sao trùng lặp",
+      "D": "Vì user đăng nhập quá 2 lần trong ngày"
+    },
+    "ans": "B",
+    "explain": "Các thế hệ Windows (Vista/7 = V2, Win 8 = V3, Win 10/11 = V6...) có cấu trúc thư mục profile khác nhau. Hậu tố .V2/.V6 giúp cùng 1 user đăng nhập trên nhiều đời Windows không bị ghi đè làm hỏng profile của nhau.",
+    "tip": "Đuôi .V2 / .V6 = tách biệt phiên bản Windows tránh xung đột Roaming Profile.",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 136,
+    "sourceTag": "Mới thêm · Thực hành P3 #136"
+  },
+  {
+    "id": 512,
+    "topic": 9,
+    "q": "Điểm khác nhau cốt lõi về cách hoạt động giữa Home Folder và Roaming Profile là gì?",
+    "hl": "Home Folder và Roaming Profile",
+    "cue": "Khác biệt cốt lõi Home Folder vs Roaming Profile",
+    "anchor": "Roaming Profile tải toàn bộ cài đặt/Desktop về máy lúc logon · Home Folder chỉ map ổ mạng mở trực tiếp trên server",
+    "opts": {
+      "A": "Roaming Profile đồng bộ cấu hình & Desktop về máy lúc logon/logoff; Home Folder chỉ map ổ mạng lưu dữ liệu trực tiếp trên server nên không làm chậm logon",
+      "B": "Home Folder bắt buộc tải toàn bộ dữ liệu về máy trạm mỗi lần đăng nhập",
+      "C": "Roaming Profile chỉ dùng trên máy Workgroup, Home Folder chỉ dùng trên Domain",
+      "D": "Cả hai đều lưu cục bộ trên ổ C: của máy trạm và không đi theo user"
+    },
+    "ans": "A",
+    "explain": "Roaming Profile đồng bộ nguyên gói hồ sơ cá nhân (Desktop, AppData, cài đặt) qua mạng lúc đăng nhập và đăng xuất; còn Home Folder chỉ ánh xạ 1 ký tự ổ đĩa (VD Z:) trỏ trực tiếp lên server, mở file nào tải file đó nên đăng nhập rất nhanh.",
+    "tip": "Roaming Profile = tải cả ba-lô lúc logon/logoff · Home Folder = mở thẳng ổ đĩa mạng Z:!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 137,
+    "sourceTag": "Mới thêm · Thực hành P3 #137"
+  },
+  {
+    "id": 513,
+    "topic": 9,
+    "q": "Nhân viên sử dụng Roaming Profile có thói quen lưu hàng chục GB video và bộ cài phần mềm ngay trên màn hình Desktop. Hậu quả dễ thấy nhất là gì?",
+    "hl": "hàng chục GB video",
+    "cue": "Lưu file cực nặng trên Desktop khi dùng Roaming Profile → hậu quả?",
+    "anchor": "Quá trình Log on và Log off cực kỳ chậm (phải copy cả chục GB qua mạng mỗi lần)",
+    "opts": {
+      "A": "Mật khẩu user tự động bị reset",
+      "B": "Quá trình Log on và Log off trở nên rất chậm và nghẽn mạng vì phải đồng bộ toàn bộ dữ liệu đó qua mạng",
+      "C": "Máy trạm bị đẩy ra khỏi Domain",
+      "D": "Không ảnh hưởng gì vì Desktop không thuộc Roaming Profile"
+    },
+    "ans": "B",
+    "explain": "Thư mục Desktop nằm bên trong User Profile! Nếu để dữ liệu hàng chục GB trên Desktop mà không dùng Folder Redirection hay Home Folder, mỗi lần logon/logoff mạng sẽ phải copy toàn bộ số GB đó gây treo chậm nặng.",
+    "tip": "Khắc phục nhược điểm này của Roaming Profile: kết hợp Home Folder hoặc Folder Redirection!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 138,
+    "sourceTag": "Mới thêm · Thực hành P3 #138"
+  },
+  {
+    "id": 514,
+    "topic": 9,
+    "q": "Trong ADUC → Properties của Domain User → tab Account, tùy chọn 'User must change password at next logon' KHÔNG thể bật đồng thời với tùy chọn nào?",
+    "hl": "KHÔNG thể bật đồng thời",
+    "cue": "Tùy chọn xung đột với 'User must change password at next logon'",
+    "anchor": "'Password never expires' hoặc 'User cannot change password'",
+    "opts": {
+      "A": "Account is disabled",
+      "B": "Password never expires hoặc User cannot change password",
+      "C": "Logon Hours",
+      "D": "Log On To"
+    },
+    "ans": "B",
+    "explain": "Về mặt logic, không thể vừa ép user đổi mật khẩu ở lần đăng nhập sau, vừa cấm user đổi mật khẩu ('User cannot change password') hoặc đặt mật khẩu không bao giờ hết hạn ('Password never expires') — ADUC sẽ báo lỗi xung đột ngay!",
+    "tip": "Bắt đổi pass lần tới ≠ Cấm đổi pass / Pass không bao giờ hết hạn.",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 139,
+    "sourceTag": "Mới thêm · Thực hành P3 #139"
+  },
+  {
+    "id": 515,
+    "topic": 9,
+    "q": "Khi nhân viên quên mật khẩu và nhờ admin đặt lại mật khẩu tạm bằng chuột phải → Reset Password... trong ADUC, tùy chọn nào nên tích kèm theo đúng chuẩn bảo mật?",
+    "hl": "Reset Password...",
+    "cue": "Chuẩn bảo mật khi Admin Reset Password cho user trong ADUC",
+    "anchor": "User must change password at next logon",
+    "opts": {
+      "A": "Password never expires",
+      "B": "User must change password at next logon",
+      "C": "User cannot change password",
+      "D": "Store password using reversible encryption"
+    },
+    "ans": "B",
+    "explain": "Khi cấp mật khẩu tạm qua Reset Password, luôn tích 'User must change password at next logon' để ngay khi đăng nhập nhân viên tự đặt mật khẩu riêng mà ngay cả admin cũng không biết.",
+    "tip": "Reset Password tạm → luôn tích 'User must change password at next logon'!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 140,
+    "sourceTag": "Mới thêm · Thực hành P3 #140"
+  },
+  {
+    "id": 516,
+    "topic": 9,
+    "q": "Trong ADUC, để kiểm tra nhanh một Domain User đang là thành viên của những nhóm nào, ta mở Properties của user đó và xem ở tab nào?",
+    "hl": "đang là thành viên của những nhóm nào",
+    "cue": "Tab xem danh sách nhóm mà 1 User đang tham gia trong ADUC",
+    "anchor": "Tab Member Of",
+    "opts": {
+      "A": "Tab Members",
+      "B": "Tab Member Of",
+      "C": "Tab Managed By",
+      "D": "Tab Profile"
+    },
+    "ans": "B",
+    "explain": "Rất dễ phân biệt theo ngữ nghĩa tiếng Anh: trên đối tượng User là tab 'Member Of' (tôi là thành viên của nhóm nào), còn trên đối tượng Group là tab 'Members' (ai là thành viên của nhóm này) và 'Managed By' (ai quản lý nhóm này).",
+    "tip": "Trên User = Member Of · Trên Group = Members (ai trong nhóm) & Managed By (ai quản lý).",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 141,
+    "sourceTag": "Mới thêm · Thực hành P3 #141"
+  },
+  {
+    "id": 517,
+    "topic": 9,
+    "q": "Trong Delegation of Control Wizard trên OU KinhDoanh, quản trị viên chỉ muốn ủy quyền cho nhóm Helpdesk đặt lại mật khẩu nhân viên (KHÔNG cho tạo hay xóa tài khoản). Tác vụ chuẩn nào nên tích?",
+    "hl": "chỉ muốn ủy quyền cho nhóm Helpdesk đặt lại mật khẩu",
+    "cue": "Delegate Control: chỉ ủy quyền reset pass (không tạo/xóa user)",
+    "anchor": "Reset user passwords and force password change at next logon",
+    "opts": {
+      "A": "Create, delete, and manage user accounts",
+      "B": "Reset user passwords and force password change at next logon",
+      "C": "Create, delete, and manage groups",
+      "D": "Manage Group Policy links"
+    },
+    "ans": "B",
+    "explain": "Theo nguyên tắc quyền tối thiểu (Least Privilege), Delegation of Control Wizard có sẵn tác vụ tách riêng 'Reset user passwords and force password change at next logon' cho Helpdesk mà không trao quyền tạo/xóa tài khoản.",
+    "tip": "Nguyên tắc quyền tối thiểu: Helpdesk chỉ cần reset pass → chọn đúng tác vụ Reset user passwords!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 142,
+    "sourceTag": "Mới thêm · Thực hành P3 #142"
+  },
+  {
+    "id": 518,
+    "topic": 9,
+    "q": "Quản trị viên cài bộ RSAT lên máy trạm của nhân viên Helpdesk (đăng nhập bằng tài khoản Domain User thường, chỉ được Delegate quyền reset password trên OU BanHang). Nhân viên này mở ADUC từ máy trạm thì làm được gì?",
+    "hl": "cài bộ RSAT lên máy trạm của nhân viên Helpdesk",
+    "cue": "User thường cài RSAT + chỉ được Delegate trên OU BanHang → làm được gì?",
+    "anchor": "Chỉ thực hiện đúng quyền reset password trên OU BanHang (RSAT không tự tăng quyền!)",
+    "opts": {
+      "A": "Có toàn quyền Domain Admin vì đã cài RSAT",
+      "B": "Chỉ thực hiện được đúng quyền reset password trong OU BanHang; không tạo/xóa hay chỉnh sửa OU khác được",
+      "C": "Không mở được ADUC nếu không thuộc nhóm Domain Admins",
+      "D": "Có thể xóa toàn bộ OU trong Domain"
+    },
+    "ans": "B",
+    "explain": "RSAT chỉ là giao diện quản trị từ xa; mọi thao tác gửi lên DC vẫn bị kiểm tra theo quyền ACL thực tế của tài khoản đang đăng nhập. Vì vậy nhân viên Helpdesk chỉ làm được đúng quyền đã ủy quyền!",
+    "tip": "RSAT = 'cái điều khiển từ xa' · Quyền thật sự vẫn do AD/Delegate Control quyết định!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 143,
+    "sourceTag": "Mới thêm · Thực hành P3 #143"
+  },
+  {
+    "id": 519,
+    "topic": 9,
+    "q": "Cmdlet PowerShell nào thêm Domain User 'u1' vào Domain Group 'NhanSu' trong Active Directory?",
+    "hl": "Domain User 'u1' vào Domain Group 'NhanSu'",
+    "cue": "PowerShell thêm Domain User u1 vào Domain Group NhanSu",
+    "anchor": "Add-ADGroupMember -Identity 'NhanSu' -Members 'u1'",
+    "opts": {
+      "A": "Add-LocalGroupMember -Group \"NhanSu\" -Member \"u1\"",
+      "B": "Add-ADGroupMember -Identity \"NhanSu\" -Members \"u1\"",
+      "C": "New-ADGroup -Name \"NhanSu\" -User \"u1\"",
+      "D": "Set-ADUser -Identity \"u1\" -Group \"NhanSu\""
+    },
+    "ans": "B",
+    "explain": "So sánh cặp lệnh dễ nhầm: Local Group dùng Add-LocalGroupMember (-Group, -Member), còn Domain Group trong Active Directory dùng Add-ADGroupMember (-Identity, -Members).",
+    "tip": "Local = Add-LocalGroupMember · AD Domain = Add-ADGroupMember!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 144,
+    "sourceTag": "Mới thêm · Thực hành P3 #144"
+  },
+  {
+    "id": 520,
+    "topic": 9,
+    "q": "Đoạn lệnh PowerShell sau làm gì cho tài khoản Domain User 'u1'? Set-ADUser -Identity \"u1\" -ChangePasswordAtLogon $true",
+    "hl": "-ChangePasswordAtLogon $true",
+    "cue": "Set-ADUser -Identity 'u1' -ChangePasswordAtLogon $true",
+    "anchor": "Bật tùy chọn bắt buộc u1 đổi mật khẩu ở lần đăng nhập kế tiếp",
+    "opts": {
+      "A": "Đặt mật khẩu của u1 không bao giờ hết hạn",
+      "B": "Bật tùy chọn 'User must change password at next logon' cho u1",
+      "C": "Khóa tài khoản u1 ngay lập tức",
+      "D": "Xóa tài khoản u1 khỏi Active Directory"
+    },
+    "ans": "B",
+    "explain": "Tham số -ChangePasswordAtLogon $true của Set-ADUser tương ứng trực tiếp với ô tích 'User must change password at next logon' trong giao diện ADUC.",
+    "tip": "-ChangePasswordAtLogon $true = User must change password at next logon.",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 145,
+    "sourceTag": "Mới thêm · Thực hành P3 #145"
+  },
+  {
+    "id": 521,
+    "topic": 10,
+    "q": "Trong tab Details của một GPO trong GPMC, thuộc tính 'GPO Status' hỗ trợ đúng 4 trạng thái nào?",
+    "hl": "GPO Status",
+    "cue": "4 trạng thái của 'GPO Status' trong tab Details (GPMC)",
+    "anchor": "Enabled · All settings disabled · Computer config disabled · User config disabled",
+    "opts": {
+      "A": "Enabled; Disabled; Not Configured; Enforced",
+      "B": "Enabled; All settings disabled; Computer configuration settings disabled; User configuration settings disabled",
+      "C": "Allow; Deny; Inherited; Explicit",
+      "D": "Local; Site; Domain; OU"
+    },
+    "ans": "B",
+    "explain": "Đừng nhầm với 3 trạng thái của từng Policy! Một đối tượng GPO (ở tab Details → GPO Status) có 4 trạng thái: bật cả 2 nhánh (Enabled), tắt cả 2 nhánh (All settings disabled), tắt riêng nhánh Computer, hoặc tắt riêng nhánh User.",
+    "tip": "1 Policy lẻ = 3 trạng thái · 1 GPO (GPO Status) = 4 trạng thái (Cả 2 / Tắt hết / Tắt Computer / Tắt User)!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 146,
+    "sourceTag": "Mới thêm · Thực hành P3 #146"
+  },
+  {
+    "id": 522,
+    "topic": 10,
+    "q": "GPO 'KhoaUSB' đang được link đồng thời vào 3 OU: KeToan, NhanSu, KinhDoanh. Muốn tạm ngưng tác dụng của GPO này CHỈ riêng trên OU KeToan (2 OU kia vẫn áp dụng bình thường), ta làm gì?",
+    "hl": "CHỈ riêng trên OU KeToan",
+    "cue": "Tạm tắt GPO chỉ riêng trên 1 OU (giữ nguyên link & các OU khác)",
+    "anchor": "Chuột phải GPO link dưới OU KeToan → bỏ tích 'Link Enabled'",
+    "opts": {
+      "A": "Đặt GPO Status = All settings disabled",
+      "B": "Chuột phải vào GPO link dưới OU KeToan và bỏ tích 'Link Enabled'",
+      "C": "Xóa GPO 'KhoaUSB' trong mục Group Policy Objects",
+      "D": "Bật Enforced cho GPO link ở OU KeToan"
+    },
+    "ans": "B",
+    "explain": "Bỏ chọn 'Link Enabled' chỉ tạm tắt liên kết tại đúng OU KeToan (2 OU kia vẫn chạy bình thường), còn đặt 'All settings disabled' sẽ làm tê liệt GPO trên cả 3 OU!",
+    "tip": "Tắt riêng 1 OU = bỏ Link Enabled · Tắt toàn bộ mọi OU = All settings disabled.",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 147,
+    "sourceTag": "Mới thêm · Thực hành P3 #147"
+  },
+  {
+    "id": 523,
+    "topic": 10,
+    "q": "Trên OU KeToan có 2 GPO (không Enforced): GPO1 (Link Order = 1) đặt Chính sách X = Enabled; GPO2 (Link Order = 2) đặt Chính sách X = Disabled và Chính sách Y = Enabled. Kết quả cuối cùng áp cho user trong OU KeToan là gì?",
+    "hl": "Chính sách X = Enabled",
+    "cue": "OU có GPO1 (Order 1: X=On) & GPO2 (Order 2: X=Off, Y=On)",
+    "anchor": "X = Enabled (Order 1 thắng xung đột) VÀ Y = Enabled (không xung đột vẫn áp!)",
+    "opts": {
+      "A": "X = Enabled và Y = Not Configured (GPO2 bị bỏ qua hoàn toàn)",
+      "B": "X = Enabled và Y = Enabled (X lấy theo Order 1 vì xung đột; Y không xung đột nên vẫn nhận từ GPO2)",
+      "C": "X = Disabled và Y = Enabled",
+      "D": "Cả X và Y đều Disabled"
+    },
+    "ans": "B",
+    "explain": "Nguyên tắc cộng gộp GPO cực kỳ quan trọng: các thiết lập KHÔNG xung đột (như Y ở GPO2) luôn được cộng gộp áp dụng; chỉ thiết lập nào XUNG ĐỘT (như X) mới xét theo Link Order nhỏ nhất (GPO1 thắng)!",
+    "tip": "Không xung đột = CỘNG GỘP cả hai · Xung đột = Order nhỏ nhất (số 1) thắng!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 148,
+    "sourceTag": "Mới thêm · Thực hành P3 #148"
+  },
+  {
+    "id": 524,
+    "topic": 10,
+    "q": "Trong tab 'Group Policy Inheritance' của một OU trong GPMC, danh sách GPO hiển thị theo nguyên tắc nào?",
+    "hl": "Group Policy Inheritance",
+    "cue": "Tab 'Group Policy Inheritance' của OU hiển thị gì?",
+    "anchor": "Toàn bộ GPO áp lên OU xếp theo Precedence 1, 2, 3... (trên cùng mạnh nhất, đã xét Block & Enforced)",
+    "opts": {
+      "A": "Chỉ hiển thị các GPO link trực tiếp ở OU, không tính GPO từ Domain",
+      "B": "Hiển thị tổng hợp các GPO có hiệu lực lên OU xếp theo cột Precedence (1 là cao nhất), đã tính sẵn Block Inheritance và Enforced",
+      "C": "Hiển thị danh sách mật khẩu user trong OU",
+      "D": "Chỉ dùng để đổi tên hiển thị của GPO"
+    },
+    "ans": "B",
+    "explain": "Tab Group Policy Inheritance giúp admin nhìn 1 phát ra ngay thứ tự thắng–thua cuối cùng (Precedence 1, 2, 3...) của mọi GPO áp lên OU đó mà không cần tự nhẩm LSDOU + Block + Enforced.",
+    "tip": "Muốn biết GPO nào thắng ở 1 OU → mở tab Group Policy Inheritance xem dòng số 1!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 149,
+    "sourceTag": "Mới thêm · Thực hành P3 #149"
+  },
+  {
+    "id": 525,
+    "topic": 10,
+    "q": "GPO_Site được link ở cấp Site và GPO_Domain (không Enforced) được link ở cấp Domain. Nếu cả hai cùng cấu hình xung đột một thiết lập cho máy tính trong Domain đó thì GPO nào thắng?",
+    "hl": "cấp Site và GPO_Domain",
+    "cue": "Xung đột giữa GPO cấp Site và GPO cấp Domain (không Enforced)",
+    "anchor": "GPO_Domain thắng (theo thứ tự L → S → D → OU, Domain áp sau Site)",
+    "opts": {
+      "A": "GPO_Site thắng vì Site rộng hơn",
+      "B": "GPO_Domain thắng vì trong thứ tự LSDOU, Domain áp dụng sau Site nên ghi đè Site",
+      "C": "Hai GPO tự triệt tiêu nhau",
+      "D": "Local Policy ghi đè cả hai"
+    },
+    "ans": "B",
+    "explain": "Theo đúng chuỗi LSDOU (Local → Site → Domain → OU), cấp áp dụng sau luôn ghi đè cấp áp trước. Do đó Domain ghi đè Site, và OU ghi đè Domain (trừ khi cấp trên đặt Enforced).",
+    "tip": "Nhớ chiều mạnh dần của LSDOU: Local < Site < Domain < OU!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 150,
+    "sourceTag": "Mới thêm · Thực hành P3 #150"
+  },
+  {
+    "id": 526,
+    "topic": 10,
+    "q": "Một GPO chỉ cấu hình các thiết lập trong nhánh Computer Configuration (nhánh User Configuration để trống). Để tối ưu tốc độ xử lý đăng nhập cho người dùng, nên chỉnh GPO Status thành gì?",
+    "hl": "chỉ cấu hình các thiết lập trong nhánh Computer Configuration",
+    "cue": "GPO chỉ dùng Computer Config → tắt nhánh nào để tối ưu?",
+    "anchor": "User configuration settings disabled",
+    "opts": {
+      "A": "Computer configuration settings disabled",
+      "B": "User configuration settings disabled",
+      "C": "All settings disabled",
+      "D": "Enforced"
+    },
+    "ans": "B",
+    "explain": "GPO chỉ dùng nhánh nào thì giữ nhánh đó và tắt nhánh rỗng còn lại đi: chỉ dùng Computer Config → đặt 'User configuration settings disabled' (ngược lại chỉ dùng User Config → tắt Computer Config).",
+    "tip": "Dùng Computer → tắt User · Dùng User → tắt Computer!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 151,
+    "sourceTag": "Mới thêm · Thực hành P3 #151"
+  },
+  {
+    "id": 527,
+    "topic": 10,
+    "q": "Central Store dùng để lưu tập trung các tệp mẫu chính sách .admx và .adml cho toàn bộ Domain được đặt tại đường dẫn nào?",
+    "hl": "Central Store",
+    "cue": "Đường dẫn Central Store (.admx/.adml) của Domain",
+    "anchor": "\\\\<domain>\\SYSVOL\\<domain>\\Policies\\PolicyDefinitions",
+    "opts": {
+      "A": "\\\\<domain>\\SYSVOL\\<domain>\\Policies\\PolicyDefinitions",
+      "B": "C:\\Windows\\System32\\config\\PolicyDefinitions",
+      "C": "C:\\Windows\\NTDS\\ADMX",
+      "D": "\\\\<domain>\\NETLOGON\\Templates"
+    },
+    "ans": "A",
+    "explain": "Tạo thư mục PolicyDefinitions bên trong \\\\<domain>\\SYSVOL\\<domain>\\Policies\\ và chép bộ .admx/.adml vào đó sẽ kích hoạt Central Store — tự động nhân bản tới mọi DC để tất cả admin dùng chung 1 bộ mẫu chuẩn.",
+    "tip": "Local = C:\\Windows\\PolicyDefinitions · Domain Central Store = SYSVOL\\...\\Policies\\PolicyDefinitions!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 152,
+    "sourceTag": "Mới thêm · Thực hành P3 #152"
+  },
+  {
+    "id": 528,
+    "topic": 10,
+    "q": "Lợi ích lớn nhất của việc triển khai Central Store trong SYSVOL cho môi trường có nhiều quản trị viên / nhiều máy cài RSAT là gì?",
+    "hl": "nhiều quản trị viên",
+    "cue": "Lợi ích chính của Central Store (.admx/.adml) trong Domain",
+    "anchor": "Tất cả admin mở GPMC đều thấy chung 1 bộ Administrative Templates đồng nhất, không lệch phiên bản",
+    "opts": {
+      "A": "Tự động mã hóa ổ cứng các máy trạm",
+      "B": "Đảm bảo mọi quản trị viên mở GPMC từ bất kỳ DC hay máy RSAT nào đều dùng chung một bộ Administrative Templates (.admx/.adml) đồng nhất",
+      "C": "Thay thế hoàn toàn vai trò DNS Server",
+      "D": "Tự động tăng tốc độ mạng LAN lên 10 Gbps"
+    },
+    "ans": "B",
+    "explain": "Nếu không có Central Store, GPMC sẽ đọc file .admx cục bộ trên từng máy admin nên máy Win 10 và máy Server 2012 sẽ hiển thị thiếu/lệch policy nhau. Central Store giải quyết triệt để vấn đề này.",
+    "tip": "Central Store = 1 kho ADMX chuẩn chung cho cả team quản trị AD!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 153,
+    "sourceTag": "Mới thêm · Thực hành P3 #153"
+  },
+  {
+    "id": 529,
+    "topic": 10,
+    "q": "Bên trong thư mục {GUID} của một GPO tại SYSVOL\\<domain>\\Policies\\{GUID}, hai thư mục con chuẩn tách biệt phần cấu hình Máy và phần cấu hình Người dùng tên là gì?",
+    "hl": "hai thư mục con chuẩn",
+    "cue": "2 thư mục con chuẩn trong mỗi thư mục {GUID} của GPO trên SYSVOL",
+    "anchor": "Machine và User",
+    "opts": {
+      "A": "Computer và Account",
+      "B": "Machine và User",
+      "C": "Local và Domain",
+      "D": "Allow và Deny"
+    },
+    "ans": "B",
+    "explain": "Trong thư mục GPT của mỗi GPO (SYSVOL\\sysvol\\<domain>\\Policies\\{GUID}) luôn có 2 thư mục con tên là 'Machine' (chứa Computer Configuration\\Registry.pol) và 'User' (chứa User Configuration\\Registry.pol), kèm tệp GPT.INI.",
+    "tip": "Trong {GUID} của GPO: thư mục Machine + thư mục User + file GPT.INI!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 154,
+    "sourceTag": "Mới thêm · Thực hành P3 #154"
+  },
+  {
+    "id": 530,
+    "topic": 10,
+    "q": "Tệp GPT.INI nằm ngay trong thư mục {GUID} của mỗi GPO trên SYSVOL lưu thông tin quan trọng nào?",
+    "hl": "GPT.INI",
+    "cue": "Tệp GPT.INI trong thư mục GPO trên SYSVOL lưu gì?",
+    "anchor": "Số phiên bản (Version) của GPO để máy trạm biết GPO có thay đổi hay không",
+    "opts": {
+      "A": "Danh sách mật khẩu của các user trong OU",
+      "B": "Số phiên bản (Version) của GPO để client so sánh và chỉ tải lại khi có thay đổi",
+      "C": "Địa chỉ IP của tất cả máy trạm trong Domain",
+      "D": "Toàn bộ cơ sở dữ liệu Active Directory"
+    },
+    "ans": "B",
+    "explain": "Mỗi khi admin chỉnh sửa GPO, số Version trong GPC (AD) và trong file GPT.INI (SYSVOL) cùng tăng lên. Máy trạm kiểm tra số Version này để biết có cần xử lý lại GPO hay bỏ qua cho nhanh.",
+    "tip": "GPT.INI = lưu số Version của phần GPT (SYSVOL)!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 155,
+    "sourceTag": "Mới thêm · Thực hành P3 #155"
+  },
+  {
+    "id": 531,
+    "topic": 10,
+    "q": "Trong quá trình quản trị nhiều DC, nếu nhân bản SYSVOL bị lỗi khiến số Version của GPC (trong AD) và GPT (trong SYSVOL) bị lệch nhau, hậu quả là gì?",
+    "hl": "bị lệch nhau",
+    "cue": "Lỗi lệch Version giữa GPC (AD) và GPT (SYSVOL) gây hậu quả gì?",
+    "anchor": "GPO không đồng bộ nhất quán, máy trạm kết nối vào DC lỗi sẽ áp sai/thiếu chính sách mới",
+    "opts": {
+      "A": "GPO áp dụng nhanh gấp đôi bình thường",
+      "B": "GPO bị không nhất quán giữa các DC; máy trạm lấy GPO từ DC lỗi nhân bản SYSVOL sẽ không nhận đúng thay đổi mới",
+      "C": "Windows tự chuyển toàn bộ Domain về Workgroup",
+      "D": "Không ảnh hưởng gì vì máy trạm không đọc SYSVOL"
+    },
+    "ans": "B",
+    "explain": "Một GPO chỉ hoạt động chuẩn khi cả 2 nửa GPC (AD) và GPT (SYSVOL) đồng bộ cùng phiên bản. Nếu DFSR/SYSVOL lỗi khiến GPT cũ hơn GPC, máy trạm có thể báo lỗi hoặc không nhận được thiết lập mới.",
+    "tip": "GPC (AD) + GPT (SYSVOL) phải khớp Version — xem nhanh ở tab Details của GPO!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 156,
+    "sourceTag": "Mới thêm · Thực hành P3 #156"
+  },
+  {
+    "id": 532,
+    "topic": 10,
+    "q": "Tính năng 'Starter GPO' trong GPMC dùng cho mục đích nào?",
+    "hl": "Starter GPO",
+    "cue": "Mục đích của 'Starter GPO' trong GPMC",
+    "anchor": "Tạo khuôn mẫu (template) chứa sẵn các thiết lập Administrative Templates để sinh nhanh GPO mới đồng nhất",
+    "opts": {
+      "A": "Tạo một khuôn mẫu (template) chứa sẵn bộ thiết lập Administrative Templates chuẩn để nhanh chóng tạo ra nhiều GPO mới đồng nhất",
+      "B": "Tự động khởi động lại toàn bộ máy trạm trong Domain",
+      "C": "Khóa không cho tạo thêm OU mới",
+      "D": "Thay thế hoàn toàn Default Domain Policy"
+    },
+    "ans": "A",
+    "explain": "Giống như User Template trong ADUC hay Quota Template trong FSRM, Starter GPO đóng vai trò 'khuôn đúc' cho các thiết lập Administrative Templates để tạo mới GPO nhanh và chuẩn hóa.",
+    "tip": "Starter GPO = 'khuôn mẫu' tạo nhanh GPO mới (chỉ chứa Administrative Templates).",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 157,
+    "sourceTag": "Mới thêm · Thực hành P3 #157"
+  },
+  {
+    "id": 533,
+    "topic": 10,
+    "q": "Muốn một GPO liên kết vào OU CongTy áp dụng cho TẤT CẢ mọi người trong OU TRỪ nhóm BanGiamDoc, cách cấu hình sạch và chuẩn nhất trong GPMC là gì?",
+    "hl": "TRỪ nhóm BanGiamDoc",
+    "cue": "Áp GPO cho cả OU nhưng LOẠI TRỪ riêng nhóm BanGiamDoc",
+    "anchor": "Vào tab Delegation → Advanced → thêm BanGiamDoc với quyền 'Deny – Apply Group Policy'",
+    "opts": {
+      "A": "Xóa tài khoản của BanGiamDoc khỏi Active Directory",
+      "B": "Vào tab Delegation → Advanced → thêm nhóm BanGiamDoc và đánh dấu Deny cho quyền 'Apply Group Policy'",
+      "C": "Bật Enforced cho GPO đó",
+      "D": "Đặt GPO Status = All settings disabled"
+    },
+    "ans": "B",
+    "explain": "Thay vì phải liệt kê thủ công từng nhóm được áp, ta giữ nguyên Authenticated Users ở Security Filtering rồi vào tab Delegation → Advanced đặt Deny 'Apply Group Policy' cho đúng nhóm BanGiamDoc (vì Deny thắng Allow!).",
+    "tip": "Loại trừ 1 nhóm khỏi GPO mà không cần tách OU = Deny 'Apply Group Policy'!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 158,
+    "sourceTag": "Mới thêm · Thực hành P3 #158"
+  },
+  {
+    "id": 534,
+    "topic": 10,
+    "q": "Từ bản vá bảo mật MS16-072 trở đi, khi bạn gỡ 'Authenticated Users' khỏi Security Filtering của một User GPO và chỉ để lại nhóm 'KeToan', vì sao phải cấp thêm quyền Read cho 'Authenticated Users' (hoặc 'Domain Computers') ở tab Delegation?",
+    "hl": "MS16-072",
+    "cue": "Bỏ Authenticated Users khỏi Security Filtering → vì sao phải cấp Read cho Domain Computers?",
+    "anchor": "Vì máy trạm đọc tải GPO bằng tài khoản MÁY TÍNH trước (thiếu Read là không áp được GPO!)",
+    "opts": {
+      "A": "Vì từ MS16-072, Windows dùng ngữ cảnh tài khoản MÁY TÍNH (Computer account) để đọc/tải GPO — nếu máy tính thiếu quyền Read thì User GPO sẽ không áp dụng được",
+      "B": "Vì Domain Computers cần quyền Full Control để sửa GPO",
+      "C": "Vì không có quyền Read thì máy không thể bật nguồn",
+      "D": "Vì chỉ máy chủ DNS mới đọc được GPO"
+    },
+    "ans": "A",
+    "explain": "Lỗi kinh điển cực hay gặp khi đi làm thật! Từ bản vá MS16-072, mọi GPO (kể cả User GPO) đều được tải về bằng tài khoản máy tính trước khi áp cho user. Nếu bỏ Authenticated Users mà quên cấp Read (chỉ Read, không Apply) cho Authenticated Users/Domain Computers ở tab Delegation thì GPO sẽ im thin thít không chạy!",
+    "tip": "Bẫy thực chiến MS16-072: Security Filtering chỉ để nhóm KeToan → PHẢI giữ quyền Read ở Delegation cho Domain Computers / Authenticated Users!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 159,
+    "sourceTag": "Mới thêm · Thực hành P3 #159"
+  },
+  {
+    "id": 535,
+    "topic": 10,
+    "q": "Sự khác biệt cốt lõi giữa mục 'Policies' và mục 'Preferences' bên trong Group Policy Management Editor là gì?",
+    "hl": "'Policies' và mục 'Preferences'",
+    "cue": "Khác biệt giữa GPO Policies vs GPO Preferences",
+    "anchor": "Policies cưỡng chế chặt (user không đổi được) · Preferences linh hoạt (user sửa lại được & có Item-level targeting)",
+    "opts": {
+      "A": "Policies cưỡng chế chặt (user không tự đổi lại được); Preferences cấu hình linh hoạt (cho phép user chỉnh lại, hỗ trợ Item-level targeting như map ổ đĩa, shortcut)",
+      "B": "Preferences chỉ chạy trên Windows XP; Policies chỉ chạy trên Linux",
+      "C": "Preferences cưỡng chế chặt hơn Policies và không thể sửa đổi",
+      "D": "Policies có Item-level targeting còn Preferences thì không"
+    },
+    "ans": "A",
+    "explain": "Policies khóa cứng cài đặt (làm mờ ô chỉnh trên máy user); Preferences giống 'gợi ý/tiện ích triển khai' (tạo shortcut, map drive, chỉnh registry ngoài nhánh Policies) linh hoạt hơn và có tính năng lọc cực mạnh là Item-level targeting.",
+    "tip": "Policies = Cưỡng chế cứng · Preferences = Linh hoạt + Item-level targeting!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 160,
+    "sourceTag": "Mới thêm · Thực hành P3 #160"
+  },
+  {
+    "id": 536,
+    "topic": 10,
+    "q": "Quản trị viên lỡ chỉnh sửa hỏng nặng hai GPO mặc định (Default Domain Policy và Default Domain Controllers Policy). Công cụ dòng lệnh nào của Windows Server dùng để khôi phục chúng về trạng thái mặc định ban đầu?",
+    "hl": "hai GPO mặc định",
+    "cue": "Lệnh khôi phục Default Domain Policy & Default DC Policy về mặc định",
+    "anchor": "dcgpofix",
+    "opts": {
+      "A": "gpupdate /reset",
+      "B": "dcgpofix",
+      "C": "LGPO.exe",
+      "D": "netdom reset"
+    },
+    "ans": "B",
+    "explain": "dcgpofix.exe là công cụ tích hợp trên Domain Controller dùng để tái tạo/khôi phục 2 GPO mặc định (Default Domain Policy và Default Domain Controllers Policy) về cấu hình chuẩn ban đầu của hệ điều hành.",
+    "tip": "Reset Local GPO = xóa System32\\GroupPolicy · Reset 2 GPO mặc định Domain = dcgpofix!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 161,
+    "sourceTag": "Mới thêm · Thực hành P3 #161"
+  },
+  {
+    "id": 537,
+    "topic": 10,
+    "q": "Đoạn lệnh PowerShell sau trong module GroupPolicy thực hiện công việc gì? New-GPO -Name \"ChanUSB\" | New-GPLink -Target \"OU=KeToan,DC=fit,DC=local\"",
+    "hl": "New-GPO",
+    "cue": "New-GPO -Name 'ChanUSB' | New-GPLink -Target 'OU=KeToan,...'",
+    "anchor": "Tạo mới GPO tên 'ChanUSB' và liên kết (link) ngay vào OU KeToan",
+    "opts": {
+      "A": "Xóa GPO 'ChanUSB' khỏi OU KeToan",
+      "B": "Tạo mới GPO tên 'ChanUSB' và liên kết (link) ngay GPO đó vào OU KeToan",
+      "C": "Sao lưu GPO 'ChanUSB' ra thư mục C:\\Backup",
+      "D": "Bật Block Inheritance cho OU KeToan"
+    },
+    "ans": "B",
+    "explain": "Đoạn ống (pipeline) kết hợp New-GPO (tạo GPO mới) truyền sang New-GPLink (gắn vào OU đích), tương đương thao tác chuột phải OU → 'Create a GPO in this domain, and Link it here...' trên GPMC.",
+    "tip": "Tạo GPO = New-GPO · Gắn vào OU = New-GPLink!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 162,
+    "sourceTag": "Mới thêm · Thực hành P3 #162"
+  },
+  {
+    "id": 538,
+    "topic": 10,
+    "q": "Lệnh PowerShell nào bật cờ Enforced cho liên kết của GPO 'ChinhSachChung' tại gốc domain fit.local?",
+    "hl": "bật cờ Enforced",
+    "cue": "PowerShell bật Enforced cho GPO link trên Domain",
+    "anchor": "Set-GPLink -Name 'ChinhSachChung' -Target 'DC=fit,DC=local' -Enforced Yes",
+    "opts": {
+      "A": "Set-GPLink -Name \"ChinhSachChung\" -Target \"DC=fit,DC=local\" -Enforced Yes",
+      "B": "New-GPO -Name \"ChinhSachChung\" -Force",
+      "C": "Set-GPInheritance -Target \"DC=fit,DC=local\" -IsBlocked Yes",
+      "D": "Enable-GPO -Name \"ChinhSachChung\""
+    },
+    "ans": "A",
+    "explain": "Set-GPLink dùng để thay đổi thuộc tính của một GPO Link như -Enforced Yes/No, -LinkEnabled Yes/No hoặc -Order 1; còn Set-GPInheritance dùng để bật/tắt Block Inheritance trên OU.",
+    "tip": "Chỉnh Enforced / Order / LinkEnabled = Set-GPLink · Chỉnh Block Inheritance = Set-GPInheritance!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 163,
+    "sourceTag": "Mới thêm · Thực hành P3 #163"
+  },
+  {
+    "id": 539,
+    "topic": 10,
+    "q": "Cmdlet PowerShell nào (có từ Windows Server 2012 trở lên) cho phép quản trị viên kích hoạt cập nhật Group Policy từ xa (tương đương chạy gpupdate /force) cho các máy trạm trong OU?",
+    "hl": "cập nhật Group Policy từ xa",
+    "cue": "PowerShell ép cập nhật GPO từ xa cho các máy trạm trong Domain",
+    "anchor": "Invoke-GPUpdate",
+    "opts": {
+      "A": "Invoke-GPUpdate",
+      "B": "Get-GPOReport",
+      "C": "Backup-GPO",
+      "D": "Remove-GPLink"
+    },
+    "ans": "A",
+    "explain": "Từ Windows Server 2012 trở lên, GPMC có chuột phải OU → 'Group Policy Update...' và PowerShell có cmdlet Invoke-GPUpdate (VD: Invoke-GPUpdate -Computer PC02 -Force) để đẩy cập nhật GPO từ xa xuống máy trạm ngay lập tức.",
+    "tip": "Ép cập nhật GPO từ xa xuống máy trạm trong Domain = Invoke-GPUpdate!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 164,
+    "sourceTag": "Mới thêm · Thực hành P3 #164"
+  },
+  {
+    "id": 540,
+    "topic": 10,
+    "q": "Khi di chuyển (Import) một bản sao lưu GPO từ môi trường Lab/Test sang môi trường Production (khác tên domain, khác tên nhóm hoặc đường dẫn UNC), ta dùng loại tệp nào trong GPMC để ánh xạ lại các tham chiếu đó?",
+    "hl": "ánh xạ lại các tham chiếu",
+    "cue": "Tệp ánh xạ user/group/UNC khi Import GPO giữa 2 Domain khác nhau",
+    "anchor": "Migration Table (.migtable)",
+    "opts": {
+      "A": "File Registry.pol",
+      "B": "Migration Table (.migtable)",
+      "C": "File GPT.INI",
+      "D": "File .adml"
+    },
+    "ans": "B",
+    "explain": "Migration Table (.migtable) trong GPMC cho phép khai báo quy tắc chuyển đổi (VD: TEST\\KeToan → PROD\\KeToan, \\\\TESTSRV\\Share → \\\\PRODSRV\\Share) để Import/Copy GPO sạch sẽ giữa hai domain khác nhau.",
+    "tip": "Chuyển GPO giữa 2 Domain khác tên (Test → Prod) → dùng Migration Table (.migtable)!",
+    "isNew": true,
+    "batch": "p3",
+    "origId": 165,
+    "sourceTag": "Mới thêm · Thực hành P3 #165"
   }
 ];
