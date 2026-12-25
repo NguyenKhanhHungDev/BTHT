@@ -1,7 +1,7 @@
 {
-  "name": "Ôn Tập 540 Câu Windows Server & AD",
-  "short_name": "Ôn AD 540",
-  "description": "Web ôn tập 540 câu trắc nghiệm Windows Server & Active Directory (250 gốc + 61 Bảo mật P1 + 64 Ảnh P2 + 165 Thực hành P3) kèm khóa nhớ, đảo đáp án và đồng bộ 2 chiều.",
+  "name": "Ôn Tập 375 Câu Windows Server & AD",
+  "short_name": "Ôn AD 375",
+  "description": "Web ôn tập 375 câu trắc nghiệm Windows Server & Active Directory (250 gốc + 61 Bảo mật P1 + 64 Ảnh P2) kèm khóa nhớ, đảo đáp án và đồng bộ 2 chiều.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
